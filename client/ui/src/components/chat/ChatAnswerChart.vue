@@ -46,7 +46,7 @@ function lineOptions(data: ChatChart): echarts.EChartsOption {
       splitLine: { lineStyle: { color: '#e8edf4' } },
     },
     tooltip: {
-      trigger: 'axis', triggerOn: 'mousemove|click', confine: true, renderMode: 'richText',
+      trigger: 'axis', triggerOn: 'mousemove|click|mousewheel', confine: true, renderMode: 'richText',
       formatter: (params) => {
         const index = Array.isArray(params) ? params[0]?.dataIndex : params.dataIndex
         return index === undefined ? '' : [

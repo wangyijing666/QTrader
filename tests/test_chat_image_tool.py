@@ -371,3 +371,24 @@ def test_text_and_images_share_the_final_model_request_limit(monkeypatch: pytest
             assert phase is not None and "裁剪" in run.chat_limits.denials[phase.span_id]
     finally:
         current_images.reset(token)
+
+
+def test_image_edge_and_history(monkeypatch: pytest.MonkeyPatch) -> None:
+    """限制极端长宽，读取历史附件时拒绝被替换的内容。"""
+    from unittest.mock import Mock
+    from client.services import chat_attachment as attachments
+
+    buf = BytesIO()
+    Image.new("RGB", (16385, 1)).save(buf, format="PNG")
+    with pytest.raises(RequestEntityTooLarge):
+        prepare_attachment(buf.getvalue(), "wide.png")
+    buf = BytesIO()
+    Image.new("RGB", (2, 2)).save(buf, format="PNG")
+    db = Mock()
+    row = dict(filename="a.png", media_type="image/png", sha256="0" * 64, content=buf.getvalue())
+    db.execute.return_value = [row]
+    monkeypatch.setattr(attachments, "get_db", lambda: db)
+    with pytest.raises(BadRequest):
+        attachments.load_image("session", "trace")
+    row["sha256"] = sha256(row["content"]).hexdigest()
+    assert attachments.load_image("session", "trace") == prepare_attachment(row["content"], "a.png")

@@ -10,6 +10,7 @@
 from __future__ import annotations
 
 import json
+from types import SimpleNamespace
 
 import pytest
 
@@ -72,8 +73,9 @@ class TestBudget:
                               "source", "env", "guards"}
         assert snap2["guards"]["hard_ceiling_chars"] == cb.HARD_CEILING_CHARS
 
-    def test_永不抛(self, monkeypatch):
-        monkeypatch.setenv(cb.ENV_CHARS, "\x00weird")
+    def test_永不抛(self, monkeypatch: pytest.MonkeyPatch) -> None:
+        # 操作系统禁止环境变量含空字节，在读取边界注入同一非法输入。
+        monkeypatch.setattr(cb, "os", SimpleNamespace(environ={cb.ENV_CHARS: "\x00weird"}))
         assert isinstance(cb.tool_result_limit(), int)
 
 

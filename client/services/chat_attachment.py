@@ -16,6 +16,7 @@ from client.services.local_db import get_db
 
 MAX_IMAGES = 5
 MAX_BYTES = 16 * 1024 * 1024
+MAX_EDGE = 16_384
 MAX_PIXELS = 24_000_000
 _FORMATS = {"PNG": ("image/png", {".png"}), "JPEG": ("image/jpeg", {".jpg", ".jpeg"}),
             "WEBP": ("image/webp", {".webp"})}
@@ -137,6 +138,8 @@ def prepare_attachment(data: bytes, filename: str) -> ChatAttachment:
             mime, extensions = _FORMATS[image.format]
             if PureWindowsPath(name).suffix.lower() not in extensions:
                 raise UnsupportedMediaType("图片扩展名与实际格式不符，请使用 PNG、JPEG 或 WebP。")
+            if max(image.size) > MAX_EDGE:
+                raise RequestEntityTooLarge("图片单边最多 16384 像素。")
             if image.width * image.height > MAX_PIXELS:
                 raise RequestEntityTooLarge("每张图片最多 2400 万像素，可以裁出需要的区域。")
             if getattr(image, "n_frames", 1) != 1:
@@ -167,7 +170,13 @@ def load_image(session_id: str, trace_id: str, index: int = 1) -> ChatAttachment
     if not rows:
         return None
     row = rows[0]
-    return ChatAttachment(row["filename"], row["sha256"], row["media_type"], bytes(row["content"]))
+    data = bytes(row["content"])
+    if sha256(data).hexdigest() != row["sha256"]:
+        raise BadRequest("历史图片完整性检查失败。")
+    attachment = prepare_attachment(data, row["filename"])
+    if attachment.media_type != row["media_type"]:
+        raise BadRequest("历史图片类型与记录不符。")
+    return attachment
 
 
 def delete_images(session_id: str, trace_id: str | None = None) -> None:

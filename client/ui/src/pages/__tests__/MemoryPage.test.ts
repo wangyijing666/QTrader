@@ -106,7 +106,8 @@ describe('MemoryPage', () => {
   })
 
   it('删除需二次确认；确认后调用 API 并刷新', async () => {
-    const confirmSpy = vi.spyOn(window, 'confirm').mockReturnValue(true)
+    const confirmSpy = vi.fn().mockReturnValue(true)
+    vi.stubGlobal('confirm', confirmSpy)
     const wrapper = await mountPage()
     await wrapper.find('.memory-delete').trigger('click')
     await flushPromises()
@@ -114,18 +115,19 @@ describe('MemoryPage', () => {
     expect(confirmSpy).toHaveBeenCalled()
     expect(mocks.deleteKnowledge).toHaveBeenCalledWith(1)
     expect(mocks.getKnowledge).toHaveBeenCalledTimes(2) // 初次 + 删除后刷新
-    confirmSpy.mockRestore()
+    vi.unstubAllGlobals()
     wrapper.unmount()
   })
 
   it('取消确认时不删除', async () => {
-    const confirmSpy = vi.spyOn(window, 'confirm').mockReturnValue(false)
+    const confirmSpy = vi.fn().mockReturnValue(false)
+    vi.stubGlobal('confirm', confirmSpy)
     const wrapper = await mountPage()
     await wrapper.find('.memory-delete').trigger('click')
     await flushPromises()
 
     expect(mocks.deleteKnowledge).not.toHaveBeenCalled()
-    confirmSpy.mockRestore()
+    vi.unstubAllGlobals()
     wrapper.unmount()
   })
 

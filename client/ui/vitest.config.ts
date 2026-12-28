@@ -38,8 +38,7 @@ export default defineConfig({
     include: ['src/**/*.test.ts', 'src/**/*.test.tsx'],
     coverage: {
       ...v8Options,
-      provider: 'custom',
-      customProviderModule: './vitest-coverage-v8.ts',
+      provider: 'v8',
     },
   },
 })

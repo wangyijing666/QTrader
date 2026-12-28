@@ -1,5 +1,7 @@
 """个股详情 ML 拐点的行情对齐与只读 API 契约。"""
 from datetime import date, datetime
+from hashlib import sha256
+from pathlib import Path
 from unittest.mock import Mock, call
 
 import pandas as pd
@@ -160,3 +162,16 @@ def test_prediction_retains_scores_without_any_threshold_candidates() -> None:
 def test_unsupported_symbol_does_not_load_model() -> None:
     with pytest.raises(intraday_ml.IntradayMlUnsupported, match="沪深"):
         intraday_ml.get_intraday_ml_markers("000001.SH", date(2026, 11, 20), "1500")
+
+
+def test_model_digest_required(tmp_path: Path) -> None:
+    """只处理预先信任、内容未发生变化的模型。"""
+    path = tmp_path / "buy_model.txt"
+    path.write_bytes(b"approved")
+    approved = sha256(path.read_bytes()).hexdigest()
+    with pytest.raises(intraday_ml.IntradayMlUnavailable):
+        intraday_ml._trusted_text(tmp_path, "buy", "")
+    assert intraday_ml._trusted_text(tmp_path, "buy", approved) == "approved"
+    path.write_bytes(b"changed")
+    with pytest.raises(intraday_ml.IntradayMlUnavailable):
+        intraday_ml._trusted_text(tmp_path, "buy", approved)

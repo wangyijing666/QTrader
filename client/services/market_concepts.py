@@ -60,7 +60,7 @@ def _json_get(url: str, params: dict[str, str | int]) -> dict[str, Any]:
 
 def _suggest(name: str) -> list[dict[str, Any]]:
     payload = _json_get(_SUGGEST_URL, {
-        "input": name, "type": 14, "token": "D43BF722C8E33BDC906FB84D85E326E8", "count": 20,
+        "input": name, "type": 14, "count": 20,
     })
     table = payload.get("QuotationCodeTable")
     if not isinstance(table, dict) or "Data" not in table:

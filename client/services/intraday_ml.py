@@ -8,6 +8,7 @@ import sys
 from dataclasses import dataclass
 from datetime import date, datetime
 from functools import lru_cache
+from hashlib import sha256
 from importlib import import_module, util
 from pathlib import Path
 from threading import Lock
@@ -112,19 +113,38 @@ def _load_training_package(project: Path) -> None:
         raise
 
 
-@lru_cache(maxsize=1)
+def _trusted_text(directory: Path, side: str, approved: str) -> str:
+    """核对本机独立配置的可信摘要，只解码本次核验过的字节。"""
+    path = directory / f"{side}_model.txt"
+    if not isinstance(approved, str) or not re.fullmatch("[0-9a-fA-F]{64}", approved):
+        raise IntradayMlUnavailable("请先配置已核实来源的分时模型 SHA-256")
+    if path.resolve() != path or not path.is_file():
+        raise IntradayMlUnavailable("分时模型缺失或指向其他位置")
+    data = path.read_bytes()
+    if sha256(data).hexdigest() != approved.lower():
+        raise IntradayMlUnavailable("分时模型摘要与可信配置不一致")
+    return data.decode("utf-8")
+
+
 def _load_models(project: Path) -> _ModelBundle:
+    """信任配置发生变化后不能沿用旧模型。"""
+    settings = section("intraday_ml")
+    return _cached_models(project, settings.get("buy_sha256", ""), settings.get("sell_sha256", ""))
+
+
+@lru_cache(maxsize=1)
+def _cached_models(project: Path, buy_hash: str, sell_hash: str) -> _ModelBundle:
     """从同一训练目录读取特征配置、股票池和两侧模型，校验模型接口。"""
     from lightgbm import Booster
 
     model_dir = project / "models"
+    texts = (_trusted_text(model_dir, "buy", buy_hash), _trusted_text(model_dir, "sell", sell_hash))
     config = yaml.safe_load((model_dir / "config_snapshot.yaml").read_text(encoding="utf-8"))
     config["signal"] = yaml.safe_load((project / "config.yaml").read_text(encoding="utf-8"))["signal"]
     buy_meta, sell_meta = [json.loads((model_dir / f"{side}_meta.json").read_text(encoding="utf-8"))
                            for side in ("buy", "sell")]
     # Windows 下用 Python 打开模型文本，确保训练目录可包含中文。
-    buy, sell = [Booster(model_str=(model_dir / f"{side}_model.txt").read_text(encoding="utf-8"))
-                 for side in ("buy", "sell")]
+    buy, sell = [Booster(model_str=value) for value in texts]
     features = buy_meta["features"]
     if features != sell_meta["features"] or features != buy.feature_name() or features != sell.feature_name():
         raise ValueError("买卖模型的特征名称或顺序与训练元数据不一致")

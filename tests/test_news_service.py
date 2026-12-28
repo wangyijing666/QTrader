@@ -231,3 +231,12 @@ def test_foreground_gets_next_request_when_both_are_waiting(monkeypatch: pytest.
         queued_foreground.result(3)
 
     assert order == ["foreground", "background"]
+
+
+def test_public_suggest_parameters(monkeypatch: pytest.MonkeyPatch) -> None:
+    """公共名称查询仅发送搜索词、类型和条数。"""
+    response = SimpleNamespace(json=lambda: {"QuotationCodeTable": {"Data": []}})
+    getter = Mock(return_value=response)
+    monkeypatch.setattr(ns.requests, "get", getter)
+    ns._suggest_stock_code("银行")
+    assert set(getter.call_args.kwargs["params"]) == {"input", "type", "count"}

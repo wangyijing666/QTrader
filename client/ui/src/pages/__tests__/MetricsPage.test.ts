@@ -258,7 +258,8 @@ describe('MetricsPage（指标看板）', () => {
   })
 
   it('取消清除保留历史；确认后从新起点重载，丢弃晚到的旧刷新结果', async () => {
-    const confirm = vi.spyOn(window, 'confirm').mockReturnValueOnce(false).mockReturnValueOnce(true)
+    const confirm = vi.fn().mockReturnValueOnce(false).mockReturnValueOnce(true)
+    vi.stubGlobal('confirm', confirm)
     const wrapper = mount(MetricsPage)
     try {
       await flushPromises()
@@ -285,7 +286,7 @@ describe('MetricsPage（指标看板）', () => {
       expect(mocks.getEvalHistory).toHaveBeenLastCalledWith(0)
     } finally {
       wrapper.unmount()
-      confirm.mockRestore()
+      vi.unstubAllGlobals()
     }
   })
 

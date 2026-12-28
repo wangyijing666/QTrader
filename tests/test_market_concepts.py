@@ -6,6 +6,8 @@ from types import SimpleNamespace
 from typing import Any
 from urllib.parse import parse_qs, urlsplit
 
+from unittest.mock import Mock
+
 import httpx
 import pytest
 
@@ -339,3 +341,12 @@ def test_fetch_reads_same_board_and_excludes_today_open_bar(monkeypatch: pytest.
     assert result["as_of"] == "2026-11-25"
     assert result["data"]["price_basis"] == "收盘日线"
     assert [bar["date"] for bar in result["data"]["daily"]] == ["2026-11-24", "2026-11-25"]
+
+
+def test_public_suggest_parameters(monkeypatch: pytest.MonkeyPatch) -> None:
+    """公共名称查询仅发送搜索词、类型和条数。"""
+    response = {"QuotationCodeTable": {"Data": []}}
+    getter = Mock(return_value=response)
+    monkeypatch.setattr(concepts, "_json_get", getter)
+    concepts._suggest("银行")
+    assert set(getter.call_args.args[1]) == {"input", "type", "count"}

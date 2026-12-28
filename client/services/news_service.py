@@ -276,7 +276,7 @@ def resolve_stock_code(code: str) -> str:
 def _suggest_stock_code(query: str) -> str:
     """用东财 suggest 接口按名称查 A 股代码，返回 '600519.SH' 格式；无结果返回空串"""
     url = "https://searchapi.eastmoney.com/api/suggest/get"
-    params = {"input": query, "type": "14", "token": "D43BF722C8E33BDC906FB84D85E326E8", "count": "5"}
+    params = {"input": query, "type": "14", "count": "5"}
     try:
         resp = requests.get(url, params=params, headers=_HEADERS, timeout=6)
         table = resp.json().get("QuotationCodeTable", {}).get("Data", [])

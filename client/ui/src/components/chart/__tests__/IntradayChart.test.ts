@@ -16,7 +16,7 @@ vi.mock('echarts', () => ({
   init: vi.fn(() => mockChart),
   default: { init: vi.fn(() => mockChart) },
   graphic: {
-    LinearGradient: vi.fn(() => ({})),
+    LinearGradient: vi.fn(class {}),
   },
 }))
 

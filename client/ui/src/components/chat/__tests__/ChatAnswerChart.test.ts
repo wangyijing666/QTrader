@@ -40,6 +40,7 @@ describe('对话图表', () => {
     expect(wrapper.text()).toContain('-4.10%')
     expect(wrapper.text()).toContain('38.36 元')
     expect(plot.setOption.mock.calls[0][0].series[0]).toMatchObject({ connectNulls: false, data: [0, null, -4.1] })
+    expect(plot.setOption.mock.calls[0][0].tooltip.triggerOn).toBe('mousemove|click|mousewheel')
     await wrapper.get('select').setValue('1')
     expect(wrapper.text()).toContain('暂无数据')
     await wrapper.get('select').setValue('0')
