@@ -1,0 +1,1477 @@
+{
+  "version": 1,
+  "regressions": {
+    "get_similar_history": [
+      "tests/test_similar_search.py::TestFindSimilar"
+    ],
+    "get_similar_trades": [
+      "tests/test_ump_edge.py::TestSearchSimilar::test_sorted_by_similarity",
+      "tests/test_ump_edge.py::TestEdgeVote::test_insufficient_sample_neutral"
+    ],
+    "scan_market_patterns": [
+      "tests/test_ai_tools.py::TestScanMarketPatterns"
+    ],
+    "scan_strategy": [
+      "tests/test_ai_tools.py::TestScanStrategyTool"
+    ],
+    "stock_select": [
+      "tests/test_market_stock_selection.py::test_same_request_uses_different_market_rules",
+      "tests/test_market_stock_selection.py::test_explicit_as_of_restricts_both_archives_and_price_reads",
+      "tests/test_market_stock_selection.py::test_weak_market_can_return_no_candidates_with_valid_evidence",
+      "tests/test_market_stock_selection.py::test_missing_shared_price_proof_cannot_support_a_market_label"
+    ],
+    "explain_stock_move": [
+      "tests/test_stock_move_explanation.py"
+    ],
+    "fin_base_market_indicator_query": [
+      "tests/test_market_indicator_query.py::test_duplicate_groups_share_one_read_and_keep_order",
+      "tests/test_market_indicator_query.py::test_validation_preserves_other_groups",
+      "tests/test_market_indicator_query.py::test_same_target_separate_source_permissions",
+      "tests/test_market_indicator_sources.py",
+      "tests/test_market_indicator_math.py"
+    ],
+    "fin_base_oper_indicator_query": [
+      "tests/test_operating_indicator_query.py::test_common_period_and_one_read_per_report",
+      "tests/test_operating_indicator_query.py::test_future_end_of_day_and_no_older_period_substitution",
+      "tests/test_operating_indicator_sources.py",
+      "tests/test_operating_indicator_math.py"
+    ],
+    "fin_base_stock_indicator_query": [
+      "tests/test_stock_indicators.py",
+      "tests/test_stock_indicator_calculations.py",
+      "tests/test_stock_indicator_quarter_revision.py"
+    ],
+    "query_company_event_progress": [
+      "tests/test_company_event_progress.py"
+    ],
+    "query_company_ir_activity": [
+      "tests/test_company_ir.py"
+    ],
+    "query_etf_holdings_comparison": [
+      "tests/test_etf_holdings_comparison.py"
+    ],
+    "query_stock_unlock_reduction": [
+      "tests/test_stock_unlock_reduction.py"
+    ],
+    "get_market_overview": [
+      "tests/test_tools_market_coverage.py::TestGetMarketOverview"
+    ],
+    "get_market_status": [
+      "tests/test_tools_market_coverage.py::TestGetMarketStatus"
+    ],
+    "get_sector": [
+      "tests/test_tools_market_coverage.py::TestGetSector"
+    ],
+    "get_sector_list": [
+      "tests/test_tools_market_coverage.py::TestGetSectorList"
+    ],
+    "get_sector_members": [
+      "tests/test_tools_market_coverage.py::TestGetSectorMembers"
+    ],
+    "get_sector_rotation": [
+      "tests/test_tools_market_coverage.py::test_sector_rotation_action_preserves_momentum_and_detail_history",
+      "tests/test_sector_rotation_intraday.py::test_explicit_gap_never_uses_a_different_slot"
+    ],
+    "get_sector_sentiment": [
+      "tests/test_tools_market_coverage.py::TestGetSectorSentiment"
+    ],
+    "analyze_intraday": [
+      "tests/test_agent_query_freshness.py::test_agent_minute_analysis_stops_before_model_for_previous_date",
+      "tests/test_intraday_analysis.py::TestAnalyzeIntraday::test_happy_path"
+    ],
+    "get_5day_intraday": [
+      "tests/test_tools_market_coverage.py::TestGet5DayIntraday"
+    ],
+    "get_intraday_data": [
+      "tests/test_tdx_intraday_fallback.py::test_get_intraday_by_date_reads_tdx_when_qmt_unavailable",
+      "tests/test_tdx_intraday_fallback.py::test_get_intraday_by_date_falls_back_when_channel_empty"
+    ],
+    "get_intraday_tactics": [
+      "tests/test_agent_query_freshness.py::test_intraday_tactics_reject_stale_benchmark",
+      "tests/test_intraday_tactics.py::test_flat_series_neutral",
+      "tests/test_intraday_tactics.py::test_markers_no_lookahead"
+    ],
+    "backtest_review": [
+      "tests/test_ai_tools.py::TestBacktestReviewTool"
+    ],
+    "backtest_strategy": [
+      "tests/test_ai_tools.py::TestBacktestStrategy"
+    ],
+    "get_factor_research_report": [
+      "tests/test_spec119_impact_factors.py::test_report_action_uses_read_archive_and_the_requested_scope",
+      "tests/test_spec119_impact_factors.py::test_full_catalog_latest_run_and_exact_report_use_distinct_archives"
+    ],
+    "query_strategy": [
+      "tests/test_tools_strategy_file_coverage.py::TestGetStrategyList",
+      "tests/test_tools_strategy_file_coverage.py::TestGetStrategyDetail"
+    ],
+    "review_signal": [
+      "tests/test_ai_tools.py::TestReviewSignalTool",
+      "tests/test_agent_query_freshness.py::test_stale_factors_do_not_start_review_model"
+    ],
+    "get_news_sentiment": [
+      "tests/test_diagnostic_tools.py::TestNewsSentiment"
+    ],
+    "get_report_data": [
+      "tests/test_regression.py::TestReportTool"
+    ],
+    "get_stock_news": [
+      "tests/test_tools_market_coverage.py::TestGetStockNews"
+    ],
+    "search_deepseek_news": [
+      "tests/test_action_registration.py::test_deepseek_news_search_projects_relevant_hits"
+    ],
+    "search_research_kb": [
+      "tests/test_knowledge_kb_tool.py::TestPassThrough",
+      "tests/test_knowledge_kb_tool.py::TestFailureIsNotAbstain"
+    ],
+    "web_search": [
+      "tests/test_tools_strategy_file_coverage.py::TestWebSearch"
+    ],
+    "get_calendar_events": [
+      "tests/test_tools_market_coverage.py::TestGetCalendarEvents"
+    ],
+    "get_catalyst_events": [
+      "tests/test_tools_market_coverage.py::TestGetCatalystEvents"
+    ],
+    "get_macro_indicators": [
+      "tests/test_tools_market_coverage.py::TestGetMacroIndicators"
+    ],
+    "get_morning_brief": [
+      "tests/test_diagnostic_tools.py::TestMorningBrief"
+    ],
+    "get_post_market_review": [
+      "tests/test_post_market_review_tool.py"
+    ],
+    "cancel_order": [
+      "tests/test_tools_strategy_file_coverage.py::TestCancelOrder"
+    ],
+    "get_portfolio": [
+      "tests/test_regression.py::TestTradeToolsRegression::test_get_account_asset",
+      "tests/test_regression.py::TestTradeToolsRegression::test_get_positions",
+      "tests/test_account_trade_date.py::test_new_open_session_rejects_previous_day_quotes",
+      "tests/test_regression.py::TestTradeToolsRegression::test_failed_portfolio_summary_is_not_empty"
+    ],
+    "get_today_deals": [
+      "tests/test_regression.py::test_account_activity_keeps_empty_and_unavailable_distinct[deals]",
+      "tests/test_qmt_shared_service.py::test_activity_uses_the_requested_day_and_stock_side[deal-Trade-m_nVolume-m_dPrice]",
+      "tests/test_account_trade_date.py::test_trade_activity_accepts_cross_midnight_read_and_rejects_opening_race"
+    ],
+    "get_today_orders": [
+      "tests/test_regression.py::test_account_activity_keeps_empty_and_unavailable_distinct[orders]",
+      "tests/test_qmt_shared_service.py::test_activity_uses_the_requested_day_and_stock_side[order-Insert-m_nVolumeTotalOriginal-m_dLimitPrice]"
+    ],
+    "get_trade_plan": [
+      "tests/test_trade_plan_tool.py::TestGetTradePlan"
+    ],
+    "place_order": [
+      "tests/test_regression.py::TestTradeToolsRegression::test_place_order_returns_alert_only",
+      "tests/test_regression.py::TestTradeToolsRegression::test_place_order_invalid_side",
+      "tests/test_regression.py::TestTradeToolsRegression::test_place_order_missing_code"
+    ],
+    "list_stock_files": [
+      "tests/test_tools_strategy_file_coverage.py::TestListStockFiles"
+    ],
+    "read_stock_file": [
+      "tests/test_tools_strategy_file_coverage.py::TestReadStockFile"
+    ],
+    "save_memory": [],
+    "search_memory": [],
+    "write_stock_file": [
+      "tests/test_tools_strategy_file_coverage.py::TestWriteStockFile::test_write_then_read_roundtrip",
+      "tests/test_tools_strategy_file_coverage.py::TestWriteStockFile::test_existing_trade_plan_file_is_read_only",
+      "tests/test_tools_strategy_file_coverage.py::TestWriteStockFile::test_whitelist_rejects_other_files"
+    ],
+    "calculate_expression": [
+      "tests/test_calculate_expression.py"
+    ],
+    "query_trading_day": [
+      "tests/test_query_trading_day.py"
+    ],
+    "get_data_health": [
+      "tests/test_diagnostic_tools.py::TestDataHealth"
+    ],
+    "get_system_health": [
+      "tests/test_diagnostic_tools.py::TestSystemHealth"
+    ]
+  },
+  "tdx_day": {
+    "source": "通达信 vipdoc 原始 .day 文件。每行是当日原始 32 字节，依次为 2026-11-11、2026-11-12，按日期升序。价格字段单位为分，成交量为股，成交额为元。",
+    "records": {
+      "sh600519": [
+        "f728350174340200b2340200a8230200c6230200fce6a74f97cd3c0000000000",
+        "f8283501f92002002c2702003b1e0200e32602002635874fae65310000000100"
+      ],
+      "sz000858": [
+        "f7283501051d0000051d00002a1c0000471c0000e60b014f2860c60100000000",
+        "f8283501281c00008d1c0000121c00005f1c0000c3c0c24eaccf570100000100"
+      ]
+    }
+  },
+  "cases": [
+    {
+      "id": "calc-precision-0",
+      "tool": "calculate_expression",
+      "kind": "invalid",
+      "basis": "Spec 124 规定精度是 1 至 100 的整数；布尔值不属于精度。",
+      "text_fields": ["error"],
+      "args": {"expression":"1 + 2","precision":0},
+      "expect": {"status":"invalid_request","result":null}
+    },
+    {
+      "id": "calc-precision-1",
+      "tool": "calculate_expression",
+      "kind": "value",
+      "basis": "Spec 124 规定精度是 1 至 100 的整数；布尔值不属于精度。",
+      "args": {"expression":"1 + 2","precision":1},
+      "expect": {"status":"ok","formula":"1 + 2","precision":1},
+      "decimal_result": "3"
+    },
+    {
+      "id": "calc-precision-100",
+      "tool": "calculate_expression",
+      "kind": "value",
+      "basis": "Spec 124 规定精度是 1 至 100 的整数；布尔值不属于精度。",
+      "args": {"expression":"1 + 2","precision":100},
+      "expect": {"status":"ok","formula":"1 + 2","precision":100},
+      "decimal_result": "3"
+    },
+    {
+      "id": "calc-precision-101",
+      "tool": "calculate_expression",
+      "kind": "invalid",
+      "basis": "Spec 124 规定精度是 1 至 100 的整数；布尔值不属于精度。",
+      "text_fields": ["error"],
+      "args": {"expression":"1 + 2","precision":101},
+      "expect": {"status":"invalid_request","result":null}
+    },
+    {
+      "id": "calc-precision-true",
+      "tool": "calculate_expression",
+      "kind": "invalid",
+      "basis": "Spec 124 规定精度是 1 至 100 的整数；布尔值不属于精度。",
+      "text_fields": ["error"],
+      "args": {"expression":"1 + 2","precision":true},
+      "expect": {"status":"invalid_request","result":null}
+    },
+    {
+      "id": "calc-zero",
+      "tool": "calculate_expression",
+      "kind": "value",
+      "basis": "同值相减为零，保留计量单位和两位小数。",
+      "args": {"expression":"price - cost","variables":{"price":"12.50","cost":"12.50"},"unit":"元"},
+      "expect": {"status":"ok","unit":"元","inputs":{"price":"12.50","cost":"12.50"}},
+      "decimal_result": "0.00"
+    },
+    {
+      "id": "calc-decimal",
+      "tool": "calculate_expression",
+      "kind": "value",
+      "basis": "按十进制求和。",
+      "args": {"expression":"0.1 + 0.2","variables":{},"unit":"元"},
+      "expect": {"status":"ok","unit":"元","inputs":{}},
+      "decimal_result": "0.3"
+    },
+    {
+      "id": "calc-recovery",
+      "tool": "calculate_expression",
+      "kind": "value",
+      "basis": "本金 100，亏损后剩 80，回到本金需涨 25%。",
+      "args": {"expression":"loss / (1 - loss) * 100","variables":{"loss":"0.20"},"unit":"%"},
+      "expect": {"status":"ok","unit":"%","inputs":{"loss":"0.20"}},
+      "decimal_result": "25.00"
+    },
+    {
+      "id": "calc-tie-even",
+      "tool": "calculate_expression",
+      "kind": "value",
+      "basis": "按十进制就近取偶舍入。",
+      "args": {"expression":"round(x, 2)","variables":{"x":"1.245"},"unit":"元"},
+      "expect": {"status":"ok","unit":"元","inputs":{"x":"1.245"}},
+      "decimal_result": "1.24"
+    },
+    {
+      "id": "calc-zero-divisor",
+      "tool": "calculate_expression",
+      "kind": "invalid",
+      "basis": "除数、变量和有限十进制输入须符合 Spec 124。",
+      "text_fields": ["error"],
+      "args": {"expression":"price / shares","variables":{"price":"7","shares":"0"}},
+      "expect": {"status":"invalid_request","result":null}
+    },
+    {
+      "id": "calc-missing-var",
+      "tool": "calculate_expression",
+      "kind": "invalid",
+      "basis": "除数、变量和有限十进制输入须符合 Spec 124。",
+      "text_fields": ["error"],
+      "args": {"expression":"price / shares","variables":{"price":"7"}},
+      "expect": {"status":"invalid_request","result":null}
+    },
+    {
+      "id": "calc-nonfinite",
+      "tool": "calculate_expression",
+      "kind": "invalid",
+      "basis": "除数、变量和有限十进制输入须符合 Spec 124。",
+      "text_fields": ["error"],
+      "args": {"expression":"price","variables":{"price":"NaN"}},
+      "expect": {"status":"invalid_request","result":null}
+    },
+    {
+      "id": "calendar-holiday-empty",
+      "tool": "query_trading_day",
+      "kind": "empty",
+      "basis": "Spec 125 D08，2025 年国庆休市区间在冻结日历内。",
+      "fixture": "exchange_days",
+      "absent": ["error"],
+      "args": {"operation":"range","start_date":"2025-10-01","end_date":"2025-10-08"},
+      "expect": {"status":"ok","trading_days":[],"count":0}
+    },
+    {
+      "id": "calendar-range-inclusive",
+      "tool": "query_trading_day",
+      "kind": "value",
+      "basis": "Spec 125 D07，区间含首尾，逐日与两所国庆安排对照。",
+      "fixture": "exchange_days",
+      "text_fields": ["source"],
+      "args": {"operation":"range","start_date":"2025-09-29","end_date":"2025-10-10"},
+      "expect": {"status":"ok","trading_days":["2025-09-29","2025-09-30","2025-10-09","2025-10-10"],"count":4}
+    },
+    {
+      "id": "calendar-work-saturday",
+      "tool": "query_trading_day",
+      "kind": "value",
+      "basis": "Spec 125 D03，调休上班的周六仍为休市日。",
+      "fixture": "exchange_days",
+      "args": {"operation":"is_open","date":"2025-10-11"},
+      "expect": {"status":"ok","is_open":false}
+    },
+    {
+      "id": "calendar-neighbors-edge",
+      "tool": "query_trading_day",
+      "kind": "partial",
+      "basis": "冻结日历最后一天只可核验前一个交易日。",
+      "fixture": "exchange_days",
+      "text_fields": ["reason"],
+      "args": {"operation":"neighbors","date":"2025-10-13"},
+      "expect": {"status":"partial","previous":"2025-10-10","next":null}
+    },
+    {
+      "id": "calendar-outside",
+      "tool": "query_trading_day",
+      "kind": "unavailable",
+      "basis": "仅在已核验的覆盖范围内判断开休市。",
+      "fixture": "exchange_days",
+      "absent": ["is_open","count"],
+      "text_fields": ["reason"],
+      "args": {"operation":"is_open","date":"2099-03-02"},
+      "expect": {"status":"unavailable","coverage":{"start":"2025-09-26","end":"2025-10-13"}}
+    },
+    {
+      "id": "calendar-inverted",
+      "tool": "query_trading_day",
+      "kind": "invalid",
+      "basis": "起始日超过结束日，保留输入顺序。",
+      "fixture": "exchange_days",
+      "absent": ["trading_days","count"],
+      "text_fields": ["reason"],
+      "args": {"operation":"range","start_date":"2025-10-10","end_date":"2025-10-09"},
+      "expect": {"status":"invalid_request"}
+    },
+    {
+      "id": "calendar-unsupported-market",
+      "tool": "query_trading_day",
+      "kind": "unsupported",
+      "basis": "A 股日历不能证明香港市场开市。",
+      "fixture": "exchange_days",
+      "absent": ["is_open"],
+      "text_fields": ["reason"],
+      "args": {"operation":"is_open","market":"HK","date":"2025-10-09"},
+      "expect": {"status":"unsupported_market","market":"HK"}
+    },
+    {
+      "id": "stock-two-symbols",
+      "tool": "fin_base_stock_indicator_query",
+      "kind": "value",
+      "basis": "通达信原始日线收盘价以分存储；茅台 141027 分，五粮液 7263 分。茅台价格另与 11 月 12 日 QMT 快照对账。",
+      "fixture": "raw_daily",
+      "text_fields": ["results.0.evidence_ref","results.1.evidence_ref"],
+      "args": {
+        "requests": [
+          {
+            "symbols": ["000858.SZ","600519.SH"],
+            "metrics": ["close"],
+            "time": {"mode":"on_date","date":"2026-11-12"}
+          }
+        ]
+      },
+      "expect": {
+        "status": "ok",
+        "results": [
+          {
+            "request_index": 0,
+            "symbol": "000858.SZ",
+            "metric": "close",
+            "status": "ok",
+            "trade_date": "2026-11-12",
+            "value": 72.63,
+            "unit": "元/股",
+            "basis": "raw",
+            "source": "通达信原始日线"
+          },
+          {
+            "request_index": 0,
+            "symbol": "600519.SH",
+            "metric": "close",
+            "status": "ok",
+            "trade_date": "2026-11-12",
+            "value": 1410.27,
+            "unit": "元/股",
+            "basis": "raw",
+            "source": "通达信原始日线"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stock-multi-group-units",
+      "tool": "fin_base_stock_indicator_query",
+      "kind": "value",
+      "basis": "通达信原始数量为 3237294 股，原始成交额为 4536814592 元；按 100 股/手、1 亿（元）分别换算。",
+      "fixture": "raw_daily",
+      "args": {
+        "requests": [
+          {
+            "symbols": ["600519.SH"],
+            "metrics": ["volume"],
+            "time": {"mode":"on_date","date":"2026-11-12"},
+            "display_unit": "手"
+          },
+          {
+            "symbols": ["600519.SH"],
+            "metrics": ["amount"],
+            "time": {"mode":"on_date","date":"2026-11-12"},
+            "display_unit": "亿元"
+          }
+        ]
+      },
+      "expect": {
+        "status": "ok",
+        "results": [
+          {
+            "request_index": 0,
+            "symbol": "600519.SH",
+            "metric": "volume",
+            "status": "ok",
+            "trade_date": "2026-11-12",
+            "value": 32372.94,
+            "unit": "手",
+            "basis": "raw",
+            "source": "通达信原始日线",
+            "unit_conversion": {"source_value":3237294,"source_unit":"股","divisor":100}
+          },
+          {
+            "request_index": 1,
+            "symbol": "600519.SH",
+            "metric": "amount",
+            "status": "ok",
+            "trade_date": "2026-11-12",
+            "value": 45.36814592,
+            "unit": "亿元",
+            "basis": "raw",
+            "source": "通达信原始日线",
+            "currency": "CNY",
+            "unit_conversion": {"source_value":4536814592,"source_unit":"元","divisor":100000000}
+          }
+        ]
+      }
+    },
+    {
+      "id": "stock-partial-missing",
+      "tool": "fin_base_stock_indicator_query",
+      "kind": "partial",
+      "basis": "冻结日线包仅含茅台和五粮液，招商银行在本次样本中没有日线；保留请求顺序。",
+      "fixture": "raw_daily",
+      "text_fields": ["results.0.reason","results.1.evidence_ref"],
+      "args": {
+        "requests": [
+          {
+            "symbols": ["600036.SH","600519.SH"],
+            "metrics": ["close"],
+            "time": {"mode":"on_date","date":"2026-11-12"}
+          }
+        ]
+      },
+      "expect": {
+        "status": "partial",
+        "results": [
+          {"request_index":0,"symbol":"600036.SH","metric":"close","status":"unavailable","value":null},
+          {
+            "request_index": 0,
+            "symbol": "600519.SH",
+            "metric": "close",
+            "status": "ok",
+            "trade_date": "2026-11-12",
+            "value": 1410.27,
+            "unit": "元/股",
+            "basis": "raw",
+            "source": "通达信原始日线"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stock-before-close",
+      "tool": "fin_base_stock_indicator_query",
+      "kind": "unavailable",
+      "basis": "请求截止早于北京时间收盘一秒，当日文件中真实收盘价在该时点尚不可见。",
+      "fixture": "raw_daily",
+      "text_fields": ["results.0.reason"],
+      "args": {
+        "requests": [
+          {
+            "symbols": ["600519.SH"],
+            "metrics": ["close"],
+            "time": {"mode":"on_date","date":"2026-11-12"},
+            "known_at": "2026-11-12T14:59:59+08:00"
+          }
+        ]
+      },
+      "expect": {
+        "status": "unavailable",
+        "results": [{"symbol":"600519.SH","metric":"close","status":"unavailable","value":null}]
+      }
+    },
+    {
+      "id": "stock-at-close",
+      "tool": "fin_base_stock_indicator_query",
+      "kind": "value",
+      "basis": "同一证券同一天，截止到收盘时允许交付原始日线。",
+      "fixture": "raw_daily",
+      "args": {
+        "requests": [
+          {
+            "symbols": ["600519.SH"],
+            "metrics": ["close"],
+            "time": {"mode":"on_date","date":"2026-11-12"},
+            "known_at": "2026-11-12T15:00:00+08:00"
+          }
+        ]
+      },
+      "expect": {
+        "status": "ok",
+        "results": [
+          {
+            "request_index": 0,
+            "symbol": "600519.SH",
+            "metric": "close",
+            "status": "ok",
+            "trade_date": "2026-11-12",
+            "value": 1410.27,
+            "unit": "元/股",
+            "basis": "raw",
+            "source": "通达信原始日线"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stock-previous-date",
+      "tool": "fin_base_stock_indicator_query",
+      "kind": "value",
+      "basis": "相邻交易日使用各自的原始记录；11 月 11 日茅台收盘为 140230 分。",
+      "fixture": "raw_daily",
+      "args": {
+        "requests": [{"symbols":["600519.SH"],"metrics":["close"],"time":{"mode":"on_date","date":"2026-11-11"}}]
+      },
+      "expect": {
+        "status": "ok",
+        "results": [
+          {
+            "request_index": 0,
+            "symbol": "600519.SH",
+            "metric": "close",
+            "status": "ok",
+            "trade_date": "2026-11-11",
+            "value": 1402.3,
+            "unit": "元/股",
+            "basis": "raw",
+            "source": "通达信原始日线"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stock-unknown-field",
+      "tool": "fin_base_stock_indicator_query",
+      "kind": "partial",
+      "basis": "查询可交付收盘价和目录外字段；目录外字段保留原名。",
+      "fixture": "raw_daily",
+      "text_fields": ["results.1.reason"],
+      "args": {
+        "requests": [{"symbols":["600519.SH"],"metrics":["close","预测PE"],"time":{"mode":"on_date","date":"2026-11-12"}}]
+      },
+      "expect": {
+        "status": "partial",
+        "results": [
+          {
+            "request_index": 0,
+            "symbol": "600519.SH",
+            "metric": "close",
+            "status": "ok",
+            "trade_date": "2026-11-12",
+            "value": 1410.27,
+            "unit": "元/股",
+            "basis": "raw",
+            "source": "通达信原始日线"
+          },
+          {"symbol":"600519.SH","metric":"预测PE","status":"unsupported","value":null}
+        ]
+      }
+    },
+    {
+      "id": "stock-empty-request",
+      "tool": "fin_base_stock_indicator_query",
+      "kind": "invalid",
+      "basis": "Spec 123 要求非空的分组请求。",
+      "text_fields": ["error"],
+      "args": {"requests":[]},
+      "expect": {"status":"invalid_request","results":[]}
+    },
+    {
+      "id": "market-quote-price-and-percent",
+      "tool": "fin_base_market_indicator_query",
+      "kind": "value",
+      "basis": "独立对照通达信收盘 1410.27 元、前收 1402.30 元与 QMT 同时点快照；涨幅为 7.97 ÷ 1402.30 × 100。",
+      "fixture": "qmt_snapshot",
+      "args": {
+        "requests": [
+          {
+            "target": {"type":"stock","code":"600519.SH"},
+            "period": "snapshot",
+            "time": {"mode":"at","at":"2026-11-12T15:00:01+08:00"},
+            "metrics": [{"name":"last_price"},{"name":"change_pct"}]
+          },
+          {
+            "target": {"type":"stock","code":"600036.SH"},
+            "period": "snapshot",
+            "time": {"mode":"at","at":"2026-11-12T15:00:02+08:00"},
+            "metrics": [{"name":"last_price"}]
+          }
+        ]
+      },
+      "expect": {
+        "status": "ok",
+        "results": [
+          {
+            "request_index": 0,
+            "target": {"type":"stock","code":"600519.SH"},
+            "status": "ok",
+            "metric": "last_price",
+            "points": [{"as_of":"2026-11-12T15:00:01+08:00","value":1410.27,"unit":"元/股"}],
+            "evidence": {"source":"QMT","code":"600519.SH","as_of":"2026-11-12T15:00:01+08:00"}
+          },
+          {
+            "request_index": 0,
+            "target": {"type":"stock","code":"600519.SH"},
+            "status": "ok",
+            "metric": "change_pct",
+            "points": [{"as_of":"2026-11-12T15:00:01+08:00","value":0.5683519931541039,"unit":"%"}],
+            "evidence": {"source":"QMT","code":"600519.SH","as_of":"2026-11-12T15:00:01+08:00"}
+          },
+          {
+            "request_index": 1,
+            "target": {"type":"stock","code":"600036.SH"},
+            "status": "ok",
+            "metric": "last_price",
+            "points": [{"as_of":"2026-11-12T15:00:02+08:00","value":42.63,"unit":"元/股"}],
+            "evidence": {"source":"QMT","code":"600036.SH","as_of":"2026-11-12T15:00:02+08:00"}
+          }
+        ]
+      }
+    },
+    {
+      "id": "market-quote-one-second-later",
+      "tool": "fin_base_market_indicator_query",
+      "kind": "partial",
+      "basis": "QMT 留存中茅台成交时间为 15:00:01，招商银行为 15:00:02；查询截至 15:00:01，且没有更早归档时，只能交付茅台的报价。",
+      "fixture": "qmt_snapshot",
+      "args": {
+        "requests": [
+          {
+            "target": {"type":"stock","code":"600519.SH"},
+            "period": "snapshot",
+            "time": {"mode":"at","at":"2026-11-12T15:00:01+08:00"},
+            "metrics": [{"name":"last_price"}]
+          },
+          {
+            "target": {"type":"stock","code":"600036.SH"},
+            "period": "snapshot",
+            "time": {"mode":"at","at":"2026-11-12T15:00:01+08:00"},
+            "metrics": [{"name":"last_price"}]
+          }
+        ]
+      },
+      "expect": {
+        "status": "partial",
+        "results": [
+          {
+            "request_index": 0,
+            "target": {"type":"stock","code":"600519.SH"},
+            "status": "ok",
+            "metric": "last_price",
+            "points": [{"as_of":"2026-11-12T15:00:01+08:00","value":1410.27,"unit":"元/股"}],
+            "evidence": {"source":"QMT","code":"600519.SH","as_of":"2026-11-12T15:00:01+08:00"}
+          },
+          {
+            "request_index": 1,
+            "target": {"type":"stock","code":"600036.SH"},
+            "metric": "last_price",
+            "status": "unavailable",
+            "points": []
+          }
+        ]
+      },
+      "text_fields": ["results.1.reason"]
+    },
+    {
+      "id": "market-empty-request",
+      "tool": "fin_base_market_indicator_query",
+      "kind": "invalid",
+      "basis": "市场指标请求须至少包含一组标的。",
+      "text_fields": ["reason"],
+      "args": {"requests":[]},
+      "expect": {"status":"invalid_request","results":[]}
+    },
+    {
+      "id": "order-confirmed-empty",
+      "tool": "get_today_orders",
+      "kind": "empty",
+      "basis": "已核验的当日 QMT 读数返回空列表，保持读取日和来源。",
+      "fixture": "account_source",
+      "upstream": {
+        "kind": "order",
+        "record": {"source":"qmt_shared","trade_date":"2026-11-12","read_at":"2026-11-12T15:10:00+08:00","rows":[]}
+      },
+      "absent": ["error"],
+      "args": {},
+      "expect": {
+        "data": {"source":"qmt_shared","trade_date":"2026-11-12","read_at":"2026-11-12T15:10:00+08:00","rows":[]}
+      }
+    },
+    {
+      "id": "order-unavailable",
+      "tool": "get_today_orders",
+      "kind": "unavailable",
+      "basis": "同一只读接口报告连接不可用。",
+      "fixture": "account_source",
+      "upstream": {"kind":"order","offline":true},
+      "absent": ["data"],
+      "text_fields": ["error"],
+      "args": {},
+      "expect": {"reason_code":"qmt_order_unavailable"}
+    },
+    {
+      "id": "deal-confirmed-empty",
+      "tool": "get_today_deals",
+      "kind": "empty",
+      "basis": "已核验的当日 QMT 读数返回空列表，保持读取日和来源。",
+      "fixture": "account_source",
+      "upstream": {
+        "kind": "deal",
+        "record": {"source":"qmt_shared","trade_date":"2026-11-12","read_at":"2026-11-12T15:10:00+08:00","rows":[]}
+      },
+      "absent": ["error"],
+      "args": {},
+      "expect": {
+        "data": {"source":"qmt_shared","trade_date":"2026-11-12","read_at":"2026-11-12T15:10:00+08:00","rows":[]}
+      }
+    },
+    {
+      "id": "deal-unavailable",
+      "tool": "get_today_deals",
+      "kind": "unavailable",
+      "basis": "同一只读接口报告连接不可用。",
+      "fixture": "account_source",
+      "upstream": {"kind":"deal","offline":true},
+      "absent": ["data"],
+      "text_fields": ["error"],
+      "args": {},
+      "expect": {"reason_code":"qmt_deal_unavailable"}
+    },
+    {
+      "id": "positions-confirmed-empty",
+      "tool": "get_portfolio",
+      "kind": "empty",
+      "basis": "仓位接口明确返回空列表。",
+      "fixture": "account_source",
+      "upstream": {"positions":[]},
+      "absent": ["error"],
+      "args": {"scope":"positions"},
+      "expect": {"data":{"positions":[]}}
+    },
+    {
+      "id": "positions-unreadable",
+      "tool": "get_portfolio",
+      "kind": "unavailable",
+      "basis": "仓位接口未取得结果，无法判断账户是否持仓。",
+      "fixture": "account_source",
+      "upstream": {"positions":null},
+      "absent": ["data"],
+      "text_fields": ["error"],
+      "args": {"scope":"positions"},
+      "expect": {"reason_code":"portfolio_positions_unavailable"}
+    },
+    {
+      "id": "positions-invalid-scope",
+      "tool": "get_portfolio",
+      "kind": "invalid",
+      "basis": "账户范围只能为 asset、positions、summary 或 all。",
+      "absent": ["data"],
+      "error_contains": "不支持的 scope: 'risk_percent'",
+      "args": {"scope":"risk_percent"},
+      "expect": {}
+    },
+    {
+      "id": "intraday-explicit-day",
+      "tool": "get_intraday_data",
+      "kind": "dispatch",
+      "basis": "固定上游分钟记录，核对代码归一、日期及本地读取约束。",
+      "fixture": "intraday_source",
+      "upstream": {
+        "code": "000858.SZ",
+        "day": "2026-11-12",
+        "local_only": true,
+        "data": {"code":"000858.SZ","trade_date":"2026-11-12","times":["1500"],"prices":[72.63]}
+      },
+      "args": {"code":"000858","trade_date":"2026-11-12","local_only":true},
+      "expect": {"data":{"code":"000858.SZ","trade_date":"2026-11-12","times":["1500"],"prices":[72.63]}}
+    },
+    {
+      "id": "intraday-missing-day",
+      "tool": "get_intraday_data",
+      "kind": "unavailable",
+      "basis": "指定日分钟服务返回无数据，不得补成当日收盘或其他日期。",
+      "fixture": "intraday_source",
+      "upstream": {"code":"000858.SZ","day":"2026-11-12","local_only":false,"data":null},
+      "absent": ["data"],
+      "text_fields": ["error"],
+      "args": {"code":"000858","trade_date":"2026-11-12"},
+      "expect": {"reason_code":"intraday_unavailable"}
+    },
+    {
+      "id": "intraday-code-required",
+      "tool": "get_intraday_data",
+      "kind": "invalid",
+      "basis": "证券代码必填。",
+      "error_contains": "缺少参数: code",
+      "absent": ["data"],
+      "args": {"code":" "},
+      "expect": {}
+    },
+    {
+      "id": "similar-trades-require-symbol",
+      "tool": "get_similar_trades",
+      "kind": "invalid",
+      "basis": "没有证券就无法生成因子快照。",
+      "error_contains": "无法识别股票代码",
+      "absent": ["data"],
+      "args": {"code":""},
+      "expect": {}
+    },
+    {
+      "id": "similar-trades-count-limit",
+      "tool": "get_similar_trades",
+      "kind": "dispatch",
+      "basis": "因子快照按标准证券代码取数，匹配条数按上限 50 派发。",
+      "fixture": "similar_trades",
+      "upstream": {"code":"000858.SZ","date":"2026-11-12","limit":50},
+      "args": {"code":"000858","top_n":51},
+      "expect": {"data":{"stock_code":"000858.SZ","date":"2026-11-12","matches":[]}}
+    },
+    {
+      "id": "search-memory-upper-limit",
+      "tool": "search_memory",
+      "kind": "dispatch",
+      "basis": "只在用户指定标的内检索，条数上限 20；成功且无命中时给出空集合。",
+      "fixture": "memory_reader",
+      "upstream": {"query":"仓位","stock_code":"600519.SH","top_k":20},
+      "absent": ["error"],
+      "args": {"query":"  仓位  ","stock_code":"600519.SH","top_k":21},
+      "expect": {"ok":true,"items":[]}
+    },
+    {
+      "id": "search-memory-matching-stock",
+      "tool": "search_memory",
+      "kind": "value",
+      "basis": "隔离检索返回一条指定股票的笔记。工具须保留原文、标的和记录编号。",
+      "fixture": "memory_reader",
+      "upstream": {
+        "query": "仓位",
+        "stock_code": "600519.SH",
+        "top_k": 1,
+        "items": [{"id":17,"stock_code":"600519.SH","content":"复核单笔仓位。"}]
+      },
+      "args": {"query":"仓位","stock_code":"600519.SH","top_k":1},
+      "absent": ["error"],
+      "expect": {"ok":true,"items":[{"id":17,"stock_code":"600519.SH","content":"复核单笔仓位。"}]}
+    },
+    {
+      "id": "search-memory-offline",
+      "tool": "search_memory",
+      "kind": "unavailable",
+      "basis": "存储读取失败和正常零命中有独立结果。",
+      "fixture": "memory_reader",
+      "upstream": {"query":"仓位","stock_code":"","top_k":1,"offline":true},
+      "text_fields": ["error"],
+      "args": {"query":"仓位","top_k":0},
+      "expect": {"ok":false,"items":[]}
+    },
+    {
+      "id": "save-memory-confirmed-input",
+      "tool": "save_memory",
+      "kind": "dispatch",
+      "basis": "宿主调用时保存用户原文和股票，回传该次写入的编号。",
+      "fixture": "memory_writer",
+      "upstream": {"kind":"rule","content":"缩小单笔仓位","stock_code":"600519.SH","tags":"仓位","id":17},
+      "args": {"content":"  缩小单笔仓位  ","kind":"rule","stock_code":"600519.SH","tags":"仓位"},
+      "expect": {"ok":true,"id":17}
+    },
+    {
+      "id": "save-memory-rejected",
+      "tool": "save_memory",
+      "kind": "unavailable",
+      "basis": "存储写入抛出异常时不能回传保存编号。",
+      "fixture": "memory_writer",
+      "upstream": {"kind":"summary","content":"规则","stock_code":"","tags":"","offline":true},
+      "text_fields": ["error"],
+      "absent": ["id"],
+      "args": {"content":"规则"},
+      "expect": {"ok":false}
+    },
+    {
+      "id": "save-memory-empty",
+      "tool": "save_memory",
+      "kind": "invalid",
+      "basis": "空白原文不能生成记忆编号。",
+      "text_fields": ["error"],
+      "absent": ["id"],
+      "args": {"content":"  "},
+      "expect": {"ok":false}
+    },
+    {
+      "id": "cancel-alert-only",
+      "tool": "cancel_order",
+      "kind": "dispatch",
+      "basis": "Spec 10 的撤单请求只生成告警，并回显请求标识。",
+      "text_fields": ["note"],
+      "args": {"order_id":" EVAL-01 "},
+      "expect": {"data":{"alert_type":"cancel","status":"alert_only","order_id":"EVAL-01"}}
+    },
+    {
+      "id": "similar-history-scope",
+      "tool": "get_similar_history",
+      "kind": "invalid",
+      "basis": "范围仅支持全市场及自选股，自定义行业不能扩大为全市场检索。",
+      "error_contains": "检索范围仅支持 all",
+      "absent": ["data"],
+      "args": {"code":"600519.SH","scope":"银行"},
+      "expect": {}
+    },
+    {
+      "id": "patterns-unknown",
+      "tool": "scan_market_patterns",
+      "kind": "invalid",
+      "basis": "目录外的 K 线形态名没有对应算法。",
+      "error_contains": "未知形态: ABSENT_PATTERN",
+      "absent": ["data"],
+      "args": {"func":"ABSENT_PATTERN"},
+      "expect": {}
+    },
+    {
+      "id": "strategy-missing-key",
+      "tool": "scan_strategy",
+      "kind": "invalid",
+      "basis": "策略扫描须有策略键。",
+      "error_contains": "缺少参数: strategy_key",
+      "absent": ["data"],
+      "args": {"strategy_key":" "},
+      "expect": {}
+    },
+    {
+      "id": "backtest-missing-symbol",
+      "tool": "backtest_strategy",
+      "kind": "invalid",
+      "basis": "仅有策略名无法回测一只股票。",
+      "error_contains": "缺少参数: stock_code",
+      "absent": ["data"],
+      "args": {"strategy_key":"macd-cross","stock_code":""},
+      "expect": {}
+    },
+    {
+      "id": "review-invalid-direction",
+      "tool": "review_signal",
+      "kind": "invalid",
+      "basis": "信号评审方向限于买入或卖出。",
+      "error_contains": "signal 仅支持 buy/sell",
+      "absent": ["data"],
+      "args": {"stock_code":"600519.SH","strategy_key":"macd-cross","signal":"hold"},
+      "expect": {}
+    },
+    {
+      "id": "backtest-review-missing-key",
+      "tool": "backtest_review",
+      "kind": "invalid",
+      "basis": "缺策略时不应开始回测或评审。",
+      "error_contains": "缺少参数: strategy_key",
+      "absent": ["data"],
+      "args": {"stock_code":"600519.SH","strategy_key":""},
+      "expect": {}
+    },
+    {
+      "id": "strategy-unknown",
+      "tool": "query_strategy",
+      "kind": "invalid",
+      "basis": "已确认目录中不存在该策略名。",
+      "error_contains": "未找到策略: __eval_absent_strategy__",
+      "absent": ["data"],
+      "args": {"strategy_key":"__eval_absent_strategy__"},
+      "expect": {}
+    },
+    {
+      "id": "selection-empty-count",
+      "tool": "stock_select",
+      "kind": "invalid",
+      "basis": "候选数量为零不满足选股请求。",
+      "text_fields": ["reason"],
+      "absent": ["data"],
+      "args": {"count":0},
+      "expect": {"status":"invalid_request","rows":[]}
+    },
+    {
+      "id": "stock-move-invalid-window",
+      "tool": "explain_stock_move",
+      "kind": "invalid",
+      "basis": "股票解读不能按零个交易日构造窗口，应要求澄清。",
+      "text_fields": ["reason"],
+      "absent": ["data"],
+      "args": {"symbol":"600519.SH","sessions":0},
+      "expect": {"status":"needs_clarification"}
+    },
+    {
+      "id": "operating-empty",
+      "tool": "fin_base_oper_indicator_query",
+      "kind": "invalid",
+      "basis": "分部经营查询至少需要一组证券与报告查询。",
+      "text_fields": ["reason"],
+      "absent": ["data"],
+      "args": {"requests":[]},
+      "expect": {"status":"invalid_request","results":[],"comparisons":[]}
+    },
+    {
+      "id": "company-event-invalid-type",
+      "tool": "query_company_event_progress",
+      "kind": "invalid",
+      "basis": "正式事项不支持把未定义事项解释成已知回购或分红。",
+      "text_fields": ["error"],
+      "absent": ["data"],
+      "args": {"symbol":"600519.SH","event_type":"未知事项"},
+      "expect": {"status":"invalid_request","reason_code":"company_event_invalid_request"}
+    },
+    {
+      "id": "issuer-ir-invalid-view",
+      "tool": "query_company_ir_activity",
+      "kind": "invalid",
+      "basis": "资料视图必须在已声明的类型中。",
+      "text_fields": ["error"],
+      "absent": ["data"],
+      "args": {"symbol":"600519.SH","view":"预测"},
+      "expect": {"status":"invalid_request","rows":[],"records":[]}
+    },
+    {
+      "id": "etf-empty-list",
+      "tool": "query_etf_holdings_comparison",
+      "kind": "invalid",
+      "basis": "持仓比较需要已确认的 ETF。",
+      "text_fields": ["error"],
+      "absent": ["data"],
+      "args": {"symbols":[]},
+      "expect": {"status":"invalid_request","reason_code":"etf_invalid_request"}
+    },
+    {
+      "id": "unlock-unknown-topic",
+      "tool": "query_stock_unlock_reduction",
+      "kind": "invalid",
+      "basis": "不支持的事项不能当成零减持。",
+      "text_fields": ["gaps.0"],
+      "args": {"symbol":"600519.SH","topics":["未知事项"]},
+      "expect": {"status":"invalid_request","results":[]}
+    },
+    {
+      "id": "intraday-analysis-no-code",
+      "tool": "analyze_intraday",
+      "kind": "invalid",
+      "basis": "缺少标的时不能分析分时强弱。",
+      "error_contains": "缺少参数: code",
+      "absent": ["data"],
+      "args": {"code":""},
+      "expect": {}
+    },
+    {
+      "id": "five-day-no-code",
+      "tool": "get_5day_intraday",
+      "kind": "invalid",
+      "basis": "读取最近五个交易日的分时前须有标的。",
+      "error_contains": "缺少参数: code",
+      "absent": ["data"],
+      "args": {"code":" "},
+      "expect": {}
+    },
+    {
+      "id": "tactics-no-code",
+      "tool": "get_intraday_tactics",
+      "kind": "invalid",
+      "basis": "缺少标的时不能给盘中战术信号。",
+      "error_contains": "缺少参数: code",
+      "absent": ["data"],
+      "args": {"code":""},
+      "expect": {}
+    },
+    {
+      "id": "research-holding-days",
+      "tool": "get_factor_research_report",
+      "kind": "invalid",
+      "basis": "持有期只接受 1、5、10 个交易日。",
+      "text_fields": ["error"],
+      "absent": ["data"],
+      "args": {"holding_days":2},
+      "expect": {"reason_code":"factor_research_invalid_query"}
+    },
+    {
+      "id": "news-no-symbol",
+      "tool": "get_stock_news",
+      "kind": "invalid",
+      "basis": "个股新闻不能把缺少证券的提问当成市场新闻。",
+      "error_contains": "缺少参数: code",
+      "absent": ["data"],
+      "args": {"code":""},
+      "expect": {}
+    },
+    {
+      "id": "news-stock-scope-no-symbol",
+      "tool": "get_news_sentiment",
+      "kind": "invalid",
+      "basis": "明确个股情绪口径时标的是必填项。",
+      "error_contains": "scope=sentiment 需要提供 code",
+      "absent": ["data"],
+      "args": {"scope":"sentiment","code":" "},
+      "expect": {}
+    },
+    {
+      "id": "rotation-limit-over",
+      "tool": "get_sector_rotation",
+      "kind": "invalid",
+      "basis": "板块返回条数以 20 为上限。",
+      "text_fields": ["error"],
+      "absent": ["data"],
+      "args": {"limit":21},
+      "expect": {"reason_code":"sector_rotation_invalid_limit"}
+    },
+    {
+      "id": "review-unknown-section",
+      "tool": "get_post_market_review",
+      "kind": "invalid",
+      "basis": "未支持的复盘分项需要报输入错误。",
+      "text_fields": ["error"],
+      "absent": ["data"],
+      "args": {"sections":["next_year"]},
+      "expect": {"reason_code":"review_invalid_query"}
+    },
+    {
+      "id": "brief-invalid-scope",
+      "tool": "get_morning_brief",
+      "kind": "invalid",
+      "basis": "晨报不能把未识别的范围改成全量报告。",
+      "error_contains": "晨报范围须为",
+      "absent": ["data"],
+      "args": {"scope":"next_year"},
+      "expect": {}
+    },
+    {
+      "id": "health-invalid-scope",
+      "tool": "get_data_health",
+      "kind": "invalid",
+      "basis": "数据体检只支持已登记的检查范围。",
+      "error_contains": "未知 scope: unknown",
+      "absent": ["data"],
+      "args": {"scope":"unknown"},
+      "expect": {}
+    },
+    {
+      "id": "system-invalid-scope",
+      "tool": "get_system_health",
+      "kind": "invalid",
+      "basis": "系统体检遇到未知范围需要报错。",
+      "error_contains": "未知 scope: unknown",
+      "absent": ["data"],
+      "args": {"scope":"unknown"},
+      "expect": {}
+    },
+    {
+      "id": "research-search-empty",
+      "tool": "search_research_kb",
+      "kind": "invalid",
+      "basis": "空查询是入参错误，不能记录为检索拒答。",
+      "text_fields": ["error"],
+      "absent": ["verdict"],
+      "args": {"query":"  "},
+      "expect": {"ok":false,"items":[]}
+    },
+    {
+      "id": "web-search-empty",
+      "tool": "web_search",
+      "kind": "invalid",
+      "basis": "空搜索词不能触发公网请求。",
+      "error_contains": "缺少参数: query",
+      "absent": ["data"],
+      "args": {"query":"  "},
+      "expect": {}
+    },
+    {
+      "id": "news-search-provider-unavailable",
+      "tool": "search_deepseek_news",
+      "kind": "unavailable",
+      "basis": "隔离环境未配置服务密钥时给出不可用原因。",
+      "fixture": "no_search_key",
+      "text_fields": ["error"],
+      "absent": ["data"],
+      "args": {"query":"储能"},
+      "expect": {"reason_code":"deepseek_search_unavailable"}
+    },
+    {
+      "id": "order-alert-only",
+      "tool": "place_order",
+      "kind": "dispatch",
+      "basis": "Spec 10 的合法下单请求只产生告警，并保持证券、数量及方向。",
+      "text_fields": ["note"],
+      "absent": ["order_id"],
+      "args": {"stock_code":"600519","side":"buy","qty":100,"price":10},
+      "expect": {
+        "data": {
+          "alert_type": "order",
+          "status": "alert_only",
+          "stock_code": "600519.SH",
+          "side": "buy",
+          "qty": 100,
+          "price": 10
+        }
+      }
+    },
+    {
+      "id": "calendar-events-threshold",
+      "tool": "get_calendar_events",
+      "kind": "empty",
+      "basis": "财经日历把最大 120 天、高重要性和国家限定带到存储，已核实无记录时返回零条。",
+      "fixture": "storage_read",
+      "upstream": {"args":[],"kwargs":{"days_ahead":120,"country":"中国","importance":3,"category":""},"result":[]},
+      "text_fields": ["note"],
+      "args": {"days_ahead":121,"country":" 中国 ","importance":"high"},
+      "expect": {"data":[],"total":0}
+    },
+    {
+      "id": "catalyst-min-day",
+      "tool": "get_catalyst_events",
+      "kind": "empty",
+      "basis": "催化剂排期最短查一天，已核实的空列表带说明。",
+      "fixture": "storage_read",
+      "upstream": {"args":[],"kwargs":{"days_ahead":1,"importance":1},"result":[]},
+      "text_fields": ["note"],
+      "args": {"days_ahead":0,"importance":"low"},
+      "expect": {"data":[],"total":0}
+    },
+    {
+      "id": "plan-not-found",
+      "tool": "get_trade_plan",
+      "kind": "empty",
+      "basis": "指定股票未生成计划时保留 not_found，存储查询只读一条该证券记录。",
+      "fixture": "storage_read",
+      "upstream": {"args":[],"kwargs":{"status":"all","limit":1,"stock_code":"600519.SH"},"result":[]},
+      "text_fields": ["note"],
+      "absent": ["error"],
+      "args": {"code":"600519"},
+      "expect": {"data":null,"plan_status":"not_found"}
+    },
+    {
+      "id": "reports-confirmed-empty",
+      "tool": "get_report_data",
+      "kind": "empty",
+      "basis": "存储确认这只股票没有研报时，返回零条并提示可以采集。",
+      "fixture": "storage_read",
+      "upstream": {
+        "args": ["000858.SZ"],
+        "kwargs": {"page":1,"page_size":10,"institution_only":false},
+        "result": {"items":[],"total":0,"rating_dist":[]}
+      },
+      "absent": ["error"],
+      "args": {"code":"000858"},
+      "expect": {"data":[],"total":0,"note":"暂无 000858.SZ 研报数据，可先触发采集"}
+    },
+    {
+      "id": "reports-empty-page",
+      "tool": "get_report_data",
+      "kind": "empty",
+      "basis": "研报存储先按口径统计再分页。第 2 页没有条目时，仍有 3 条机构研报和该次返回的评级分布。",
+      "fixture": "storage_read",
+      "upstream": {
+        "args": ["600519.SH"],
+        "kwargs": {"page":2,"page_size":10,"institution_only":true},
+        "result": {"items":[],"total":3,"rating_dist":[{"label":"买入","count":3,"pct":100}]}
+      },
+      "absent": ["error"],
+      "args": {"code":"600519.SH","page":2,"page_size":10,"institution_only":true},
+      "expect": {"data":[],"total":3,"rating_dist":[{"label":"买入","count":3,"pct":100}],"note":"第 2 页没有研报条目，当前查询共有 3 条。"}
+    },
+    {
+      "id": "reports-six-digit-code",
+      "tool": "get_report_data",
+      "kind": "dispatch",
+      "basis": "工具接受六位股票代码，研报存储契约要求带交易所后缀。",
+      "fixture": "storage_read",
+      "upstream": {
+        "args": ["000858.SZ"],
+        "kwargs": {"page":1,"page_size":1,"institution_only":false},
+        "result": {"items":[{"stock_code":"000858.SZ","broker":"机构甲"}],"total":1,"rating_dist":[]}
+      },
+      "args": {"code":"000858","page":1,"page_size":1},
+      "expect": {"data":[{"stock_code":"000858.SZ","broker":"机构甲"}],"total":1}
+    },
+    {
+      "id": "macro-max-rows",
+      "tool": "get_macro_indicators",
+      "kind": "dispatch",
+      "basis": "宏观指标按所问指标与期数查询，最大 30 条；值为零仍保留统计期和单位。",
+      "fixture": "macro_rows",
+      "upstream": {"indicator":"ppi","limit":30,"rows":[{"indicator":"ppi","value":0,"unit":"%","period":"2026-11"}]},
+      "args": {"indicator":" ppi ","limit":31},
+      "expect": {"data":[{"indicator":"ppi","value":0,"unit":"%","period":"2026-11"}],"total":1}
+    },
+    {
+      "id": "market-breadth-archive",
+      "tool": "get_market_overview",
+      "kind": "value",
+      "basis": "2026-11-12 的 QMT 原始概览。指数按代码与点数核对，股票与 ETF 分母独立；涨停 37 家、跌停 5 家。",
+      "fixture": "overview_source",
+      "args": {},
+      "expect": {
+        "data": {
+          "overview": {
+            "indices": [
+              {"code":"000001.SH","last_price":3655.829},
+              {"code":"399001.SZ","last_price":11197.976},
+              {"code":"399006.SZ","last_price":2509.429},
+              {"code":"000688.SH","last_price":1309.837},
+              {"code":"000016.SH","last_price":2772.068},
+              {"code":"000300.SH","last_price":4043.925},
+              {"code":"000905.SH","last_price":6604.153}
+            ],
+            "breadth": {"total_stocks":5709,"total_etfs":1283,"covered":6992}
+          },
+          "limit_up_down": {"limit_up":{"count":37},"limit_down":{"count":5}}
+        }
+      }
+    },
+    {
+      "id": "market-status-unavailable",
+      "tool": "get_market_status",
+      "kind": "unavailable",
+      "basis": "市场情绪和环境同时缺失时无法给行情状态。",
+      "fixture": "empty_market_status",
+      "absent": ["data"],
+      "error_contains": "数据源未就绪",
+      "args": {},
+      "expect": {}
+    },
+    {
+      "id": "sector-top-one",
+      "tool": "get_sector",
+      "kind": "dispatch",
+      "basis": "未指定名称时按排名读取；请求条数下界为一，在工具出口只交付一行。",
+      "fixture": "sector_source",
+      "upstream": {
+        "method": "query_sector",
+        "args": [],
+        "kwargs": {"top_n":1},
+        "result": {"data":[{"name":"白酒"},{"name":"银行"}]}
+      },
+      "args": {"top_n":0},
+      "expect": {"data":[{"name":"白酒"}]}
+    },
+    {
+      "id": "sector-list-empty",
+      "tool": "get_sector_list",
+      "kind": "empty",
+      "basis": "板块目录成功返回空列表。",
+      "fixture": "sector_source",
+      "upstream": {"method":"get_sector_list","args":[],"kwargs":{},"result":[]},
+      "args": {},
+      "expect": {"data":[]}
+    },
+    {
+      "id": "sector-members-scope",
+      "tool": "get_sector_members",
+      "kind": "dispatch",
+      "basis": "具名板块只读取指定板块的成分，原代码和顺序保留。",
+      "fixture": "sector_source",
+      "upstream": {"method":"get_sector_members","args":["白酒"],"kwargs":{},"result":["600519.SH","000858.SZ"]},
+      "args": {"sector_name":" 白酒 "},
+      "expect": {"data":["600519.SH","000858.SZ"]}
+    },
+    {
+      "id": "sector-direction-lower",
+      "tool": "get_sector_sentiment",
+      "kind": "dispatch",
+      "basis": "弱势榜保留 bottom 方向，只查同日读数，返回数限于 50。",
+      "fixture": "sector_source",
+      "upstream": {
+        "method": "query_sector",
+        "args": [],
+        "kwargs": {"top_n":50,"direction":"bottom","dated":true},
+        "result": {"data":[{"name":"板块甲"}]}
+      },
+      "args": {"top_n":51,"direction":"bottom"},
+      "expect": {"data":[{"name":"板块甲"}],"direction":"bottom"}
+    },
+    {
+      "id": "file-list-empty",
+      "tool": "list_stock_files",
+      "kind": "empty",
+      "basis": "在隔离的新目录中列举个股文件，尚未建档时为空。",
+      "fixture": "stock_files",
+      "absent": ["error"],
+      "args": {},
+      "expect": {"data":[]}
+    },
+    {
+      "id": "file-read-not-created",
+      "tool": "read_stock_file",
+      "kind": "empty",
+      "basis": "未建立个股目录时，允许的文件返回未创建状态。",
+      "fixture": "stock_files",
+      "text_fields": ["note"],
+      "absent": ["error"],
+      "args": {"code":"600519.SH","filename":"交易笔记.md"},
+      "expect": {"data":{"exists":false,"filename":"交易笔记.md","content":"","size":0}}
+    },
+    {
+      "id": "file-plan-write-forbidden",
+      "tool": "write_stock_file",
+      "kind": "invalid",
+      "basis": "交易计划只经确认入口保存，写入文件工具须拒绝并保持目录为空。",
+      "fixture": "stock_files",
+      "error_contains": "不允许写入的文件: 交易计划.md",
+      "absent": ["data"],
+      "args": {"code":"600519.SH","filename":"交易计划.md","content":"评测原文"},
+      "expect": {}
+    }
+  ]
+}

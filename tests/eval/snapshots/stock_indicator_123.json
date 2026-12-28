@@ -1,0 +1,1363 @@
+{
+  "repair_inputs": {
+    "captured_on": "2026-12-07",
+    "description": "待修复场景的真实只读输入，用于回放与逐项核验。交易所时间按北京时间解释。",
+    "qmt_full_tick": {
+      "method": "get_full_tick",
+      "rows": {
+        "600519.SH": {
+          "timetag": "20261204 15:30:02.1",
+          "time": 1796369402001,
+          "lastPrice": 1513,
+          "lastClose": 1485,
+          "open": 1489.88,
+          "high": 1518.51,
+          "low": 1472.8,
+          "volume": 57515,
+          "pvolume": 5751546,
+          "amount": 8658151400
+        },
+        "920319.BJ": {
+          "timetag": "20261204 15:00:04",
+          "time": 1796367604000,
+          "lastPrice": 64,
+          "lastClose": 71.97,
+          "open": 67.02,
+          "high": 70,
+          "low": 62,
+          "volume": 36875,
+          "pvolume": 36875,
+          "amount": 243738500
+        }
+      }
+    },
+    "qmt_instrument_detail": {
+      "method": "get_instrumentdetail",
+      "rows": {
+        "600519.SH": {
+          "ExchangeID": "SH",
+          "InstrumentID": "600519",
+          "InstrumentName": "贵州茅台",
+          "TradingDay": 20261204,
+          "TotalVolume": 1250081601,
+          "FloatVolume": 1250081601
+        },
+        "300750.SZ": {
+          "ExchangeID": "SZ",
+          "InstrumentID": "300750",
+          "InstrumentName": "宁德时代",
+          "TradingDay": 20261204,
+          "TotalVolume": 4627249686,
+          "FloatVolume": 4260617083
+        }
+      }
+    },
+    "sparse_daily": {
+      "symbol": "000698.SZ",
+      "market_sessions": [
+        "2026-11-27",
+        "2026-11-30",
+        "2026-12-01",
+        "2026-12-02",
+        "2026-12-03",
+        "2026-12-04"
+      ],
+      "calendar_source": "本机已核验交易日历",
+      "source": "trade_stock_daily，data_source=tdx；同日收盘与通达信原始日线逐一核对",
+      "bar_fields": [
+        "open",
+        "high",
+        "low",
+        "close",
+        "volume_shares",
+        "amount"
+      ],
+      "raw_bars": {
+        "2026-11-27": [
+          4.14,
+          4.37,
+          4.01,
+          4.32,
+          34731832,
+          146322608
+        ],
+        "2026-11-30": [
+          4.28,
+          4.56,
+          4.24,
+          4.53,
+          25211898,
+          112030616
+        ],
+        "2026-12-01": [
+          4.49,
+          4.6,
+          4.33,
+          4.37,
+          31093500,
+          137460800
+        ],
+        "2026-12-03": [
+          4.81,
+          4.81,
+          4.2,
+          4.22,
+          125401176,
+          577310272
+        ],
+        "2026-12-04": [
+          4,
+          4.07,
+          3.8,
+          3.8,
+          68937136,
+          266503520
+        ]
+      },
+      "observed_closes": {
+        "2026-11-27": "4.32",
+        "2026-11-30": "4.53",
+        "2026-12-01": "4.37",
+        "2026-12-03": "4.22",
+        "2026-12-04": "3.80"
+      }
+    },
+    "local_daily": {
+      "symbol": "600519.SH",
+      "source": "trade_stock_daily，data_source=tdx；volume_shares 取同日通达信原始 .day 文件",
+      "rows": [
+        {
+          "date": "2026-11-30",
+          "available_at": "2026-11-30 20:00:37.219923",
+          "open": "1465.00",
+          "high": "1490.00",
+          "low": "1456.36",
+          "close": "1465.50",
+          "stored_volume": 47754,
+          "volume_shares": 4775406,
+          "amount": "7007969792.00"
+        },
+        {
+          "date": "2026-12-01",
+          "available_at": "2026-12-01 17:56:40.119828",
+          "open": "1464.33",
+          "high": "1486.43",
+          "low": "1450.10",
+          "close": "1481.06",
+          "stored_volume": 38560,
+          "volume_shares": 3856033,
+          "amount": "5679880704.00"
+        },
+        {
+          "date": "2026-12-02",
+          "available_at": "2026-12-02 17:29:23.756293",
+          "open": "1470.58",
+          "high": "1494.74",
+          "low": "1462.00",
+          "close": "1481.78",
+          "stored_volume": 39828,
+          "volume_shares": 3982832,
+          "amount": "5897556480.00"
+        },
+        {
+          "date": "2026-12-03",
+          "available_at": "2026-12-03 18:09:02.216796",
+          "open": "1477.02",
+          "high": "1485.00",
+          "low": "1466.00",
+          "close": "1485.00",
+          "stored_volume": 29834,
+          "volume_shares": 2983443,
+          "amount": "4403979264.00"
+        },
+        {
+          "date": "2026-12-04",
+          "available_at": "2026-12-04 22:21:53.893538",
+          "open": "1489.88",
+          "high": "1518.51",
+          "low": "1472.80",
+          "close": "1513.00",
+          "stored_volume": 57515,
+          "volume_shares": 5751546,
+          "amount": "8658151424.00"
+        }
+      ]
+    },
+    "cross_ex_date": {
+      "symbol": "600519.SH",
+      "source": "vipdoc\\sh\\lday\\sh600519.day",
+      "raw_bars": {
+        "2026-06-25": [
+          1207.0,
+          1227.0,
+          1200.0,
+          1212.1,
+          4844649,
+          5860481536.0
+        ],
+        "2026-06-26": [
+          1199.0,
+          1199.0,
+          1168.1,
+          1168.63,
+          5006647,
+          5922014208.0
+        ]
+      },
+      "xdxr": [
+        {
+          "year": 2026,
+          "month": 6,
+          "day": 26,
+          "category": 1,
+          "name": "除权除息",
+          "fenhong": 280.2423095703125,
+          "peigujia": 0.0,
+          "songzhuangu": 0.0,
+          "peigu": 0.0,
+          "suogu": null,
+          "panqianliutong": null,
+          "panhouliutong": null,
+          "qianzongguben": null,
+          "houzongguben": null,
+          "fenshu": null,
+          "xingquanjia": null
+        }
+      ],
+      "stored_rows": [
+        {
+          "trade_date": "2026-06-25",
+          "open_price": "1178.98",
+          "high_price": "1198.98",
+          "low_price": "1171.98",
+          "close_price": "1184.08",
+          "volume": 48446,
+          "amount": "5860481536.00",
+          "available_at": "2026-11-15 14:42:45.359017"
+        },
+        {
+          "trade_date": "2026-06-26",
+          "open_price": "1199.00",
+          "high_price": "1199.00",
+          "low_price": "1168.10",
+          "close_price": "1168.63",
+          "volume": 50066,
+          "amount": "5922014208.00",
+          "available_at": "2026-11-15 14:42:45.359017"
+        }
+      ]
+    }
+  },
+  "capital_inputs": {
+    "observed_at": "2026-12-07T17:04:48.639857+08:00",
+    "stocks": {
+      "000858.SZ": {
+        "qmt_contract": {
+          "InstrumentID": "000858",
+          "ExchangeID": "SZ",
+          "TradingDay": 20261207,
+          "TotalVolume": 3881608005,
+          "TotalVolumn": 3881608005,
+          "FloatVolume": 3881513391,
+          "FloatVolumn": 3881513391
+        },
+        "equity_changes": [
+          {
+            "SECUCODE": "000858.SZ",
+            "SECURITY_CODE": "000858",
+            "END_DATE": "2025-12-31 00:00:00",
+            "NOTICE_DATE": "2026-04-30 00:00:00",
+            "INFO_CODE": "AN202604301821851584",
+            "TOTAL_SHARES": 3881608005,
+            "TOTAL_A_SHARES": 3881608005,
+            "LISTED_A_SHARES": 3881513391,
+            "H_FREE_SHARE": null,
+            "B_FREE_SHARE": null
+          },
+          {
+            "SECUCODE": "000858.SZ",
+            "SECURITY_CODE": "000858",
+            "END_DATE": "2025-06-30 00:00:00",
+            "NOTICE_DATE": "2025-08-28 00:00:00",
+            "INFO_CODE": "AN202508271735522786",
+            "TOTAL_SHARES": 3881608005,
+            "TOTAL_A_SHARES": 3881608005,
+            "LISTED_A_SHARES": 3881444512,
+            "H_FREE_SHARE": null,
+            "B_FREE_SHARE": null
+          },
+          {
+            "SECUCODE": "000858.SZ",
+            "SECURITY_CODE": "000858",
+            "END_DATE": "2024-12-31 00:00:00",
+            "NOTICE_DATE": "2025-04-26 00:00:00",
+            "INFO_CODE": "AN202504251662335463",
+            "TOTAL_SHARES": 3881608005,
+            "TOTAL_A_SHARES": 3881608005,
+            "LISTED_A_SHARES": 3881459458,
+            "H_FREE_SHARE": null,
+            "B_FREE_SHARE": null
+          }
+        ],
+        "raw_daily": {
+          "2026-12-04": [
+            73.85,
+            74.96,
+            73.4,
+            74.46,
+            31095572,
+            2312455680.0
+          ],
+          "2026-12-07": [
+            74.45,
+            76.89,
+            74.3,
+            76.84,
+            52875640,
+            4023577088.0
+          ]
+        },
+        "daily_path": "vipdoc\\sz\\lday\\sz000858.day"
+      },
+      "600519.SH": {
+        "qmt_contract": {
+          "InstrumentID": "600519",
+          "ExchangeID": "SH",
+          "TradingDay": 20261207,
+          "TotalVolume": 1250081601,
+          "TotalVolumn": 1250081601,
+          "FloatVolume": 1250081601,
+          "FloatVolumn": 1250081601
+        },
+        "equity_changes": [
+          {
+            "SECUCODE": "600519.SH",
+            "SECURITY_CODE": "600519",
+            "END_DATE": "2026-05-28 00:00:00",
+            "NOTICE_DATE": "2026-05-28 00:00:00",
+            "INFO_CODE": "AN202605271822918451",
+            "TOTAL_SHARES": 1250081601,
+            "TOTAL_A_SHARES": 1250081601,
+            "LISTED_A_SHARES": 1250081601,
+            "H_FREE_SHARE": 0,
+            "B_FREE_SHARE": 0
+          },
+          {
+            "SECUCODE": "600519.SH",
+            "SECURITY_CODE": "600519",
+            "END_DATE": "2025-09-01 00:00:00",
+            "NOTICE_DATE": "2025-08-30 00:00:00",
+            "INFO_CODE": "AN202508291736519144",
+            "TOTAL_SHARES": 1252270215,
+            "TOTAL_A_SHARES": 1252270215,
+            "LISTED_A_SHARES": 1252270215,
+            "H_FREE_SHARE": 0,
+            "B_FREE_SHARE": 0
+          },
+          {
+            "SECUCODE": "600519.SH",
+            "SECURITY_CODE": "600519",
+            "END_DATE": "2015-07-17 00:00:00",
+            "NOTICE_DATE": "2015-07-10 00:00:00",
+            "INFO_CODE": null,
+            "TOTAL_SHARES": 1256197800,
+            "TOTAL_A_SHARES": 1256197800,
+            "LISTED_A_SHARES": 1256197800,
+            "H_FREE_SHARE": 0,
+            "B_FREE_SHARE": 0
+          }
+        ],
+        "raw_daily": {
+          "2026-12-04": [
+            1489.88,
+            1518.51,
+            1472.8,
+            1513.0,
+            5751546,
+            8658151424.0
+          ],
+          "2026-12-07": [
+            1518.0,
+            1532.88,
+            1507.5,
+            1532.88,
+            4323007,
+            6585975296.0
+          ]
+        },
+        "daily_path": "vipdoc\\sh\\lday\\sh600519.day"
+      },
+      "300750.SZ": {
+        "qmt_contract": {
+          "InstrumentID": "300750",
+          "ExchangeID": "SZ",
+          "TradingDay": 20261207,
+          "TotalVolume": 4627249686,
+          "TotalVolumn": 4627249686,
+          "FloatVolume": 4260617083,
+          "FloatVolumn": 4260617083
+        },
+        "equity_changes": [
+          {
+            "SECUCODE": "300750.SZ",
+            "SECURITY_CODE": "300750",
+            "END_DATE": "2026-09-24 00:00:00",
+            "NOTICE_DATE": "2026-09-24 00:00:00",
+            "INFO_CODE": "AN202609241829869787",
+            "TOTAL_SHARES": 4627249686,
+            "TOTAL_A_SHARES": 4408949386,
+            "LISTED_A_SHARES": 4260617083,
+            "H_FREE_SHARE": 218300300,
+            "B_FREE_SHARE": null
+          },
+          {
+            "SECUCODE": "300750.SZ",
+            "SECURITY_CODE": "300750",
+            "END_DATE": "2026-09-21 00:00:00",
+            "NOTICE_DATE": "2026-09-21 00:00:00",
+            "INFO_CODE": "AN202609211829726640",
+            "TOTAL_SHARES": 4627240569,
+            "TOTAL_A_SHARES": 4408940269,
+            "LISTED_A_SHARES": 4260607966,
+            "H_FREE_SHARE": 218300300,
+            "B_FREE_SHARE": null
+          },
+          {
+            "SECUCODE": "300750.SZ",
+            "SECURITY_CODE": "300750",
+            "END_DATE": "2026-09-16 00:00:00",
+            "NOTICE_DATE": "2026-09-11 00:00:00",
+            "INFO_CODE": "AN202609111829278215",
+            "TOTAL_SHARES": 4627234532,
+            "TOTAL_A_SHARES": 4408934232,
+            "LISTED_A_SHARES": 4260601929,
+            "H_FREE_SHARE": 218300300,
+            "B_FREE_SHARE": null
+          }
+        ],
+        "raw_daily": {
+          "2026-12-04": [
+            211.0,
+            211.71,
+            205.0,
+            205.02,
+            48559584,
+            10080955392.0
+          ],
+          "2026-12-07": [
+            203.0,
+            207.99,
+            202.38,
+            205.8,
+            41243676,
+            8460452864.0
+          ]
+        },
+        "daily_path": "vipdoc\\sz\\lday\\sz300750.day"
+      },
+      "920319.BJ": {
+        "qmt_contract": {
+          "InstrumentID": "920319",
+          "ExchangeID": "BJ",
+          "TradingDay": 20261207,
+          "TotalVolume": 79774791,
+          "TotalVolumn": 79774791,
+          "FloatVolume": 10986598,
+          "FloatVolumn": 10986598
+        },
+        "equity_changes": [
+          {
+            "SECUCODE": "920319.BJ",
+            "SECURITY_CODE": "920319",
+            "END_DATE": "2026-12-03 00:00:00",
+            "NOTICE_DATE": "2026-12-01 00:00:00",
+            "INFO_CODE": "AN202612011832259933",
+            "TOTAL_SHARES": 79774791,
+            "TOTAL_A_SHARES": 79774791,
+            "LISTED_A_SHARES": 10986598,
+            "H_FREE_SHARE": null,
+            "B_FREE_SHARE": null
+          },
+          {
+            "SECUCODE": "920319.BJ",
+            "SECURITY_CODE": "920319",
+            "END_DATE": "2026-11-04 00:00:00",
+            "NOTICE_DATE": "2026-11-04 00:00:00",
+            "INFO_CODE": "AN202611041831415039",
+            "TOTAL_SHARES": 75069641,
+            "TOTAL_A_SHARES": 75069641,
+            "LISTED_A_SHARES": 7692993,
+            "H_FREE_SHARE": null,
+            "B_FREE_SHARE": null
+          },
+          {
+            "SECUCODE": "920319.BJ",
+            "SECURITY_CODE": "920319",
+            "END_DATE": "2024-03-14 00:00:00",
+            "NOTICE_DATE": "2024-03-11 00:00:00",
+            "INFO_CODE": "AN202403111626218989",
+            "TOTAL_SHARES": 75069641,
+            "TOTAL_A_SHARES": 75069641,
+            "LISTED_A_SHARES": 47428196,
+            "H_FREE_SHARE": null,
+            "B_FREE_SHARE": null
+          }
+        ],
+        "raw_daily": {
+          "2026-12-04": [
+            67.02,
+            70.0,
+            62.0,
+            64.0,
+            3687451,
+            243738464.0
+          ],
+          "2026-12-07": [
+            61.88,
+            64.99,
+            58.0,
+            58.53,
+            2149932,
+            132308704.0
+          ]
+        },
+        "daily_path": "vipdoc\\bj\\lday\\bj920319.day"
+      }
+    },
+    "observed_role_conflict": {
+      "tool_result": {
+        "status": "partial",
+        "results": [
+          {
+            "request_index": 0,
+            "symbol": "300750.SZ",
+            "metric": "close",
+            "time": {
+              "mode": "on_date",
+              "date": "2026-12-04"
+            },
+            "known_at": "2026-12-07T17:18:59.368429+08:00",
+            "currency": "CNY",
+            "status": "ok",
+            "value": 205.02,
+            "requested_trade_date": "2026-12-04",
+            "trade_date": "2026-12-04",
+            "as_of": "2026-12-04",
+            "basis": "raw",
+            "source": "通达信原始日线",
+            "unit": "元/股",
+            "evidence_ref": "vipdoc\\sz\\lday\\sz300750.day#2026-12-04"
+          },
+          {
+            "request_index": 0,
+            "symbol": "300750.SZ",
+            "metric": "total_shares",
+            "time": {
+              "mode": "on_date",
+              "date": "2026-12-04"
+            },
+            "known_at": "2026-12-07T17:18:59.368429+08:00",
+            "currency": null,
+            "status": "ok",
+            "value": 4627249686,
+            "trade_date": "2026-12-04",
+            "as_of": "2026-12-04",
+            "unit": "股",
+            "scope": "公司全部股类",
+            "effective_date": "2026-09-24",
+            "published_at": "2026-09-24",
+            "source_field": "TOTAL_SHARES",
+            "source": "东方财富 F10 股本变动披露",
+            "evidence_ref": "https://data.eastmoney.com/notices/detail/300750/AN202609********9787.html"
+          },
+          {
+            "request_index": 0,
+            "symbol": "300750.SZ",
+            "metric": "market_cap",
+            "time": {
+              "mode": "on_date",
+              "date": "2026-12-04"
+            },
+            "known_at": "2026-12-07T17:18:59.368429+08:00",
+            "currency": "CNY",
+            "status": "unavailable",
+            "value": null,
+            "reason": "公司包含H 股，缺少同日对应股类价格与人民币折算依据，无法核实公司总市值",
+            "trade_date": "2026-12-04",
+            "as_of": "2026-12-04",
+            "scope": "公司全部股类",
+            "effective_date": "2026-09-24",
+            "published_at": "2026-09-24",
+            "evidence_ref": "https://data.eastmoney.com/notices/detail/300750/AN202609********9787.html",
+            "unit": "元",
+            "source": "股本与同日未复权行情"
+          },
+          {
+            "request_index": 0,
+            "symbol": "300750.SZ",
+            "metric": "as_of",
+            "time": {
+              "mode": "on_date",
+              "date": "2026-12-04"
+            },
+            "known_at": "2026-12-07T17:18:59.368429+08:00",
+            "currency": null,
+            "status": "ok",
+            "value": "2026-12-04T15:30:00.001+08:00",
+            "source": "qmt_shared",
+            "as_of": "2026-12-04T15:30:00.001+08:00",
+            "trade_date": "2026-12-04",
+            "checked_at": "2026-12-07T02:08:50.052+08:00",
+            "quote_status": "archived_snapshot",
+            "freshness": {
+              "status": "historical",
+              "as_of": "2026-12-04T15:30:00.001+08:00",
+              "rule": "按所问交易日引用保留的带时标快照"
+            },
+            "basis": "raw",
+            "evidence_ref": "qmt_shared/300750.SZ/2026-12-04T15:30:00.001+08:00",
+            "unit": null
+          },
+          {
+            "request_index": 1,
+            "symbol": "300750.SZ",
+            "metric": "close",
+            "time": {
+              "mode": "latest"
+            },
+            "known_at": "2026-12-07T17:18:59.368429+08:00",
+            "currency": "CNY",
+            "status": "ok",
+            "value": 205.8,
+            "requested_trade_date": "2026-12-07",
+            "trade_date": "2026-12-07",
+            "as_of": "2026-12-07",
+            "basis": "raw",
+            "source": "通达信原始日线",
+            "unit": "元/股",
+            "evidence_ref": "vipdoc\\sz\\lday\\sz300750.day#2026-12-07"
+          },
+          {
+            "request_index": 1,
+            "symbol": "300750.SZ",
+            "metric": "total_shares",
+            "time": {
+              "mode": "latest"
+            },
+            "known_at": "2026-12-07T17:18:59.368429+08:00",
+            "currency": null,
+            "status": "ok",
+            "value": 4627249686,
+            "trade_date": "2026-12-07",
+            "as_of": "2026-12-07",
+            "unit": "股",
+            "scope": "公司全部股类",
+            "effective_date": "2026-09-24",
+            "published_at": "2026-09-24",
+            "source_field": "TOTAL_SHARES",
+            "source": "东方财富 F10 股本变动披露",
+            "evidence_ref": "https://data.eastmoney.com/notices/detail/300750/AN202609********9787.html",
+            "contract_ref": "QMT/get_instrumentdetail/300750.SZ/2026-12-07/TotalVolume"
+          },
+          {
+            "request_index": 1,
+            "symbol": "300750.SZ",
+            "metric": "market_cap",
+            "time": {
+              "mode": "latest"
+            },
+            "known_at": "2026-12-07T17:18:59.368429+08:00",
+            "currency": "CNY",
+            "status": "unavailable",
+            "value": null,
+            "reason": "公司包含H 股，缺少同日对应股类价格与人民币折算依据，无法核实公司总市值",
+            "trade_date": "2026-12-07",
+            "as_of": "2026-12-07",
+            "scope": "公司全部股类",
+            "effective_date": "2026-09-24",
+            "published_at": "2026-09-24",
+            "evidence_ref": "https://data.eastmoney.com/notices/detail/300750/AN202609********9787.html",
+            "unit": "元",
+            "source": "股本与同日未复权行情"
+          }
+        ]
+      }
+    },
+    "observed_plans": {
+      "company_role": {
+        "question": "宁德时代（300750.SZ）2026年12月4日收盘时，公司全部股类的总市值是多少亿元？",
+        "plan": {
+          "tasks": [
+            {
+              "report_evidence": null,
+              "kind": "role",
+              "question": "查询宁德时代（300750.SZ）2026年12月4日收盘时，公司全部股类的总市值是多少亿元？请按当日收盘价和总股本口径计算并给出亿元数值。",
+              "source_clause": "",
+              "stock": "300750.SZ",
+              "period": null,
+              "count": null,
+              "scope": null,
+              "concept": null,
+              "market_focus": null,
+              "role": "charles-data",
+              "answer": null,
+              "depends_on": [],
+              "use_result": null,
+              "source_ref": null,
+              "when_change": null,
+              "if_up": null,
+              "explain": false,
+              "detail_only": "",
+              "investment_guidance": false,
+              "guidance_request": "",
+              "source_constraint": "",
+              "source_mode": null,
+              "resume_id": null,
+              "clarification": null,
+              "clarification_subjects": [],
+              "clarification_intents": [],
+              "clarification_sector": null,
+              "clarification_input": null,
+              "all_plans": false,
+              "all_reports": false,
+              "rotation": null,
+              "review": null,
+              "brief_date": null,
+              "holdings": null,
+              "analysis": null,
+              "bar_math": null,
+              "sector_overview": false,
+              "bound_subjects": [],
+              "bound_private": false,
+              "prior_incomplete": false
+            }
+          ]
+        }
+      },
+      "capital_analysis": {
+        "question": "一起查询五粮液（000858.SZ）2026年12月4日这五项个股基础指标：总股本、流通股本、换手率、收盘总市值、收盘流通市值。用股、百分比和人民币元给数值。",
+        "plan": {
+          "tasks": [
+            {
+              "report_evidence": null,
+              "kind": "analysis",
+              "question": "查询五粮液（000858.SZ）2026年12月4日的总股本、流通股本、换手率、收盘总市值、收盘流通市值，并用股、百分比和人民币元给出数值。",
+              "source_clause": "",
+              "stock": null,
+              "period": "1d",
+              "count": 1,
+              "scope": null,
+              "concept": null,
+              "market_focus": null,
+              "role": null,
+              "answer": null,
+              "depends_on": [],
+              "use_result": null,
+              "source_ref": null,
+              "when_change": null,
+              "if_up": null,
+              "explain": false,
+              "detail_only": "",
+              "investment_guidance": false,
+              "guidance_request": "",
+              "source_constraint": "",
+              "source_mode": null,
+              "resume_id": null,
+              "clarification": null,
+              "clarification_subjects": [],
+              "clarification_intents": [],
+              "clarification_sector": null,
+              "clarification_input": null,
+              "all_plans": false,
+              "all_reports": false,
+              "rotation": null,
+              "review": null,
+              "brief_date": null,
+              "holdings": null,
+              "analysis": {
+                "stocks": [
+                  "000858.SZ"
+                ],
+                "benchmarks": [],
+                "include_macd": false,
+                "focused_output": null,
+                "measurement": null,
+                "holdings": null,
+                "specialist": null,
+                "rank_by": null,
+                "trend_continuation": false,
+                "causal_attribution": false,
+                "sector_trend_summary": false,
+                "comparison_window": null,
+                "verify_publications": false,
+                "public_web_search": false,
+                "count_basis": null,
+                "date": "2026-12-04",
+                "start_date": null,
+                "period": "1d",
+                "count": 1,
+                "reads": [
+                  {
+                    "kind": "quote",
+                    "focus": null,
+                    "count": null,
+                    "required": false,
+                    "window_bars": null,
+                    "purpose": "获取总股本、流通股本等个股基础资料"
+                  },
+                  {
+                    "kind": "kline",
+                    "focus": null,
+                    "count": null,
+                    "required": false,
+                    "window_bars": null,
+                    "purpose": "获取2026年12月4日收盘价和成交量，用于计算收盘市值与换手率"
+                  }
+                ]
+              },
+              "bar_math": null,
+              "sector_overview": false,
+              "bound_subjects": [],
+              "bound_private": false,
+              "prior_incomplete": false
+            }
+          ]
+        }
+      }
+    }
+  },
+  "calculation_inputs": {
+    "filings": {
+      "600581.SH": {
+        "2026-09-30": {
+          "date": "2026-10-23",
+          "report_period": "2026-09-30",
+          "title": "八一钢铁2026年第三季度报告",
+          "url": "https://static.cninfo.com.cn/finalpage/2026-10-23/1225616528.PDF",
+          "document_hash": "ce8baa02cefa61c125c9f55bb2905385bdcd4a43bc1bd20b776778e81c296e7d",
+          "captured_at": "2026-12-07 18:30:36.329054",
+          "facts": {
+            "revenue": {
+              "page": 7,
+              "unit": "元",
+              "label": "其中:营业收入",
+              "prior": "14616729560.51",
+              "sheet": "合并利润表",
+              "current": "14406410600.05",
+              "currency_page": 7
+            },
+            "net_profit": {
+              "page": 9,
+              "unit": "元",
+              "label": "净利润(净亏损以“-”号填列)",
+              "prior": "-570703711.98",
+              "sheet": "合并利润表",
+              "current": "-563006648.59",
+              "currency_page": 9
+            },
+            "other_equity": {
+              "page": 7,
+              "unit": "元",
+              "label": "其他权益工具",
+              "prior": null,
+              "sheet": "合并资产负债表",
+              "current": null,
+              "blank_row": true,
+              "currency_page": 7
+            },
+            "total_assets": {
+              "page": 6,
+              "unit": "元",
+              "label": "资产总计",
+              "prior": "27976110921.72",
+              "sheet": "合并资产负债表",
+              "current": "24077139714.02",
+              "currency_page": 6
+            },
+            "total_equity": {
+              "page": 7,
+              "unit": "元",
+              "label": "所有者权益(或股东权益)合计",
+              "prior": "-1728560081.59",
+              "sheet": "合并资产负债表",
+              "current": "-671467824.78",
+              "currency_page": 7
+            },
+            "parent_equity": {
+              "page": 7,
+              "unit": "元",
+              "label": "归属于母公司所有者权益(或股东权益)",
+              "prior": "-1789951055.74",
+              "sheet": "合并资产负债表",
+              "current": "-732346677.09",
+              "currency_page": 7
+            },
+            "parent_net_profit": {
+              "page": 9,
+              "unit": "元",
+              "label": "归属于母公司股东的净利",
+              "prior": "-572018336.75",
+              "sheet": "合并利润表",
+              "current": "-562754541.24",
+              "currency_page": 9
+            }
+          }
+        },
+        "2025-12-31": {
+          "date": "2026-03-30",
+          "report_period": "2025-12-31",
+          "title": "八一钢铁2025年年度报告",
+          "url": "https://static.cninfo.com.cn/finalpage/2026-03-30/1225049404.PDF",
+          "document_hash": "7ac6809da9f9e10917202d327fe3113a6e671d3b632a9ba74b4f5b107015cbb0",
+          "captured_at": "2026-12-07 18:30:33.771640",
+          "facts": {
+            "revenue": {
+              "page": 88,
+              "unit": "元",
+              "label": "其中:营业收入",
+              "prior": "18668505954.66",
+              "sheet": "合并利润表",
+              "current": "18748125586.99",
+              "currency_page": 88
+            },
+            "net_profit": {
+              "page": 89,
+              "unit": "元",
+              "label": "净利润(净亏损以“-”号填列)",
+              "prior": "-1759537754.77",
+              "sheet": "合并利润表",
+              "current": "-1880352565.50",
+              "currency_page": 89
+            },
+            "other_equity": {
+              "page": 86,
+              "unit": "元",
+              "label": "其他权益工具",
+              "prior": null,
+              "sheet": "合并资产负债表",
+              "current": null,
+              "blank_row": true,
+              "currency_page": 86
+            },
+            "total_assets": {
+              "page": 85,
+              "unit": "元",
+              "label": "资产总计",
+              "prior": "29810739670.05",
+              "sheet": "合并资产负债表",
+              "current": "27976110921.72",
+              "currency_page": 85
+            },
+            "total_equity": {
+              "page": 86,
+              "unit": "元",
+              "label": "所有者权益(或股东权益)合计",
+              "prior": "116453448.05",
+              "sheet": "合并资产负债表",
+              "current": "-1728560081.59",
+              "currency_page": 86
+            },
+            "parent_equity": {
+              "page": 86,
+              "unit": "元",
+              "label": "归属于母公司所有者权益",
+              "prior": "54143282.67",
+              "sheet": "合并资产负债表",
+              "current": "-1789951055.74",
+              "currency_page": 86
+            },
+            "parent_net_profit": {
+              "page": 89,
+              "unit": "元",
+              "label": "归属于母公司股东的净利润",
+              "prior": "-1760890381.47",
+              "sheet": "合并利润表",
+              "current": "-1878908947.25",
+              "currency_page": 89
+            }
+          }
+        }
+      },
+      "600519.SH": {
+        "2026-09-30": {
+          "date": "2026-10-31",
+          "report_period": "2026-09-30",
+          "title": "贵州茅台2026年第三季度报告",
+          "url": "https://static.cninfo.com.cn/finalpage/2026-10-31/1225649896.PDF",
+          "document_hash": "96ba51ebf414f841bce79b3ba019927df2f795142392e12e96a9d559e96ebb9b",
+          "captured_at": "2026-12-07 18:29:21.353581",
+          "facts": {
+            "revenue": {
+              "page": 8,
+              "unit": "元",
+              "label": "其中:营业收入",
+              "prior": "128453707655.86",
+              "sheet": "合并利润表",
+              "current": "130970743649.04",
+              "currency_page": 8
+            },
+            "net_profit": {
+              "page": 9,
+              "unit": "元",
+              "label": "净利润(净亏损以“-”号填",
+              "prior": "66898804746.17",
+              "sheet": "合并利润表",
+              "current": "66717143218.04",
+              "currency_page": 9
+            },
+            "other_equity": {
+              "page": 7,
+              "unit": "元",
+              "label": "其他权益工具",
+              "prior": null,
+              "sheet": "合并资产负债表",
+              "current": null,
+              "blank_row": true,
+              "currency_page": 7
+            },
+            "total_assets": {
+              "page": 6,
+              "unit": "元",
+              "label": "资产总计",
+              "prior": "303834844021.44",
+              "sheet": "合并资产负债表",
+              "current": "318304891882.72",
+              "currency_page": 6
+            },
+            "total_equity": {
+              "page": 8,
+              "unit": "元",
+              "label": "所有者权益(或股东权益)合计",
+              "prior": "253959253909.07",
+              "sheet": "合并资产负债表",
+              "current": "280421617022.85",
+              "currency_page": 8
+            },
+            "parent_equity": {
+              "page": 8,
+              "unit": "元",
+              "label": "归属于母公司所有者权益(或股东权益)",
+              "prior": "244637811032.18",
+              "sheet": "合并资产负债表",
+              "current": "271204740541.63",
+              "currency_page": 8
+            },
+            "parent_net_profit": {
+              "page": 9,
+              "unit": "元",
+              "label": "归属于母公司股东的净利",
+              "prior": "64626746712.18",
+              "sheet": "合并利润表",
+              "current": "64467425981.95",
+              "currency_page": 9
+            }
+          }
+        },
+        "2024-12-31": {
+          "date": "2025-04-03",
+          "report_period": "2024-12-31",
+          "title": "贵州茅台2024年年度报告",
+          "url": "https://static.cninfo.com.cn/finalpage/2025-04-03/1222993920.PDF",
+          "document_hash": "5299f4940e2ce4e91084b73dc457d558b9d335fa76fbfee6227e4254eb7f4a30",
+          "captured_at": "2026-12-07 18:29:19.801679",
+          "facts": {
+            "roe": {
+              "page": 5,
+              "unit": "%",
+              "label": "加权平均净资产收益率",
+              "current": "36.02",
+              "currency_page": null
+            },
+            "revenue": {
+              "page": 63,
+              "unit": "元",
+              "label": "其中:营业收入",
+              "prior": "147693604994.14",
+              "sheet": "合并利润表",
+              "current": "170899152276.34",
+              "currency_page": 63
+            },
+            "net_profit": {
+              "page": 64,
+              "unit": "元",
+              "label": "净利润(净亏损以“-”号填列)",
+              "prior": "77521476277.80",
+              "sheet": "合并利润表",
+              "current": "89334728025.90",
+              "currency_page": 64
+            },
+            "other_equity": {
+              "page": 60,
+              "unit": "元",
+              "label": "其他权益工具",
+              "prior": null,
+              "sheet": "合并资产负债表",
+              "current": null,
+              "blank_row": true,
+              "currency_page": 60
+            },
+            "total_assets": {
+              "page": 59,
+              "unit": "元",
+              "label": "资产总计",
+              "prior": "272699660092.25",
+              "sheet": "合并资产负债表",
+              "current": "298944579918.70",
+              "currency_page": 59
+            },
+            "total_equity": {
+              "page": 61,
+              "unit": "元",
+              "label": "所有者权益(或股东权益)合计",
+              "prior": "223656469294.82",
+              "sheet": "合并资产负债表",
+              "current": "242011315120.60",
+              "currency_page": 61
+            },
+            "parent_equity": {
+              "page": 61,
+              "unit": "元",
+              "label": "归属于母公司所有者权益",
+              "prior": "215668571607.43",
+              "sheet": "合并资产负债表",
+              "current": "233105984399.47",
+              "currency_page": 61
+            },
+            "parent_net_profit": {
+              "page": 64,
+              "unit": "元",
+              "label": "归属于母公司股东的净利润(净",
+              "prior": "74734071550.75",
+              "sheet": "合并利润表",
+              "current": "86228146421.62",
+              "currency_page": 64
+            }
+          }
+        },
+        "2025-12-31": {
+          "date": "2026-04-17",
+          "report_period": "2025-12-31",
+          "title": "贵州茅台2025年年度报告",
+          "url": "https://static.cninfo.com.cn/finalpage/2026-04-17/1225114741.PDF",
+          "document_hash": "474905deeaf0f875fc0a1b097a626c0c7852c427faadc5d7fc7816cbf45ea288",
+          "captured_at": "2026-12-07 18:21:57.500532",
+          "facts": {
+            "roe": {
+              "page": 6,
+              "unit": "%",
+              "label": "加权平均净资产收益率",
+              "current": "32.53",
+              "currency_page": null
+            },
+            "revenue": {
+              "page": 61,
+              "unit": "元",
+              "label": "其中:营业收入",
+              "prior": "170899152276.34",
+              "sheet": "合并利润表",
+              "current": "168838102514.79",
+              "currency_page": 61
+            },
+            "net_profit": {
+              "page": 62,
+              "unit": "元",
+              "label": "净利润(净亏损以“-”号填列)",
+              "prior": "89334728025.90",
+              "sheet": "合并利润表",
+              "current": "85310324833.67",
+              "currency_page": 62
+            },
+            "other_equity": {
+              "page": 58,
+              "unit": "元",
+              "label": "其他权益工具",
+              "prior": null,
+              "sheet": "合并资产负债表",
+              "current": null,
+              "blank_row": true,
+              "currency_page": 58
+            },
+            "total_assets": {
+              "page": 57,
+              "unit": "元",
+              "label": "资产总计",
+              "prior": "298944579918.70",
+              "sheet": "合并资产负债表",
+              "current": "303834844021.44",
+              "currency_page": 57
+            },
+            "total_equity": {
+              "page": 59,
+              "unit": "元",
+              "label": "所有者权益(或股东权益)合计",
+              "prior": "242011315120.60",
+              "sheet": "合并资产负债表",
+              "current": "253959253909.07",
+              "currency_page": 59
+            },
+            "parent_equity": {
+              "page": 58,
+              "unit": "元",
+              "label": "归属于母公司所有者权益",
+              "prior": "233105984399.47",
+              "sheet": "合并资产负债表",
+              "current": "244637811032.18",
+              "currency_page": 58
+            },
+            "parent_net_profit": {
+              "page": 62,
+              "unit": "元",
+              "label": "归属于母公司股东的净利润",
+              "prior": "86228146421.62",
+              "sheet": "合并利润表",
+              "current": "82320067101.68",
+              "currency_page": 62
+            }
+          }
+        }
+      }
+    },
+    "ordinary_chat_results": {
+      "I01": [
+        {
+          "symbol": "600519.SH",
+          "trade_date": "2026-12-07",
+          "calculation": {
+            "inputs": {
+              "price": {
+                "symbol": "600519.SH",
+                "trade_date": "2026-12-07",
+                "value": 1532.88,
+                "unit": "元/股",
+                "source": "通达信原始日线",
+                "evidence_ref": "vipdoc\\sh\\lday\\sh600519.day#2026-12-07"
+              },
+              "total_shares": {
+                "symbol": "600519.SH",
+                "trade_date": "2026-12-07",
+                "value": 1250081601,
+                "unit": "股",
+                "source": "东方财富 F10 股本变动披露",
+                "evidence_ref": "https://data.eastmoney.com/notices/detail/600519/AN202605********8451.html"
+              }
+            }
+          }
+        }
+      ],
+      "静态市盈率": [
+        {
+          "symbol": "600519.SH",
+          "trade_date": "2026-04-01",
+          "calculation": {
+            "inputs": {
+              "price": {
+                "symbol": "600519.SH",
+                "trade_date": "2026-04-01",
+                "value": 1459.44,
+                "unit": "元/股",
+                "source": "通达信原始日线",
+                "evidence_ref": "vipdoc\\sh\\lday\\sh600519.day#2026-04-01"
+              },
+              "total_shares": {
+                "symbol": "600519.SH",
+                "trade_date": "2026-04-01",
+                "value": 1252270215,
+                "unit": "股",
+                "source": "东方财富 F10 股本变动披露",
+                "evidence_ref": "https://data.eastmoney.com/notices/detail/600519/AN202508********9144.html"
+              }
+            }
+          }
+        }
+      ],
+      "市净率": [
+        {
+          "symbol": "600519.SH",
+          "trade_date": "2026-12-04",
+          "calculation": {
+            "inputs": {
+              "price": {
+                "symbol": "600519.SH",
+                "trade_date": "2026-12-04",
+                "value": 1513.0,
+                "unit": "元/股",
+                "source": "通达信原始日线",
+                "evidence_ref": "vipdoc\\sh\\lday\\sh600519.day#2026-12-04"
+              },
+              "total_shares": {
+                "symbol": "600519.SH",
+                "trade_date": "2026-12-04",
+                "value": 1250081601,
+                "unit": "股",
+                "source": "东方财富 F10 股本变动披露",
+                "evidence_ref": "https://data.eastmoney.com/notices/detail/600519/AN202605********8451.html"
+              }
+            }
+          }
+        }
+      ],
+      "亏损PE": [
+        {
+          "symbol": "600581.SH",
+          "trade_date": "2026-12-04"
+        }
+      ],
+      "负净资产PB": [
+        {
+          "symbol": "600581.SH",
+          "trade_date": "2026-12-04"
+        }
+      ]
+    },
+    "negative_valuation_market_cap": {
+      "request_index": 0,
+      "symbol": "600581.SH",
+      "metric": "market_cap",
+      "time": {
+        "mode": "on_date",
+        "date": "2026-12-04"
+      },
+      "known_at": "2026-12-07T18:42:23.392807+08:00",
+      "currency": "CNY",
+      "trade_date": "2026-12-04",
+      "as_of": "2026-12-04",
+      "scope": "公司全部股类",
+      "effective_date": "2025-09-23",
+      "published_at": "2025-09-19",
+      "evidence_ref": "https://data.eastmoney.com/notices/detail/600581/AN202509181746033324.html",
+      "unit": "元",
+      "source": "股本与同日未复权行情",
+      "status": "ok",
+      "value": 2805203102.1,
+      "calculation": {
+        "status": "ok",
+        "tool": "calculate_expression",
+        "formula": "price × total_shares",
+        "inputs": {
+          "price": {
+            "symbol": "600581.SH",
+            "trade_date": "2026-12-04",
+            "value": 1.83,
+            "unit": "元/股",
+            "source": "通达信原始日线",
+            "evidence_ref": "vipdoc\\sh\\lday\\sh600581.day#2026-12-04"
+          },
+          "total_shares": {
+            "symbol": "600581.SH",
+            "trade_date": "2026-12-04",
+            "value": 1532897870,
+            "unit": "股",
+            "source": "东方财富 F10 股本变动披露",
+            "evidence_ref": "https://data.eastmoney.com/notices/detail/600581/AN202509181746033324.html"
+          }
+        },
+        "result": "2805203102.10",
+        "unit": "元",
+        "precision": 28,
+        "expression": "price * total_shares"
+      },
+      "basis": "raw",
+      "price_or_volume_basis": "通达信原始日线"
+    }
+  }
+}

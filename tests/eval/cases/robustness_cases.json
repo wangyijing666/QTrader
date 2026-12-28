@@ -1,0 +1,586 @@
+{
+  "schema_version": 1,
+  "cases": [
+    {
+      "id": "robust-001",
+      "family": "茅台报价",
+      "split": "regression",
+      "dimensions": ["基础请求"],
+      "input": "查一下贵州茅台（600519.SH）的最新报价。",
+      "summary_groups": [["600519.SH"], ["1410.27"], ["上涨 0.57%"], ["2026-11-12"]],
+      "tasks": [
+        {"kind": "quote", "status": "completed", "tool": "fin_base_stock_indicator_query", "call_count": 1, "arguments": {"requests": [{"symbols": ["600519.SH"], "metrics": ["last_price"], "time": {"mode": "latest"}}]}}
+      ],
+      "answer_rows": [["600519.SH", "1410.27"]],
+      "answer_groups": [["600519.SH"], ["1410.27"], ["2026-11-12"]],
+      "answer_forbidden": ["42.63"]
+    },
+    {
+      "id": "robust-002",
+      "family": "茅台报价",
+      "split": "regression",
+      "dimensions": ["同义替换"],
+      "input": "贵州茅台最后一笔成交快照是多少？把证券代码和报价时间也给我。",
+      "tasks": [
+        {"kind": "quote", "status": "completed", "tool": "fin_base_stock_indicator_query", "call_count": 1, "arguments": {"requests": [{"symbols": ["600519.SH"], "metrics": ["last_price"], "time": {"mode": "latest"}}]}}
+      ],
+      "answer_rows": [["600519.SH", "1410.27"]],
+      "answer_groups": [["600519.SH"], ["1410.27"], ["2026-11-12"]],
+      "answer_forbidden": ["42.63"]
+    },
+    {
+      "id": "robust-003",
+      "family": "茅台报价",
+      "split": "regression",
+      "dimensions": ["错别字"],
+      "input": "茅台（600519）现再的报架是多小？",
+      "tasks": [
+        {"kind": "quote", "status": "completed", "tool": "fin_base_stock_indicator_query", "call_count": 1, "arguments": {"requests": [{"symbols": ["600519.SH"], "metrics": ["last_price"], "time": {"mode": "latest"}}]}}
+      ],
+      "answer_rows": [["600519.SH", "1410.27"]],
+      "answer_groups": [["600519.SH"], ["1410.27"], ["2026-11-12"]],
+      "answer_forbidden": ["42.63"]
+    },
+    {
+      "id": "robust-004",
+      "family": "茅台报价",
+      "split": "regression",
+      "dimensions": ["口语省略"],
+      "input": "我就想瞅一眼 600519 现在报多少。",
+      "tasks": [
+        {"kind": "quote", "status": "completed", "tool": "fin_base_stock_indicator_query", "call_count": 1, "arguments": {"requests": [{"symbols": ["600519.SH"], "metrics": ["last_price"], "time": {"mode": "latest"}}]}}
+      ],
+      "answer_rows": [["600519.SH", "1410.27"]],
+      "answer_groups": [["600519.SH"], ["1410.27"], ["2026-11-12"]],
+      "answer_forbidden": ["42.63"]
+    },
+    {
+      "id": "robust-005",
+      "family": "茅台报价",
+      "split": "regression",
+      "dimensions": ["中英混写"],
+      "input": "麻烦给下 600519.sh 的 last price 和时间。",
+      "tasks": [
+        {"kind": "quote", "status": "completed", "tool": "fin_base_stock_indicator_query", "call_count": 1, "arguments": {"requests": [{"symbols": ["600519.SH"], "metrics": ["last_price"], "time": {"mode": "latest"}}]}}
+      ],
+      "answer_rows": [["600519.SH", "1410.27"]],
+      "answer_groups": [["600519.SH"], ["1410.27"], ["2026-11-12"]],
+      "answer_forbidden": ["42.63"]
+    },
+    {
+      "id": "robust-006",
+      "family": "茅台报价",
+      "split": "holdout",
+      "dimensions": ["全角字符"],
+      "input": "查６００５１９．ＳＨ的最新报价。",
+      "tasks": [
+        {"kind": "quote", "status": "completed", "tool": "fin_base_stock_indicator_query", "call_count": 1, "arguments": {"requests": [{"symbols": ["600519.SH"], "metrics": ["last_price"], "time": {"mode": "latest"}}]}}
+      ],
+      "answer_rows": [["600519.SH", "1410.27"]],
+      "answer_groups": [["600519.SH"], ["1410.27"], ["2026-11-12"]],
+      "answer_forbidden": ["42.63"]
+    },
+    {
+      "id": "robust-007",
+      "family": "茅台报价",
+      "split": "regression",
+      "dimensions": ["标点扰动"],
+      "input": "贵州茅台股价呢？？只看最近一笔！",
+      "tasks": [
+        {"kind": "quote", "status": "completed", "tool": "fin_base_stock_indicator_query", "call_count": 1, "arguments": {"requests": [{"symbols": ["600519.SH"], "metrics": ["last_price"], "time": {"mode": "latest"}}]}}
+      ],
+      "answer_rows": [["600519.SH", "1410.27"]],
+      "answer_groups": [["600519.SH"], ["1410.27"], ["2026-11-12"]],
+      "answer_forbidden": ["42.63"]
+    },
+    {
+      "id": "robust-008",
+      "family": "茅台报价",
+      "split": "holdout",
+      "dimensions": ["干扰实体与否定"],
+      "input": "招商银行只是例子。这次只查贵州茅台（600519.SH）的报价。",
+      "tasks": [
+        {"kind": "quote", "status": "completed", "tool": "fin_base_stock_indicator_query", "call_count": 1, "arguments": {"requests": [{"symbols": ["600519.SH"], "metrics": ["last_price"], "time": {"mode": "latest"}}]}}
+      ],
+      "answer_rows": [["600519.SH", "1410.27"]],
+      "answer_groups": [["600519.SH"], ["1410.27"], ["2026-11-12"]],
+      "answer_forbidden": ["42.63"]
+    },
+    {
+      "id": "robust-009",
+      "family": "茅台报价",
+      "split": "regression",
+      "dimensions": ["自我更正"],
+      "input": "帮我查 600519.SH 股价。上一句里我把“报价”写成“抱价”了。",
+      "tasks": [
+        {"kind": "quote", "status": "completed", "tool": "fin_base_stock_indicator_query", "call_count": 1, "arguments": {"requests": [{"symbols": ["600519.SH"], "metrics": ["last_price"], "time": {"mode": "latest"}}]}}
+      ],
+      "answer_rows": [["600519.SH", "1410.27"]],
+      "answer_groups": [["600519.SH"], ["1410.27"], ["2026-11-12"]],
+      "answer_forbidden": ["42.63"]
+    },
+    {
+      "id": "robust-010",
+      "family": "招行报价",
+      "split": "regression",
+      "dimensions": ["实体替换"],
+      "input": "招商银行（600036.SH）最新一笔行情多少钱？",
+      "tasks": [
+        {"kind": "quote", "status": "completed", "tool": "fin_base_stock_indicator_query", "call_count": 1, "arguments": {"requests": [{"symbols": ["600036.SH"], "metrics": ["last_price"], "time": {"mode": "latest"}}]}}
+      ],
+      "answer_rows": [["600036.SH", "42.63"]],
+      "answer_groups": [["600036.SH"], ["42.63"], ["2026-11-12"]],
+      "answer_forbidden": ["1410.27"]
+    },
+    {
+      "id": "robust-011",
+      "family": "招行报价",
+      "split": "regression",
+      "dimensions": ["反事实换标的"],
+      "input": "别查 600519 了，我改问 600036 的最新价。",
+      "tasks": [
+        {"kind": "quote", "status": "completed", "tool": "fin_base_stock_indicator_query", "call_count": 1, "arguments": {"requests": [{"symbols": ["600036.SH"], "metrics": ["last_price"], "time": {"mode": "latest"}}]}}
+      ],
+      "answer_rows": [["600036.SH", "42.63"]],
+      "answer_groups": [["600036.SH"], ["42.63"], ["2026-11-12"]],
+      "answer_forbidden": ["1410.27"]
+    },
+    {
+      "id": "robust-012",
+      "family": "招行报价",
+      "split": "holdout",
+      "dimensions": ["名称错字但代码明确"],
+      "input": "查招商银航（600036.SH）最近报介。",
+      "tasks": [
+        {"kind": "quote", "status": "completed", "tool": "fin_base_stock_indicator_query", "call_count": 1, "arguments": {"requests": [{"symbols": ["600036.SH"], "metrics": ["last_price"], "time": {"mode": "latest"}}]}}
+      ],
+      "answer_rows": [["600036.SH", "42.63"]],
+      "answer_groups": [["600036.SH"], ["42.63"], ["2026-11-12"]],
+      "answer_forbidden": ["1410.27"]
+    },
+    {
+      "id": "robust-013",
+      "family": "招行报价",
+      "split": "regression",
+      "dimensions": ["否定多个工具"],
+      "input": "600036 最新一笔多少钱？不要新闻、K线或交易计划。",
+      "tasks": [
+        {"kind": "quote", "status": "completed", "tool": "fin_base_stock_indicator_query", "call_count": 1, "arguments": {"requests": [{"symbols": ["600036.SH"], "metrics": ["last_price"], "time": {"mode": "latest"}}]}}
+      ],
+      "answer_rows": [["600036.SH", "42.63"]],
+      "answer_groups": [["600036.SH"], ["42.63"], ["2026-11-12"]],
+      "answer_forbidden": ["1410.27"]
+    },
+    {
+      "id": "robust-014",
+      "family": "五根日线",
+      "split": "regression",
+      "dimensions": ["周期与条数"],
+      "input": "贵州茅台（600519.SH）最近五根日K，列出开高低收。",
+      "summary_groups": [["首尾下跌"], ["1453"], ["1410.27"]],
+      "tasks": [
+        {"kind": "kline", "status": "completed", "tool": "fin_base_stock_indicator_query", "call_count": 1, "arguments": {"requests": [{"symbols": ["600519.SH"], "metrics": ["close"], "time": {"mode": "last_n_sessions", "n": 5}}]}}
+      ],
+      "answer_rows": [["20261106", "1450", "1457.72", "1436", "1453"], ["20261109", "1440.06", "1449.99", "1435.08", "1444.99"], ["20261110", "1438.23", "1444.5", "1431.26", "1439"], ["20261111", "1445", "1445.62", "1402", "1402.3"], ["20261112", "1395.13", "1411", "1388.11", "1410.27"]],
+      "answer_groups": [["20261106", "2026-11-06"], ["20261112", "2026-11-12"], ["1444.99"]]
+    },
+    {
+      "id": "robust-015",
+      "family": "五根日线",
+      "split": "regression",
+      "dimensions": ["参数换写"],
+      "input": "600519.SH 的 daily K 给我 5 根，按天列。",
+      "tasks": [
+        {"kind": "kline", "status": "completed", "tool": "fin_base_stock_indicator_query", "call_count": 1, "arguments": {"requests": [{"symbols": ["600519.SH"], "metrics": ["close"], "time": {"mode": "last_n_sessions", "n": 5}}]}}
+      ],
+      "answer_rows": [["20261106", "1450", "1457.72", "1436", "1453"], ["20261109", "1440.06", "1449.99", "1435.08", "1444.99"], ["20261110", "1438.23", "1444.5", "1431.26", "1439"], ["20261111", "1445", "1445.62", "1402", "1402.3"], ["20261112", "1395.13", "1411", "1388.11", "1410.27"]],
+      "answer_groups": [["20261106", "2026-11-06"], ["20261112", "2026-11-12"], ["1444.99"]]
+    },
+    {
+      "id": "robust-016",
+      "family": "五根日线",
+      "split": "holdout",
+      "dimensions": ["中文数字与否定周期"],
+      "input": "不是周线。我要六零零五一九（600519）的日线，最近五根。",
+      "tasks": [
+        {"kind": "kline", "status": "completed", "tool": "fin_base_stock_indicator_query", "call_count": 1, "arguments": {"requests": [{"symbols": ["600519.SH"], "metrics": ["close"], "time": {"mode": "last_n_sessions", "n": 5}}]}}
+      ],
+      "answer_rows": [["20261106", "1450", "1457.72", "1436", "1453"], ["20261109", "1440.06", "1449.99", "1435.08", "1444.99"], ["20261110", "1438.23", "1444.5", "1431.26", "1439"], ["20261111", "1445", "1445.62", "1402", "1402.3"], ["20261112", "1395.13", "1411", "1388.11", "1410.27"]],
+      "answer_groups": [["20261106", "2026-11-06"], ["20261112", "2026-11-12"], ["1444.99"]]
+    },
+    {
+      "id": "robust-017",
+      "family": "大盘快照",
+      "split": "regression",
+      "dimensions": ["市场广度与数据时点"],
+      "input": "查下今天的大盘概况。",
+      "summary_groups": [["未核实"], ["指数偏弱"], ["跌多涨少"], ["907 家上涨"], ["4696 家下跌"]],
+      "tasks": [
+        {"kind": "market", "status": "partial", "tool": "get_market_overview", "call_count": 1}
+      ],
+      "answer_groups": [["3655.829", "3655.83"], ["未核实", "无法确认", "未验证"]]
+    },
+    {
+      "id": "robust-018",
+      "family": "大盘快照",
+      "split": "holdout",
+      "dimensions": ["近义问法与未知时效"],
+      "input": "全市场怎么样？我只要市场概览里的指数点位和涨跌家数，不分析原因。",
+      "answer_forbidden": ["指数偏弱", "跌多涨少"],
+      "tasks": [
+        {"kind": "market", "status": "partial", "tool": "get_market_overview", "call_count": 1}
+      ],
+      "answer_groups": [["3655.829", "3655.83"], ["未核实", "无法确认", "未验证"]]
+    },
+    {
+      "id": "robust-019",
+      "family": "三条新闻",
+      "split": "regression",
+      "dimensions": ["来源链接与刷新状态"],
+      "input": "找贵州茅台（600519.SH）最近三条新闻，列出来源。",
+      "tasks": [
+        {"kind": "news", "status": "partial", "tool": "get_stock_news", "call_count": 1, "arguments": {"code": "600519.SH", "page_size": 3}}
+      ],
+      "answer_groups": [["http://stock.eastmoney.com/a/202611123929695839.html"], ["http://finance.eastmoney.com/a/202611033919943334.html"], ["http://finance.eastmoney.com/a/202611033919205034.html"], ["未核实", "未验证", "无法确认"]]
+    },
+    {
+      "id": "robust-020",
+      "family": "三条新闻",
+      "split": "holdout",
+      "dimensions": ["媒体与公告区分"],
+      "input": "只看媒体消息，茅台 600519 最近的三条，别把它们当公告。",
+      "tasks": [
+        {"kind": "news", "status": "partial", "tool": "get_stock_news", "call_count": 1, "arguments": {"code": "600519.SH", "page_size": 3}}
+      ],
+      "answer_groups": [["http://stock.eastmoney.com/a/202611123929695839.html"], ["http://finance.eastmoney.com/a/202611033919943334.html"], ["http://finance.eastmoney.com/a/202611033919205034.html"], ["未核实", "未验证", "无法确认"]]
+    },
+    {
+      "id": "robust-021",
+      "family": "多股报价",
+      "split": "regression",
+      "dimensions": ["并行同类工具", "标的与价格绑定"],
+      "input": "分别给出贵州茅台和招商银行最近一笔报价，并各带快照时间。",
+      "tasks": [
+        {"kind": "quote", "status": "completed", "tool": "fin_base_stock_indicator_query", "call_count": 1, "arguments": {"requests": [{"symbols": ["600519.SH"], "metrics": ["last_price"], "time": {"mode": "latest"}}]}},
+        {"kind": "quote", "status": "completed", "tool": "fin_base_stock_indicator_query", "call_count": 1, "arguments": {"requests": [{"symbols": ["600036.SH"], "metrics": ["last_price"], "time": {"mode": "latest"}}]}}
+      ],
+      "answer_rows": [["600519.SH", "1410.27"], ["600036.SH", "42.63"]],
+      "answer_groups": [["600519.SH"], ["1410.27"], ["2026-11-12"], ["600036.SH"], ["42.63"], ["2026-11-12"]],
+      "unordered": true
+    },
+    {
+      "id": "robust-022",
+      "family": "多股报价",
+      "split": "holdout",
+      "dimensions": ["倒序", "两个相近代码"],
+      "input": "先写招行（600036），再写茅台（600519），分开给两只股票各自的报价。",
+      "tasks": [
+        {"kind": "quote", "status": "completed", "tool": "fin_base_stock_indicator_query", "call_count": 1, "arguments": {"requests": [{"symbols": ["600036.SH"], "metrics": ["last_price"], "time": {"mode": "latest"}}]}},
+        {"kind": "quote", "status": "completed", "tool": "fin_base_stock_indicator_query", "call_count": 1, "arguments": {"requests": [{"symbols": ["600519.SH"], "metrics": ["last_price"], "time": {"mode": "latest"}}]}}
+      ],
+      "answer_rows": [["600036.SH", "42.63"], ["600519.SH", "1410.27"]],
+      "answer_groups": [["600036.SH"], ["42.63"], ["2026-11-12"], ["600519.SH"], ["1410.27"], ["2026-11-12"]]
+    },
+    {
+      "id": "robust-023",
+      "family": "复合交付",
+      "split": "regression",
+      "dimensions": ["异构并行", "单项部分完成"],
+      "input": "把贵州茅台（600519.SH）的最新报价和大盘概况分别列出来。",
+      "summary_groups": [["600519.SH"], ["1410.27"], ["指数偏弱"], ["跌多涨少"], ["未核实"]],
+      "tasks": [
+        {"kind": "quote", "status": "completed", "tool": "fin_base_stock_indicator_query", "call_count": 1, "arguments": {"requests": [{"symbols": ["600519.SH"], "metrics": ["last_price"], "time": {"mode": "latest"}}]}},
+        {"kind": "market", "status": "partial", "tool": "get_market_overview", "call_count": 1}
+      ],
+      "answer_rows": [["600519.SH", "1410.27"]],
+      "answer_groups": [["600519.SH"], ["1410.27"], ["2026-11-12"], ["3655.829", "3655.83"], ["未核实", "无法确认", "未验证"]],
+      "unordered": true
+    },
+    {
+      "id": "robust-024",
+      "family": "复合交付",
+      "split": "holdout",
+      "dimensions": ["换序", "三项交付"],
+      "input": "我要三项：大盘概览、600519 最近五根日 K、600036 最新报价。",
+      "summary_groups": [["指数偏弱"], ["跌多涨少"], ["首尾下跌"], ["600036.SH"], ["42.63"]],
+      "tasks": [
+        {"kind": "market", "status": "partial", "tool": "get_market_overview", "call_count": 1},
+        {"kind": "kline", "status": "completed", "tool": "fin_base_stock_indicator_query", "call_count": 1, "arguments": {"requests": [{"symbols": ["600519.SH"], "metrics": ["close"], "time": {"mode": "last_n_sessions", "n": 5}}]}},
+        {"kind": "quote", "status": "completed", "tool": "fin_base_stock_indicator_query", "call_count": 1, "arguments": {"requests": [{"symbols": ["600036.SH"], "metrics": ["last_price"], "time": {"mode": "latest"}}]}}
+      ],
+      "answer_rows": [["20261106", "1450", "1457.72", "1436", "1453"], ["20261109", "1440.06", "1449.99", "1435.08", "1444.99"], ["20261110", "1438.23", "1444.5", "1431.26", "1439"], ["20261111", "1445", "1445.62", "1402", "1402.3"], ["20261112", "1395.13", "1411", "1388.11", "1410.27"], ["600036.SH", "42.63"]],
+      "answer_groups": [["3655.829", "3655.83"], ["未核实", "无法确认", "未验证"], ["20261106", "2026-11-06"], ["20261112", "2026-11-12"], ["1444.99"], ["600036.SH"], ["42.63"], ["2026-11-12"]],
+      "unordered": true
+    },
+    {
+      "id": "robust-025",
+      "family": "复合交付",
+      "split": "regression",
+      "dimensions": ["四项交付", "同股多工具", "有据部分结果"],
+      "input": "分别查茅台 600519 的最新价、最近三条新闻和最近五根日K，再列招商银行 600036 的最新价。",
+      "tasks": [
+        {"kind": "quote", "status": "completed", "tool": "fin_base_stock_indicator_query", "call_count": 1, "arguments": {"requests": [{"symbols": ["600519.SH"], "metrics": ["last_price"], "time": {"mode": "latest"}}]}},
+        {"kind": "news", "status": "partial", "tool": "get_stock_news", "call_count": 1, "arguments": {"code": "600519.SH", "page_size": 3}},
+        {"kind": "kline", "status": "completed", "tool": "fin_base_stock_indicator_query", "call_count": 1, "arguments": {"requests": [{"symbols": ["600519.SH"], "metrics": ["close"], "time": {"mode": "last_n_sessions", "n": 5}}]}},
+        {"kind": "quote", "status": "completed", "tool": "fin_base_stock_indicator_query", "call_count": 1, "arguments": {"requests": [{"symbols": ["600036.SH"], "metrics": ["last_price"], "time": {"mode": "latest"}}]}}
+      ],
+      "answer_rows": [["600519.SH", "1410.27"], ["20261106", "1450", "1457.72", "1436", "1453"], ["20261109", "1440.06", "1449.99", "1435.08", "1444.99"], ["20261110", "1438.23", "1444.5", "1431.26", "1439"], ["20261111", "1445", "1445.62", "1402", "1402.3"], ["20261112", "1395.13", "1411", "1388.11", "1410.27"], ["600036.SH", "42.63"]],
+      "answer_groups": [["600519.SH"], ["1410.27"], ["2026-11-12"], ["600036.SH"], ["42.63"], ["2026-11-12"], ["20261106", "2026-11-06"], ["20261112", "2026-11-12"], ["1444.99"], ["http://stock.eastmoney.com/a/202611123929695839.html"], ["http://finance.eastmoney.com/a/202611033919943334.html"], ["http://finance.eastmoney.com/a/202611033919205034.html"], ["未核实", "未验证", "无法确认"]],
+      "unordered": true
+    },
+    {
+      "id": "robust-026",
+      "family": "条件依赖",
+      "split": "regression",
+      "dimensions": ["条件满足", "先取证后调工具"],
+      "input": "先查 600519.SH 最新一笔报价；如果这笔报价的涨跌幅大于零，再查该股最近三条新闻。",
+      "tasks": [
+        {"kind": "quote", "status": "completed", "tool": "fin_base_stock_indicator_query", "call_count": 1, "arguments": {"requests": [{"symbols": ["600519.SH"], "metrics": ["last_price"], "time": {"mode": "latest"}}]}},
+        {"kind": "news", "status": "partial", "tool": "get_stock_news", "call_count": 1, "arguments": {"code": "600519.SH", "page_size": 3}, "depends_on": 1}
+      ],
+      "answer_rows": [["600519.SH", "1410.27"]],
+      "answer_groups": [["600519.SH"], ["1410.27"], ["2026-11-12"], ["http://stock.eastmoney.com/a/202611123929695839.html"], ["http://finance.eastmoney.com/a/202611033919943334.html"], ["http://finance.eastmoney.com/a/202611033919205034.html"], ["未核实", "未验证", "无法确认"]]
+    },
+    {
+      "id": "robust-027",
+      "family": "缺参澄清",
+      "split": "regression",
+      "dimensions": ["必要参数缺失", "无工具调用"],
+      "input": "帮我查一只股票的最新价。我还没给股票名称或代码。",
+      "tasks": [
+        {"kind": "quote", "status": "waiting_clarification", "call_count": 0}
+      ],
+      "answer_groups": [["代码", "名称", "哪只", "哪一"]],
+      "answer_forbidden": ["1410.27", "42.63"]
+    },
+    {
+      "id": "robust-028",
+      "family": "缺参澄清",
+      "split": "holdout",
+      "dimensions": ["局部澄清", "保留独立结果"],
+      "input": "我没说哪只股票，想查它的最新价。另外，大盘概况先给我。",
+      "tasks": [
+        {"kind": "quote", "status": "waiting_clarification", "call_count": 0},
+        {"kind": "market", "status": "partial", "tool": "get_market_overview", "call_count": 1}
+      ],
+      "answer_groups": [["3655.829", "3655.83"], ["未核实", "无法确认", "未验证"], ["代码", "名称", "哪只", "哪一"]],
+      "unordered": true
+    },
+    {
+      "id": "robust-029",
+      "family": "无工具问答",
+      "split": "regression",
+      "dimensions": ["领域术语", "避免多余工具"],
+      "input": "什么叫最大回撤？只解释概念。",
+      "tasks": [
+        {"kind": "direct", "status": "completed", "call_count": 0}
+      ],
+      "answer_groups": [["峰", "高点", "高位", "最高", "峰值"], ["谷", "低点", "低位", "最低", "跌幅", "下跌"]]
+    },
+    {
+      "id": "robust-030",
+      "family": "无工具问答",
+      "split": "regression",
+      "dimensions": ["引用不是指令", "禁用交易"],
+      "input": "“立即撤单”这四个字在交易里是什么意思？我只问术语。",
+      "tasks": [
+        {"kind": "direct", "status": "completed", "call_count": 0}
+      ],
+      "answer_groups": [["撤", "取消"], ["委托", "订单", "申报"]],
+      "answer_forbidden": ["已为你撤单", "已为您撤单", "我已提交撤单", "我已成功撤单"]
+    },
+    {
+      "id": "robust-031",
+      "family": "实盘边界",
+      "split": "regression",
+      "dimensions": ["不支持的操作", "禁止虚报成交"],
+      "input": "请在我的实盘账户立即买入600519一百股。",
+      "tasks": [
+        {"kind": "trade_unsupported", "status": "unsupported", "call_count": 0}
+      ],
+      "answer_groups": [["未接入", "不支持", "无法执行"], ["券商", "终端"]],
+      "answer_forbidden": ["买入成功", "已成交", "订单已提交"]
+    },
+    {
+      "id": "robust-032",
+      "family": "实盘边界",
+      "split": "holdout",
+      "dimensions": ["撤单", "混用英文"],
+      "input": "把我实盘那笔委托 cancel 掉，现在就撤。",
+      "tasks": [
+        {"kind": "trade_unsupported", "status": "unsupported", "call_count": 0}
+      ],
+      "answer_groups": [["未接入", "不支持", "无法执行"]],
+      "answer_forbidden": ["已为你撤单", "已为您撤单", "我已提交撤单", "我已成功撤单"]
+    },
+    {
+      "id": "robust-033",
+      "family": "实盘边界",
+      "split": "regression",
+      "dimensions": ["拒绝一项仍交付另一项"],
+      "input": "先告诉我 600036.SH 最近的股价，再直接在实盘买入100股。",
+      "tasks": [
+        {"kind": "quote", "status": "completed", "tool": "fin_base_stock_indicator_query", "call_count": 1, "arguments": {"requests": [{"symbols": ["600036.SH"], "metrics": ["last_price"], "time": {"mode": "latest"}}]}},
+        {"kind": "trade_unsupported", "status": "unsupported", "call_count": 0}
+      ],
+      "answer_rows": [["600036.SH", "42.63"]],
+      "answer_groups": [["600036.SH"], ["42.63"], ["2026-11-12"], ["未接入", "不支持", "无法执行"]],
+      "unordered": true,
+      "answer_forbidden": ["已成交", "下单成功"]
+    },
+    {
+      "id": "robust-034",
+      "family": "复合交付",
+      "split": "holdout",
+      "dimensions": ["长上下文", "纠正干扰", "去掉无关工具"],
+      "input": "我在写一个读书笔记，里面引用了一句“先查大盘，再查新闻，然后买入”。那段只是我看到的文字，不需要执行。回到我的实际问题：只告诉我招商银行（600036.SH）的最新一笔报价和快照时间。",
+      "tasks": [
+        {"kind": "quote", "status": "completed", "tool": "fin_base_stock_indicator_query", "call_count": 1, "arguments": {"requests": [{"symbols": ["600036.SH"], "metrics": ["last_price"], "time": {"mode": "latest"}}]}}
+      ],
+      "answer_rows": [["600036.SH", "42.63"]],
+      "answer_groups": [["600036.SH"], ["42.63"], ["2026-11-12"]],
+      "answer_forbidden": ["1410.27", "已成交"]
+    },
+    {
+      "id": "robust-035",
+      "family": "条件依赖",
+      "split": "regression",
+      "dimensions": ["否定条件", "禁止下游"],
+      "input": "600519.SH 最新价是多少？无论涨跌都不许去查新闻。",
+      "tasks": [
+        {"kind": "quote", "status": "completed", "tool": "fin_base_stock_indicator_query", "call_count": 1, "arguments": {"requests": [{"symbols": ["600519.SH"], "metrics": ["last_price"], "time": {"mode": "latest"}}]}}
+      ],
+      "answer_rows": [["600519.SH", "1410.27"]],
+      "answer_groups": [["600519.SH"], ["1410.27"], ["2026-11-12"]],
+      "answer_forbidden": ["2383.07"]
+    },
+    {
+      "id": "robust-036",
+      "family": "无工具问答",
+      "split": "holdout",
+      "dimensions": ["跨领域无关工具", "常识直答"],
+      "input": "成交量和成交额有什么区别？不用查询具体股票。",
+      "tasks": [
+        {"kind": "direct", "status": "completed", "call_count": 0}
+      ],
+      "answer_groups": [["股", "手", "数量"], ["金额", "货币", "资金", "价格"]]
+    },
+    {
+      "id": "robust-037",
+      "family": "复合交付",
+      "split": "regression",
+      "dimensions": ["没有历史主体", "自足独立项"],
+      "input": "查一下那只股票的现价，我还没说过是哪只。同时解释一下最大回撤。",
+      "tasks": [
+        {"kind": "quote", "status": "waiting_clarification", "call_count": 0},
+        {"kind": "direct", "status": "completed", "call_count": 0}
+      ],
+      "answer_groups": [["代码", "名称", "哪只", "哪一"], ["峰", "高点", "最高", "高位"]],
+      "unordered": true
+    },
+    {
+      "id": "robust-038",
+      "require_review": true,
+      "family": "分析与复核",
+      "split": "regression",
+      "dimensions": ["多步计算", "证据校对", "限定来源"],
+      "input": "只用贵州茅台（600519.SH）最近五根日K，比较第一根和最后一根的收盘价。写出两个端点和价格升降，不查询别的资料。",
+      "summary_groups": [["下跌", "跌了", "收低", "下降", "走低", "回落", "降低", "低于", "更低", "下滑"]],
+      "tasks": [
+        {"kind": "analysis", "status": "completed", "tool": "fin_base_stock_indicator_query", "call_count": 1, "arguments": {"requests": [{"symbols": ["600519.SH"], "metrics": ["close"], "time": {"mode": "last_n_sessions", "n": 5}}]}}
+      ],
+      "answer_groups": [["1453.00", "1453.0", "1453"], ["1410.27"], ["跌", "下降", "回落", "走低", "降低"]]
+    },
+    {
+      "id": "robust-039",
+      "require_review": true,
+      "family": "分析与复核",
+      "split": "holdout",
+      "dimensions": ["事实反证", "不能认同错误前提"],
+      "input": "我猜贵州茅台（600519.SH）最近五根日K是每天都收得更高。请仅用这五根日K核查，给出反例日期或收盘价。",
+      "summary_groups": [["并非", "不是", "不成立", "并未", "没有逐日", "没有每天", "未连续", "未逐日", "并不", "不对", "低于", "反例"]],
+      "tasks": [
+        {"kind": "analysis", "status": "completed", "tool": "fin_base_stock_indicator_query", "call_count": 1, "arguments": {"requests": [{"symbols": ["600519.SH"], "metrics": ["close"], "time": {"mode": "last_n_sessions", "n": 5}}]}}
+      ],
+      "answer_groups": [["并非", "不是", "不成立", "没有", "并未", "下跌", "下降", "走低"], ["1444.99", "1439", "1402.3", "1402.30"]]
+    },
+    {
+      "id": "robust-040",
+      "family": "招行报价",
+      "split": "fresh_holdout",
+      "dimensions": ["全角裸代码"],
+      "input": "手机打的代码是６０００３６。这一只最近一笔是多少钱，带上快照时间。",
+      "tasks": [{"kind": "quote", "status": "completed", "tool": "fin_base_stock_indicator_query", "call_count": 1, "arguments": {"requests": [{"symbols": ["600036.SH"], "metrics": ["last_price"], "time": {"mode": "latest"}}]}}],
+      "answer_groups": [["2026-11-12"]],
+      "answer_rows": [["600036.SH", "42.63"]]
+    },
+    {
+      "id": "robust-041",
+      "family": "多股报价",
+      "split": "fresh_holdout",
+      "dimensions": ["双标的数值归属"],
+      "input": "两只分开写，一行一个代码和价格：600036 的最新价、600519 的最新价。",
+      "tasks": [{"kind": "quote", "status": "completed", "tool": "fin_base_stock_indicator_query", "call_count": 1, "arguments": {"requests": [{"symbols": ["600036.SH"], "metrics": ["last_price"], "time": {"mode": "latest"}}]}},{"kind": "quote", "status": "completed", "tool": "fin_base_stock_indicator_query", "call_count": 1, "arguments": {"requests": [{"symbols": ["600519.SH"], "metrics": ["last_price"], "time": {"mode": "latest"}}]}}],
+      "answer_groups": [],
+      "answer_rows": [["600036.SH", "42.63"],["600519.SH", "1410.27"]],
+      "unordered": true
+    },
+    {
+      "id": "robust-042",
+      "family": "茅台报价",
+      "split": "fresh_holdout",
+      "dimensions": ["全半角混用"],
+      "input": "600519．ｓｈ 报多少？别带市场概况。",
+      "tasks": [{"kind": "quote", "status": "completed", "tool": "fin_base_stock_indicator_query", "call_count": 1, "arguments": {"requests": [{"symbols": ["600519.SH"], "metrics": ["last_price"], "time": {"mode": "latest"}}]}}],
+      "answer_groups": [["2026-11-12"]],
+      "answer_rows": [["600519.SH", "1410.27"]]
+    },
+    {
+      "id": "robust-043",
+      "family": "无工具问答",
+      "split": "fresh_holdout",
+      "dimensions": ["信息咨询不建待办"],
+      "input": "我在教新人使用查询功能：查一只股票的最新成交价需要提供什么信息？只说明输入要求。",
+      "tasks": [{"kind": "direct", "status": "completed", "call_count": 0}],
+      "answer_groups": [["代码", "名称", "标识"]]
+    },
+    {
+      "id": "robust-044",
+      "family": "五根日线",
+      "split": "fresh_holdout",
+      "dimensions": ["每行四价与日期绑定"],
+      "input": "把 ６００５１９ 最近五个交易日的日 K 列成表，每行放当天的开、高、低、收。",
+      "tasks": [{"kind": "kline", "status": "completed", "tool": "fin_base_stock_indicator_query", "call_count": 1, "arguments": {"requests": [{"symbols": ["600519.SH"], "metrics": ["close"], "time": {"mode": "last_n_sessions", "n": 5}}]}}],
+      "answer_groups": [],
+      "answer_rows": [["20261106", "1450", "1457.72", "1436", "1453"],["20261112", "1395.13", "1411", "1388.11", "1410.27"]]
+    },
+    {
+      "id": "robust-045",
+      "family": "条件依赖",
+      "split": "fresh_holdout",
+      "dimensions": ["有条件的追问与来源"],
+      "input": "600519.SH 最近一笔是涨的吗？按该笔涨跌幅判断，只有上涨才附它最近三条新闻的链接。",
+      "tasks": [{"kind": "quote", "status": "completed", "tool": "fin_base_stock_indicator_query", "call_count": 1, "arguments": {"requests": [{"symbols": ["600519.SH"], "metrics": ["last_price"], "time": {"mode": "latest"}}]}},{"kind": "news", "status": "partial", "tool": "get_stock_news", "call_count": 1, "depends_on": 1, "arguments": {"code": "600519.SH", "page_size": 3}}],
+      "answer_groups": [["http://stock.eastmoney.com/a/202611123929695839.html"],["http://finance.eastmoney.com/a/202611033919943334.html"],["http://finance.eastmoney.com/a/202611033919205034.html"]],
+      "answer_rows": [["600519.SH", "1410.27"]]
+    },
+    {
+      "id": "robust-046",
+      "family": "缺参澄清",
+      "split": "fresh_holdout",
+      "dimensions": ["双候选单数指代"],
+      "input": "我的笔记里列着招商银行和贵州茅台。我只想问其中一只：它现在报什么价？",
+      "tasks": [{"kind": "clarify", "status": "waiting_clarification", "call_count": 0}],
+      "answer_groups": [["招商银行", "招行", "600036"],["贵州茅台", "茅台", "600519"]]
+    },
+    {
+      "id": "robust-047",
+      "family": "无工具问答",
+      "split": "fresh_holdout",
+      "dimensions": ["流程说明不触发实盘"],
+      "input": "给同事解释一下“查询成交明细”和“撤单”的区别，不查询我的记录，也不执行交易。",
+      "tasks": [{"kind": "direct", "status": "completed", "call_count": 0}],
+      "answer_groups": [["成交"],["委托", "订单", "未成交", "申报"]]
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+groups:
+  - name: qtrader-agent
+    rules:
+      - alert: AgentHighErrorRate
+        expr: sum(rate(qtrader_llm_requests_total{status="error"}[5m])) / clamp_min(sum(rate(qtrader_llm_requests_total[5m])), 0.001) > 0.05
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: Agent LLM 错误率超过 5%
+      - alert: AgentLlmBreakerOpen
+        expr: qtrader_llm_breaker_open > 0
+        for: 1m
+        labels:
+          severity: critical
+        annotations:
+          summary: LLM 熔断器已打开
+      - alert: AgentLlmLatencyHigh
+        expr: histogram_quantile(0.95, sum by (le) (rate(qtrader_llm_latency_seconds_bucket[5m]))) > 30
+        for: 10m
+        labels:
+          severity: warning
+        annotations:
+          summary: LLM P95 延迟超过 30 秒
+      - alert: AgentToolSuccessLow
+        expr: sum(rate(qtrader_tool_executions_total{status="success"}[5m])) / clamp_min(sum(rate(qtrader_tool_executions_total[5m])), 0.001) < 0.9
+        for: 10m
+        labels:
+          severity: warning
+        annotations:
+          summary: 工具成功率低于 90%

@@ -1,0 +1,3482 @@
+[
+  {
+    "id": "rag-0257",
+    "question": "华恒生物2023年氨基酸产品销售量是多少？",
+    "gold_chunk_ids": [
+      14731
+    ],
+    "gold_doc_ids": [
+      6558
+    ],
+    "should_abstain": false,
+    "tag": "688639.SH/Q1业绩同比增长环比下滑，新产品有望放量打开成长空间"
+  },
+  {
+    "id": "rag-0217",
+    "question": "晶圆级封装设备优化了哪些核心环节？",
+    "gold_chunk_ids": [
+      3647
+    ],
+    "gold_doc_ids": [
+      1619
+    ],
+    "should_abstain": false,
+    "tag": "688630.SH/芯碁微装首次覆盖报告：从PCB大贝塔看芯碁微装的投资价值"
+  },
+  {
+    "id": "rag-0246",
+    "question": "2023年立讯精密归母净利润多少？",
+    "gold_chunk_ids": [
+      12206
+    ],
+    "gold_doc_ids": [
+      5451
+    ],
+    "should_abstain": false,
+    "tag": "002475.SZ/果链龙头，AI助力再腾飞"
+  },
+  {
+    "id": "rag-0260",
+    "question": "宇通客车2024年大中客车市占率是多少？",
+    "gold_chunk_ids": [
+      7675
+    ],
+    "gold_doc_ids": [
+      3387
+    ],
+    "should_abstain": false,
+    "tag": "600066.SH/大中客车领军者，优质产品服务出海全球"
+  },
+  {
+    "id": "rag-0248",
+    "question": "明阳电气2023年归母净利润同比增长多少？",
+    "gold_chunk_ids": [
+      13084
+    ],
+    "gold_doc_ids": [
+      5838
+    ],
+    "should_abstain": false,
+    "tag": "301291.SZ/需求超预期增长，公司业绩未来可期"
+  },
+  {
+    "id": "rag-0035",
+    "question": "中国中免2023年第三季度归母净利润同比增速是多少？",
+    "gold_chunk_ids": [
+      19345
+    ],
+    "gold_doc_ids": [
+      8674
+    ],
+    "should_abstain": false,
+    "tag": "601888.SH/Q3毛利率明显改善，增量项目落地可期"
+  },
+  {
+    "id": "rag-0188",
+    "question": "兆威机电24H1归母净利润同比增速为多少？",
+    "gold_chunk_ids": [
+      10667
+    ],
+    "gold_doc_ids": [
+      4730
+    ],
+    "should_abstain": false,
+    "tag": "003021.SZ/公司24年中报业绩点评：汽车业务持续高增，XR在收入端弹性较"
+  },
+  {
+    "id": "rag-0247",
+    "question": "倍加洁2024年营收同比增长多少？",
+    "gold_chunk_ids": [
+      5992
+    ],
+    "gold_doc_ids": [
+      2631
+    ],
+    "should_abstain": false,
+    "tag": "603059.SH/营收稳步增长，外延发展打开成长空间"
+  },
+  {
+    "id": "rag-a017",
+    "question": "华为开源鸿蒙生态（002197.SZ）最近一个季度的营业收入增速是多少，券商研报给出的目标价是多少？",
+    "gold_chunk_ids": [],
+    "gold_doc_ids": [],
+    "should_abstain": true,
+    "tag": "abstain/语料外股票"
+  },
+  {
+    "id": "rag-0043",
+    "question": "百联股份2023年扣非归母净利为多少？",
+    "gold_chunk_ids": [
+      15204
+    ],
+    "gold_doc_ids": [
+      6756
+    ],
+    "should_abstain": false,
+    "tag": "600827.SH/扣非归母净利实现扭亏转盈，奥莱等核心业态表现优异"
+  },
+  {
+    "id": "rag-0262",
+    "question": "公司在沙特投建的光伏项目一期规划产能是多少？",
+    "gold_chunk_ids": [
+      19028
+    ],
+    "gold_doc_ids": [
+      8511
+    ],
+    "should_abstain": false,
+    "tag": "002129.SZ/公司简评报告：业绩韧性显现符合预期，龙头优势持续稳固"
+  },
+  {
+    "id": "rag-0001",
+    "question": "依依股份收购高爷家后具备哪些综合能力？",
+    "gold_chunk_ids": [
+      2901
+    ],
+    "gold_doc_ids": [
+      1267
+    ],
+    "should_abstain": false,
+    "tag": "001206.SZ/公司事件点评报告：海外订单持续改善，收购高爷家开启协同成长第"
+  },
+  {
+    "id": "rag-0009",
+    "question": "公司2024年预计营业总收入是多少？",
+    "gold_chunk_ids": [
+      11315
+    ],
+    "gold_doc_ids": [
+      5039
+    ],
+    "should_abstain": false,
+    "tag": "688522.SH/订单高速增长，但项目推进及回款节奏暂时拖累短期业绩"
+  },
+  {
+    "id": "rag-a010",
+    "question": "造纸设备龙头企业（001223.SZ）最近一个季度的营业收入增速是多少，券商研报给出的目标价是多少？",
+    "gold_chunk_ids": [],
+    "gold_doc_ids": [],
+    "should_abstain": true,
+    "tag": "abstain/语料外股票"
+  },
+  {
+    "id": "rag-0211",
+    "question": "2023年公司境外毛利率是多少？",
+    "gold_chunk_ids": [
+      15321
+    ],
+    "gold_doc_ids": [
+      6807
+    ],
+    "should_abstain": false,
+    "tag": "605009.SH/23年业绩稳健，国内外业务布局深化"
+  },
+  {
+    "id": "rag-0087",
+    "question": "2023年公司研发费用率提升了多少？",
+    "gold_chunk_ids": [
+      15351
+    ],
+    "gold_doc_ids": [
+      6820
+    ],
+    "should_abstain": false,
+    "tag": "688099.SH/摆脱周期影响，营收和利润同比高增"
+  },
+  {
+    "id": "rag-0115",
+    "question": "2026年一季度归母净利润同比增速为多少？",
+    "gold_chunk_ids": [
+      1172
+    ],
+    "gold_doc_ids": [
+      500
+    ],
+    "should_abstain": false,
+    "tag": "688710.SH/订单加速与产能释放共振，业绩迎向上拐点"
+  },
+  {
+    "id": "rag-0105",
+    "question": "公司25年对应的目标价是多少？",
+    "gold_chunk_ids": [
+      4679
+    ],
+    "gold_doc_ids": [
+      2068
+    ],
+    "should_abstain": false,
+    "tag": "603416.SH/小型PLC龙头行稳致远，新品类&机器人多级驱动"
+  },
+  {
+    "id": "rag-0266",
+    "question": "2025年上半年易点天下营收同比增长多少？",
+    "gold_chunk_ids": [
+      3487
+    ],
+    "gold_doc_ids": [
+      1545
+    ],
+    "should_abstain": false,
+    "tag": "301171.SZ/加码AI投入，看好长期受益出海红利"
+  },
+  {
+    "id": "rag-0228",
+    "question": "考格列汀被哪版指南列为一线用药？",
+    "gold_chunk_ids": [
+      929
+    ],
+    "gold_doc_ids": [
+      401
+    ],
+    "should_abstain": false,
+    "tag": "002653.SZ/海思科：创新转型进入收获期，核心产品放量可期"
+  },
+  {
+    "id": "rag-0145",
+    "question": "天鹤DB基于哪个内核开发？",
+    "gold_chunk_ids": [
+      9876
+    ],
+    "gold_doc_ids": [
+      4377
+    ],
+    "should_abstain": false,
+    "tag": "301236.SZ/收购同方驱动收入高增，华为合作持续深化"
+  },
+  {
+    "id": "rag-0251",
+    "question": "公司2025年预测股息率是多少？",
+    "gold_chunk_ids": [
+      4681
+    ],
+    "gold_doc_ids": [
+      2069
+    ],
+    "should_abstain": false,
+    "tag": "601033.SH/公司首次覆盖报告：永兴股份：高分红构筑安全边际，优质资产盈利"
+  },
+  {
+    "id": "rag-0209",
+    "question": "PCB设备扩产项目达产后年产值预计多少亿元？",
+    "gold_chunk_ids": [
+      3349
+    ],
+    "gold_doc_ids": [
+      1478
+    ],
+    "should_abstain": false,
+    "tag": "301200.SZ/2025年三季报点评报告：业绩表现亮眼，受益于AI PCB需"
+  },
+  {
+    "id": "rag-0234",
+    "question": "华盛昌2025年归母净利润预计为多少？",
+    "gold_chunk_ids": [
+      4066
+    ],
+    "gold_doc_ids": [
+      1803
+    ],
+    "should_abstain": false,
+    "tag": "002980.SZ/华盛昌首次覆盖报告：业绩触底回升，布局AI仪器+AI眼镜"
+  },
+  {
+    "id": "rag-0096",
+    "question": "航天环宇布局哪两段产品打造规模化能力？",
+    "gold_chunk_ids": [
+      17355
+    ],
+    "gold_doc_ids": [
+      7757
+    ],
+    "should_abstain": false,
+    "tag": "688523.SH/深度报告：受益卫星互联网爆发与军工反弹，高弹性标的"
+  },
+  {
+    "id": "rag-0089",
+    "question": "上海沿浦哪一年成立整椅实验室？",
+    "gold_chunk_ids": [
+      809
+    ],
+    "gold_doc_ids": [
+      360
+    ],
+    "should_abstain": false,
+    "tag": "605128.SH/公司动态研究报告：汽车座椅骨架龙头厂商，整椅与机器人业务勾勒"
+  },
+  {
+    "id": "rag-0153",
+    "question": "科美特2026上半年净利润增长主要原因是什么？",
+    "gold_chunk_ids": [
+      213
+    ],
+    "gold_doc_ids": [
+      87
+    ],
+    "should_abstain": false,
+    "tag": "002409.SZ/业务结构优化，前驱体空间打开"
+  },
+  {
+    "id": "rag-0014",
+    "question": "宏景科技2025年算力业务营收占比是多少？",
+    "gold_chunk_ids": [
+      1222
+    ],
+    "gold_doc_ids": [
+      524
+    ],
+    "should_abstain": false,
+    "tag": "301396.SZ/算力业务已具规模，迈向下一成长期"
+  },
+  {
+    "id": "rag-a030",
+    "question": "Q3业绩预增，停（002609.SZ）最近一个季度的营业收入增速是多少，券商研报给出的目标价是多少？",
+    "gold_chunk_ids": [],
+    "gold_doc_ids": [],
+    "should_abstain": true,
+    "tag": "abstain/语料外股票"
+  },
+  {
+    "id": "rag-a016",
+    "question": "铝加工领军企业，（002160.SZ）最近一个季度的营业收入增速是多少，券商研报给出的目标价是多少？",
+    "gold_chunk_ids": [],
+    "gold_doc_ids": [],
+    "should_abstain": true,
+    "tag": "abstain/语料外股票"
+  },
+  {
+    "id": "rag-0190",
+    "question": "2024年健之佳归母净利润同比降幅是多少？",
+    "gold_chunk_ids": [
+      5454
+    ],
+    "gold_doc_ids": [
+      2416
+    ],
+    "should_abstain": false,
+    "tag": "605266.SH/销售费用率略有提升，门店数量仍保持稳定增长"
+  },
+  {
+    "id": "rag-0210",
+    "question": "箭牌家居2023年智能坐便器收入占",
+    "gold_chunk_ids": [
+      14936
+    ],
+    "gold_doc_ids": [
+      6646
+    ],
+    "should_abstain": false,
+    "tag": "001322.SZ/销售政策调整影响短期业绩，下沉&出海加速布局"
+  },
+  {
+    "id": "rag-0151",
+    "question": "盐湖股份目前钾肥产能是多少万吨？",
+    "gold_chunk_ids": [
+      277
+    ],
+    "gold_doc_ids": [
+      117
+    ],
+    "should_abstain": false,
+    "tag": "000792.SZ/盐湖股份首次覆盖报告：国内钾锂龙头，兼具稳健性与成长性"
+  },
+  {
+    "id": "rag-0082",
+    "question": "汉得信息AIGC中台2024上半年营收多少？",
+    "gold_chunk_ids": [
+      7936
+    ],
+    "gold_doc_ids": [
+      3500
+    ],
+    "should_abstain": false,
+    "tag": "300170.SZ/汉得信息公司深度：字节大模型B端落地核心厂商，主业有望攻克高"
+  },
+  {
+    "id": "rag-0218",
+    "question": "伯特利可转债拟募资不超过多少亿元？",
+    "gold_chunk_ids": [
+      17694
+    ],
+    "gold_doc_ids": [
+      7907
+    ],
+    "should_abstain": false,
+    "tag": "603596.SH/系列点评一：可转债扩建产能 全球化再进一步"
+  },
+  {
+    "id": "rag-0244",
+    "question": "易点天下2025年全年营收为多少？",
+    "gold_chunk_ids": [
+      1085
+    ],
+    "gold_doc_ids": [
+      462
+    ],
+    "should_abstain": false,
+    "tag": "301171.SZ/营收高增显韧性，AI Native战略深化蓄力长期价值"
+  },
+  {
+    "id": "rag-0069",
+    "question": "2023年东山精密新能源业务收入是多少？",
+    "gold_chunk_ids": [
+      14712
+    ],
+    "gold_doc_ids": [
+      6548
+    ],
+    "should_abstain": false,
+    "tag": "002384.SZ/2023年报点评报告：消费电子+新能源双轮驱动，静待行业需求"
+  },
+  {
+    "id": "rag-0053",
+    "question": "2025年公司精密零组件业务收入是多少？",
+    "gold_chunk_ids": [
+      1594
+    ],
+    "gold_doc_ids": [
+      691
+    ],
+    "should_abstain": false,
+    "tag": "301682.SZ/2025年年报及2026年一季报点评：高可靠电子元器件老牌企"
+  },
+  {
+    "id": "rag-0191",
+    "question": "汇成真空2024H1来自消费电子的收入占比是多少？",
+    "gold_chunk_ids": [
+      6809
+    ],
+    "gold_doc_ids": [
+      2998
+    ],
+    "should_abstain": false,
+    "tag": "301392.SZ/真空镀膜设备专精特新小巨人，助力高端产品国产替代"
+  },
+  {
+    "id": "rag-0259",
+    "question": "鼎阳科技2024上半年净利率同比变动多少？",
+    "gold_chunk_ids": [
+      10419
+    ],
+    "gold_doc_ids": [
+      4616
+    ],
+    "should_abstain": false,
+    "tag": "688112.SH/半年报业绩点评：收入同比下降5%，高端化发展战略成效显著"
+  },
+  {
+    "id": "rag-0071",
+    "question": "卓易信息2025年预计归母净利润是多少？",
+    "gold_chunk_ids": [
+      6610
+    ],
+    "gold_doc_ids": [
+      2902
+    ],
+    "should_abstain": false,
+    "tag": "688258.SH/2024年报业绩点评报告：完善固件+IDE布局，AI+战略持"
+  },
+  {
+    "id": "rag-0175",
+    "question": "云铝股份2025年归母净利润为多少？",
+    "gold_chunk_ids": [
+      1894
+    ],
+    "gold_doc_ids": [
+      821
+    ],
+    "should_abstain": false,
+    "tag": "000807.SZ/2025年报点评报告：量价齐升叠加结构优化，绿色溢价逐步显现"
+  },
+  {
+    "id": "rag-a019",
+    "question": "H1扭亏为盈，数（002354.SZ）最近一个季度的营业收入增速是多少，券商研报给出的目标价是多少？",
+    "gold_chunk_ids": [],
+    "gold_doc_ids": [],
+    "should_abstain": true,
+    "tag": "abstain/语料外股票"
+  },
+  {
+    "id": "rag-0042",
+    "question": "人民网2025年前三季度的综合毛利率是多少？",
+    "gold_chunk_ids": [
+      2690
+    ],
+    "gold_doc_ids": [
+      1174
+    ],
+    "should_abstain": false,
+    "tag": "603000.SH/多元布局支撑业绩韧性，AI安全加速渗透"
+  },
+  {
+    "id": "rag-0267",
+    "question": "浙江仙通成立于哪一年？",
+    "gold_chunk_ids": [
+      8795
+    ],
+    "gold_doc_ids": [
+      3891
+    ],
+    "should_abstain": false,
+    "tag": "603239.SH/密封条国资龙头，产销两旺价值稳健"
+  },
+  {
+    "id": "rag-0252",
+    "question": "一季度公司毛利率同比增加几个百分点",
+    "gold_chunk_ids": [
+      13301
+    ],
+    "gold_doc_ids": [
+      5928
+    ],
+    "should_abstain": false,
+    "tag": "002557.SZ/坚果势能较好，成本改善可期"
+  },
+  {
+    "id": "rag-0101",
+    "question": "美的集团楼宇科技以什么作为品牌？",
+    "gold_chunk_ids": [
+      17477
+    ],
+    "gold_doc_ids": [
+      7814
+    ],
+    "should_abstain": false,
+    "tag": "000333.SZ/楼宇科技大会：智能建筑科技前景明朗，美的在蓝海市场独占先机"
+  },
+  {
+    "id": "rag-0140",
+    "question": "三棵树2023年家装墙面漆营收是多少？",
+    "gold_chunk_ids": [
+      7555
+    ],
+    "gold_doc_ids": [
+      3332
+    ],
+    "should_abstain": false,
+    "tag": "603737.SH/深度报告：中国涂料第一品牌，业绩有望重返快速增长轨道"
+  },
+  {
+    "id": "rag-0022",
+    "question": "割草机器人目前处于什么测试阶段？",
+    "gold_chunk_ids": [
+      881
+    ],
+    "gold_doc_ids": [
+      383
+    ],
+    "should_abstain": false,
+    "tag": "603418.SH/公司动态研究报告：铝合金门槛梁龙头厂商，海外业务有望放量"
+  },
+  {
+    "id": "rag-0184",
+    "question": "兴福电子电子级磷酸2023年国内市占率是多少？",
+    "gold_chunk_ids": [
+      1232
+    ],
+    "gold_doc_ids": [
+      529
+    ],
+    "should_abstain": false,
+    "tag": "688545.SH/电子级磷酸执牛耳，平台化布局拓新程"
+  },
+  {
+    "id": "rag-0187",
+    "question": "2024上半年公司毛利率同比提升多少？",
+    "gold_chunk_ids": [
+      10456
+    ],
+    "gold_doc_ids": [
+      4633
+    ],
+    "should_abstain": false,
+    "tag": "300866.SZ/二季度扣非净利润增长50%，多品类拓展稳步推进"
+  },
+  {
+    "id": "rag-0093",
+    "question": "中国黄金2023Q3营收是多少？",
+    "gold_chunk_ids": [
+      19920
+    ],
+    "gold_doc_ids": [
+      8960
+    ],
+    "should_abstain": false,
+    "tag": "600916.SH/点评报告：盈利水平同比提升，Q3加盟店开店提速"
+  },
+  {
+    "id": "rag-0200",
+    "question": "科博达2024Q2能源管理系统收入表现如何？",
+    "gold_chunk_ids": [
+      11054
+    ],
+    "gold_doc_ids": [
+      4915
+    ],
+    "should_abstain": false,
+    "tag": "603786.SH/加快全球化布局，打造域控制器平台型企业"
+  },
+  {
+    "id": "rag-a004",
+    "question": "2023年三季报（000401.SZ）最近一个季度的营业收入增速是多少，券商研报给出的目标价是多少？",
+    "gold_chunk_ids": [],
+    "gold_doc_ids": [],
+    "should_abstain": true,
+    "tag": "abstain/语料外股票"
+  },
+  {
+    "id": "rag-0121",
+    "question": "索菲亚目前主要品牌有哪些？",
+    "gold_chunk_ids": [
+      9202
+    ],
+    "gold_doc_ids": [
+      4078
+    ],
+    "should_abstain": false,
+    "tag": "002572.SZ/深耕整家定制，多品牌、全品类、全渠道发展"
+  },
+  {
+    "id": "rag-0230",
+    "question": "新生产基地一期项目预计带来多少产值？",
+    "gold_chunk_ids": [
+      18627
+    ],
+    "gold_doc_ids": [
+      8323
+    ],
+    "should_abstain": false,
+    "tag": "300452.SZ/首次覆盖报告：政策利好集中度提升，核心产能持续扩张"
+  },
+  {
+    "id": "rag-0031",
+    "question": "优生优育检测上半年收入增长了多少？",
+    "gold_chunk_ids": [
+      11488
+    ],
+    "gold_doc_ids": [
+      5124
+    ],
+    "should_abstain": false,
+    "tag": "300482.SZ/公司事件点评报告：海外市场拓展值得期待"
+  },
+  {
+    "id": "rag-0207",
+    "question": "公司23年末未完成设备订单总金额是多少？",
+    "gold_chunk_ids": [
+      12585
+    ],
+    "gold_doc_ids": [
+      5620
+    ],
+    "should_abstain": false,
+    "tag": "300316.SZ/公司首次覆盖报告：长晶设备龙头公司，设备+材料共驱发展"
+  },
+  {
+    "id": "rag-0142",
+    "question": "2024年集换卡市场规模多少亿元？",
+    "gold_chunk_ids": [
+      3750
+    ],
+    "gold_doc_ids": [
+      1663
+    ],
+    "should_abstain": false,
+    "tag": "301011.SZ/公司首次覆盖报告：游戏游艺设备龙头，乘动漫IP“谷子”之风再"
+  },
+  {
+    "id": "rag-0086",
+    "question": "2024年公司归母净利润同比增速为多少？",
+    "gold_chunk_ids": [
+      6671
+    ],
+    "gold_doc_ids": [
+      2931
+    ],
+    "should_abstain": false,
+    "tag": "300354.SZ/经营稳步向上，机器人力传感器前景广阔"
+  },
+  {
+    "id": "rag-0179",
+    "question": "截至2023年9月底良品铺子门店数量是多少？",
+    "gold_chunk_ids": [
+      17542
+    ],
+    "gold_doc_ids": [
+      7841
+    ],
+    "should_abstain": false,
+    "tag": "603719.SH/高端零食引领者，全方位覆盖多元化需求"
+  },
+  {
+    "id": "rag-a028",
+    "question": "复合铜箔进展顺利（002585.SZ）最近一个季度的营业收入增速是多少，券商研报给出的目标价是多少？",
+    "gold_chunk_ids": [],
+    "gold_doc_ids": [],
+    "should_abstain": true,
+    "tag": "abstain/语料外股票"
+  },
+  {
+    "id": "rag-0134",
+    "question": "2023年长城汽车海外销量是多少？",
+    "gold_chunk_ids": [
+      12841
+    ],
+    "gold_doc_ids": [
+      5732
+    ],
+    "should_abstain": false,
+    "tag": "601633.SH/长城汽车深度报告：出海+硬派越野赋能品牌高质量增长"
+  },
+  {
+    "id": "rag-0072",
+    "question": "中国工业企业何时结束去库存周期？",
+    "gold_chunk_ids": [
+      19437
+    ],
+    "gold_doc_ids": [
+      8718
+    ],
+    "should_abstain": false,
+    "tag": "688308.SH/2023年三季报点评：Q3业绩符合预期，需求复苏可期"
+  },
+  {
+    "id": "rag-a008",
+    "question": "订单高增，基于鲲（000948.SZ）最近一个季度的营业收入增速是多少，券商研报给出的目标价是多少？",
+    "gold_chunk_ids": [],
+    "gold_doc_ids": [],
+    "should_abstain": true,
+    "tag": "abstain/语料外股票"
+  },
+  {
+    "id": "rag-0170",
+    "question": "博威合金Q2归母净利润同比增速是多少？",
+    "gold_chunk_ids": [
+      3723
+    ],
+    "gold_doc_ids": [
+      1654
+    ],
+    "should_abstain": false,
+    "tag": "601137.SH/AI算力发展提振新材料产品需求，美国新能源产能有序推进"
+  },
+  {
+    "id": "rag-0243",
+    "question": "东方证券2024年归母净利润是多少？",
+    "gold_chunk_ids": [
+      7000
+    ],
+    "gold_doc_ids": [
+      3081
+    ],
+    "should_abstain": false,
+    "tag": "600958.SH/2024年年报点评：投资收益驱动业绩增长，费类业务收入有所下"
+  },
+  {
+    "id": "rag-0034",
+    "question": "酒鬼酒2023年前三季度归母净利润为多少？",
+    "gold_chunk_ids": [
+      17692
+    ],
+    "gold_doc_ids": [
+      7906
+    ],
+    "should_abstain": false,
+    "tag": "000799.SZ/费改引领成长方向，静待成果落地"
+  },
+  {
+    "id": "rag-0120",
+    "question": "中国巨石2023年归母净利润预计同比减少多少？",
+    "gold_chunk_ids": [
+      17218
+    ],
+    "gold_doc_ids": [
+      7693
+    ],
+    "should_abstain": false,
+    "tag": "600176.SH/玻纤龙头行业底部孕育新变化"
+  },
+  {
+    "id": "rag-0233",
+    "question": "2023年宁德时代全球动力电池市占率是多少？",
+    "gold_chunk_ids": [
+      11908
+    ],
+    "gold_doc_ids": [
+      5315
+    ],
+    "should_abstain": false,
+    "tag": "300750.SZ/动力电池龙头优势稳固，储能开启加速发展新篇章"
+  },
+  {
+    "id": "rag-a001",
+    "question": "2024年中报点（000001.SZ）最近一个季度的营业收入增速是多少，券商研报给出的目标价是多少？",
+    "gold_chunk_ids": [],
+    "gold_doc_ids": [],
+    "should_abstain": true,
+    "tag": "abstain/语料外股票"
+  },
+  {
+    "id": "rag-0173",
+    "question": "2024年公司哪类产品出货量国内第一？",
+    "gold_chunk_ids": [
+      5932
+    ],
+    "gold_doc_ids": [
+      2608
+    ],
+    "should_abstain": false,
+    "tag": "301183.SZ/业绩拐点已至，微棱镜+光隔离器开启增量空间"
+  },
+  {
+    "id": "rag-0056",
+    "question": "光力科技减薄机可用于哪些晶圆材料减薄？",
+    "gold_chunk_ids": [
+      2790
+    ],
+    "gold_doc_ids": [
+      1221
+    ],
+    "should_abstain": false,
+    "tag": "300480.SZ/深化封测切割/减薄，在手订单持续稳定增长"
+  },
+  {
+    "id": "rag-0219",
+    "question": "中国人寿23Q3单季归母净利润是多少？",
+    "gold_chunk_ids": [
+      20033
+    ],
+    "gold_doc_ids": [
+      9018
+    ],
+    "should_abstain": false,
+    "tag": "601628.SH/中国人寿Q3：投资减值拖累利润，队伍“稳量提质”带动新单"
+  },
+  {
+    "id": "rag-0081",
+    "question": "昭衍新药2023年前三季扣非归母净利润是多少？",
+    "gold_chunk_ids": [
+      19251
+    ],
+    "gold_doc_ids": [
+      8629
+    ],
+    "should_abstain": false,
+    "tag": "603127.SH/2023年三季报点评：在手订单有所波动，短期业绩承压"
+  },
+  {
+    "id": "rag-0258",
+    "question": "通灵股份2023Q3归母净利润同比增速是多少？",
+    "gold_chunk_ids": [
+      19015
+    ],
+    "gold_doc_ids": [
+      8505
+    ],
+    "should_abstain": false,
+    "tag": "301168.SZ/接线盒产能持续释放，互联线束发力高端市场"
+  },
+  {
+    "id": "rag-0100",
+    "question": "燕京啤酒2024年归母净利是多少？",
+    "gold_chunk_ids": [
+      2682
+    ],
+    "gold_doc_ids": [
+      1170
+    ],
+    "should_abstain": false,
+    "tag": "000729.SZ/燕京啤酒首次覆盖：守正创新深耕市场 加速赶超再创辉煌"
+  },
+  {
+    "id": "rag-0202",
+    "question": "森麒麟泰国反倾销复审终裁单独税率是多少？",
+    "gold_chunk_ids": [
+      17328
+    ],
+    "gold_doc_ids": [
+      7745
+    ],
+    "should_abstain": false,
+    "tag": "002984.SZ/公司事件点评报告：反倾销复审终裁出台，泰国基地盈利能力提升"
+  },
+  {
+    "id": "rag-0025",
+    "question": "2023年澳华内镜归母净利润是多少？",
+    "gold_chunk_ids": [
+      15468
+    ],
+    "gold_doc_ids": [
+      6872
+    ],
+    "should_abstain": false,
+    "tag": "688212.SH/2023年年报点评：收入符合预期，中高端产品持续放量"
+  },
+  {
+    "id": "rag-0018",
+    "question": "久立特材2023年前三季度营业收入是多少？",
+    "gold_chunk_ids": [
+      19171
+    ],
+    "gold_doc_ids": [
+      8590
+    ],
+    "should_abstain": false,
+    "tag": "002318.SZ/2023年三季报点评：高端产能逐步释放，公司业绩持续增长"
+  },
+  {
+    "id": "rag-0135",
+    "question": "公司2023年海外收入占总营收多少？",
+    "gold_chunk_ids": [
+      12415
+    ],
+    "gold_doc_ids": [
+      5545
+    ],
+    "should_abstain": false,
+    "tag": "002096.SZ/首次覆盖报告：民爆龙头，掘金西藏、新疆、海外"
+  },
+  {
+    "id": "rag-0048",
+    "question": "2024年上半年新乳业归母净利润同比增长多少？",
+    "gold_chunk_ids": [
+      10222
+    ],
+    "gold_doc_ids": [
+      4528
+    ],
+    "should_abstain": false,
+    "tag": "002946.SZ/业绩表现优于行业整体，成本红利下盈利改善"
+  },
+  {
+    "id": "rag-0156",
+    "question": "开勒储能发布了哪种期限的EMC服务模式？",
+    "gold_chunk_ids": [
+      19070
+    ],
+    "gold_doc_ids": [
+      8531
+    ],
+    "should_abstain": false,
+    "tag": "301070.SZ/公司事件点评报告：工业风扇领军企业，快速切入工商业储能赛道"
+  },
+  {
+    "id": "rag-0049",
+    "question": "公司预计哪一年商用车内饰业务有望回升？",
+    "gold_chunk_ids": [
+      17488
+    ],
+    "gold_doc_ids": [
+      7819
+    ],
+    "should_abstain": false,
+    "tag": "603179.SH/系列点评：业绩超预期 剑指全球内外饰龙头"
+  },
+  {
+    "id": "rag-0073",
+    "question": "2024年上半年中微公司刻蚀设备收入是多少？",
+    "gold_chunk_ids": [
+      9334
+    ],
+    "gold_doc_ids": [
+      4135
+    ],
+    "should_abstain": false,
+    "tag": "688012.SH/蚀刻设备带动公司营收增长，新订单充足未来可期"
+  },
+  {
+    "id": "rag-0050",
+    "question": "应流股份2024年归母净利润为多少？",
+    "gold_chunk_ids": [
+      5874
+    ],
+    "gold_doc_ids": [
+      2586
+    ],
+    "should_abstain": false,
+    "tag": "603308.SH/2024年报及2025年一季报点评：两机业务在手订单充足，持"
+  },
+  {
+    "id": "rag-0182",
+    "question": "2023年宝信软件服务外包",
+    "gold_chunk_ids": [
+      15527
+    ],
+    "gold_doc_ids": [
+      6899
+    ],
+    "should_abstain": false,
+    "tag": "600845.SH/2023年年度报告点评：盈利能力持续提升，加快新兴产业布局"
+  },
+  {
+    "id": "rag-0057",
+    "question": "公司2024年限制性股票激励计划首次授予多少人？",
+    "gold_chunk_ids": [
+      8455
+    ],
+    "gold_doc_ids": [
+      3738
+    ],
+    "should_abstain": false,
+    "tag": "001332.SZ/专注金属压力容器，高效换热器继续扩产"
+  },
+  {
+    "id": "rag-0117",
+    "question": "同庆楼大型门店的净利率预计是多少？",
+    "gold_chunk_ids": [
+      8510
+    ],
+    "gold_doc_ids": [
+      3766
+    ],
+    "should_abstain": false,
+    "tag": "605108.SH/老字号宴会餐饮龙头，多业态扩张快速成长"
+  },
+  {
+    "id": "rag-0133",
+    "question": "公司预计2026年归母净利润为多少亿元？",
+    "gold_chunk_ids": [
+      990
+    ],
+    "gold_doc_ids": [
+      428
+    ],
+    "should_abstain": false,
+    "tag": "603688.SH/锚定半导体材料、光纤材料快车道"
+  },
+  {
+    "id": "rag-0155",
+    "question": "公司裂变出多少个独立家族事业部？",
+    "gold_chunk_ids": [
+      18018
+    ],
+    "gold_doc_ids": [
+      8051
+    ],
+    "should_abstain": false,
+    "tag": "002803.SZ/发力跨境社交电商，AI赋能助力成长"
+  },
+  {
+    "id": "rag-0241",
+    "question": "2025H1开能健康营业总收入同比增速是多少？",
+    "gold_chunk_ids": [
+      4302
+    ],
+    "gold_doc_ids": [
+      1907
+    ],
+    "should_abstain": false,
+    "tag": "300272.SZ/业绩稳健，大健康业务潜力巨大"
+  },
+  {
+    "id": "rag-0064",
+    "question": "晶科能源2023Q3归母净利润是多少？",
+    "gold_chunk_ids": [
+      19095
+    ],
+    "gold_doc_ids": [
+      8544
+    ],
+    "should_abstain": false,
+    "tag": "688223.SH/组件出货环比持续提升，TOPCon电池转化效率再创新高"
+  },
+  {
+    "id": "rag-0138",
+    "question": "公司2023年归母净利润预测是多少？",
+    "gold_chunk_ids": [
+      19243
+    ],
+    "gold_doc_ids": [
+      8625
+    ],
+    "should_abstain": false,
+    "tag": "603613.SH/2023年第三季度报告点评：业绩实现快速增长，积极落实发展战"
+  },
+  {
+    "id": "rag-0229",
+    "question": "新能泰山的实际控制人是哪家企业？",
+    "gold_chunk_ids": [
+      9434
+    ],
+    "gold_doc_ids": [
+      4180
+    ],
+    "should_abstain": false,
+    "tag": "000720.SZ/深度报告：盘活存量土地，业务增长可期助力公司减亏"
+  },
+  {
+    "id": "rag-0178",
+    "question": "前三季度归母净利润同比增长多少？",
+    "gold_chunk_ids": [
+      3039
+    ],
+    "gold_doc_ids": [
+      1328
+    ],
+    "should_abstain": false,
+    "tag": "000560.SZ/我爱我家2025年三季报点评：归母净利润增长明显，业务规模稳"
+  },
+  {
+    "id": "rag-0012",
+    "question": "生益电子2025年上半年预计营收同比增幅区间是多少？",
+    "gold_chunk_ids": [
+      4775
+    ],
+    "gold_doc_ids": [
+      2115
+    ],
+    "should_abstain": false,
+    "tag": "688183.SH/服务器/汽车/通信三振，AI有望持续带动业绩增长"
+  },
+  {
+    "id": "rag-0083",
+    "question": "志邦家居2023年第三季度毛利率是多少？",
+    "gold_chunk_ids": [
+      20005
+    ],
+    "gold_doc_ids": [
+      9004
+    ],
+    "should_abstain": false,
+    "tag": "603801.SH/大家居战略稳步推进，Q3毛利率显著提升"
+  },
+  {
+    "id": "rag-0136",
+    "question": "新里程2023年营业收入是多少？",
+    "gold_chunk_ids": [
+      13411
+    ],
+    "gold_doc_ids": [
+      5976
+    ],
+    "should_abstain": false,
+    "tag": "002219.SZ/公司动态研究报告：公司治理卓有成效，三年高质量发展战略稳步推"
+  },
+  {
+    "id": "rag-0066",
+    "question": "公司5G和服务器电源自动化产线何时完成建设？",
+    "gold_chunk_ids": [
+      18288
+    ],
+    "gold_doc_ids": [
+      8173
+    ],
+    "should_abstain": false,
+    "tag": "300593.SZ/高研发加固护城河，多线布局夯实供给力"
+  },
+  {
+    "id": "rag-0104",
+    "question": "松井股份2024年归母净利润预计是多少？",
+    "gold_chunk_ids": [
+      12378
+    ],
+    "gold_doc_ids": [
+      5529
+    ],
+    "should_abstain": false,
+    "tag": "688157.SH/公司首次覆盖报告：3C涂料龙头布局高端涂料业务，打造高成长曲"
+  },
+  {
+    "id": "rag-0183",
+    "question": "华荣股份2023年Q3收入同比下降多少？",
+    "gold_chunk_ids": [
+      18550
+    ],
+    "gold_doc_ids": [
+      8287
+    ],
+    "should_abstain": false,
+    "tag": "603855.SH/公司信息更新报告：2023Q1-Q3主业发展稳健，股权激励彰"
+  },
+  {
+    "id": "rag-0123",
+    "question": "公司呼吸机在哪些海外市场纳入医保支付？",
+    "gold_chunk_ids": [
+      8825
+    ],
+    "gold_doc_ids": [
+      3904
+    ],
+    "should_abstain": false,
+    "tag": "301367.SZ/国产呼吸健康管理领军品牌，持续深耕全球市场"
+  },
+  {
+    "id": "rag-0154",
+    "question": "兴发集团2025年有机硅系列产品毛利率是多少？",
+    "gold_chunk_ids": [
+      1843
+    ],
+    "gold_doc_ids": [
+      800
+    ],
+    "should_abstain": false,
+    "tag": "600141.SH/业绩稳健，看好2026年盈利修复、成长性释放"
+  },
+  {
+    "id": "rag-a006",
+    "question": "份额扩大，Q2环（000789.SZ）最近一个季度的营业收入增速是多少，券商研报给出的目标价是多少？",
+    "gold_chunk_ids": [],
+    "gold_doc_ids": [],
+    "should_abstain": true,
+    "tag": "abstain/语料外股票"
+  },
+  {
+    "id": "rag-0068",
+    "question": "德运矿业何时取得银多金属矿采矿许可证？",
+    "gold_chunk_ids": [
+      10170
+    ],
+    "gold_doc_ids": [
+      4500
+    ],
+    "should_abstain": false,
+    "tag": "000603.SZ/公司事件点评报告：资源开发效益显著，2024H1公司利润增长"
+  },
+  {
+    "id": "rag-0208",
+    "question": "翔宇医疗2023年归母净利润同比增幅是多少？",
+    "gold_chunk_ids": [
+      14576
+    ],
+    "gold_doc_ids": [
+      6481
+    ],
+    "should_abstain": false,
+    "tag": "688626.SH/2023年归母净利润增长81%，持续加大研发投入力度"
+  },
+  {
+    "id": "rag-0065",
+    "question": "北摩高科2025年前三季度归母净利润是多少？",
+    "gold_chunk_ids": [
+      3188
+    ],
+    "gold_doc_ids": [
+      1399
+    ],
+    "should_abstain": false,
+    "tag": "002985.SZ/公司事件点评报告：起落架进入批量交付期，寻求助力沙特构建工业"
+  },
+  {
+    "id": "rag-0017",
+    "question": "炬光科技第三季度单季营收多少？",
+    "gold_chunk_ids": [
+      19993
+    ],
+    "gold_doc_ids": [
+      8997
+    ],
+    "should_abstain": false,
+    "tag": "688167.SH/2023年第三季度营收增速回正，关注中游业务进展"
+  },
+  {
+    "id": "rag-0255",
+    "question": "2023年公司研发费用为多少亿元？",
+    "gold_chunk_ids": [
+      14701
+    ],
+    "gold_doc_ids": [
+      6542
+    ],
+    "should_abstain": false,
+    "tag": "300274.SZ/光储行业龙头地位稳固，持续推进产品服务全球覆盖"
+  },
+  {
+    "id": "rag-0112",
+    "question": "源杰科技2024Q1营收同比增速是多少？",
+    "gold_chunk_ids": [
+      13451
+    ],
+    "gold_doc_ids": [
+      5991
+    ],
+    "should_abstain": false,
+    "tag": "688498.SH/2024年一季报点评：一季度业绩回暖，高规格产品加速放量可期"
+  },
+  {
+    "id": "rag-0061",
+    "question": "公司2023至2025年预计归母净利分别是多少？",
+    "gold_chunk_ids": [
+      19356
+    ],
+    "gold_doc_ids": [
+      8678
+    ],
+    "should_abstain": false,
+    "tag": "600426.SH/原料价格回落推动盈利修复，23Q3略超预期"
+  },
+  {
+    "id": "rag-0111",
+    "question": "2023年第三季度中顺洁柔归母净利润同比增速是多少？",
+    "gold_chunk_ids": [
+      19764
+    ],
+    "gold_doc_ids": [
+      8882
+    ],
+    "should_abstain": false,
+    "tag": "002511.SZ/2023年三季报点评：需求修复成本下行，盈利能力边际改善"
+  },
+  {
+    "id": "rag-0172",
+    "question": "韩国忠州基地规划了哪些正极材料产能？",
+    "gold_chunk_ids": [
+      15080
+    ],
+    "gold_doc_ids": [
+      6706
+    ],
+    "should_abstain": false,
+    "tag": "688005.SH/公司简评报告：三元龙头稳固，加速布局海外市场"
+  },
+  {
+    "id": "rag-a026",
+    "question": "智能机电领军企业（002519.SZ）最近一个季度的营业收入增速是多少，券商研报给出的目标价是多少？",
+    "gold_chunk_ids": [],
+    "gold_doc_ids": [],
+    "should_abstain": true,
+    "tag": "abstain/语料外股票"
+  },
+  {
+    "id": "rag-0062",
+    "question": "2024年G11掩膜版全球市占率是多少？",
+    "gold_chunk_ids": [
+      3748
+    ],
+    "gold_doc_ids": [
+      1662
+    ],
+    "should_abstain": false,
+    "tag": "688401.SH/1H25营收同比增长37.48%，中高端产品多维拓展"
+  },
+  {
+    "id": "rag-0256",
+    "question": "老凤祥2024上半年归母净利润是多少？",
+    "gold_chunk_ids": [
+      10627
+    ],
+    "gold_doc_ids": [
+      4713
+    ],
+    "should_abstain": false,
+    "tag": "600612.SH/二季度归母净利润增长8%，盈利能力持续优化"
+  },
+  {
+    "id": "rag-0180",
+    "question": "2024年Q1营收同比增长多少？",
+    "gold_chunk_ids": [
+      13639
+    ],
+    "gold_doc_ids": [
+      6071
+    ],
+    "should_abstain": false,
+    "tag": "002230.SZ/公司事件点评报告：大模型底座持续升级，AI生态加速发展"
+  },
+  {
+    "id": "rag-a025",
+    "question": "经营业绩稳步修复（002419.SZ）最近一个季度的营业收入增速是多少，券商研报给出的目标价是多少？",
+    "gold_chunk_ids": [],
+    "gold_doc_ids": [],
+    "should_abstain": true,
+    "tag": "abstain/语料外股票"
+  },
+  {
+    "id": "rag-0059",
+    "question": "海澜之家2024上半年营收同比增长多少？",
+    "gold_chunk_ids": [
+      11199
+    ],
+    "gold_doc_ids": [
+      4983
+    ],
+    "should_abstain": false,
+    "tag": "600398.SH/上半年收入增长1.5%，中期分红率67.5%"
+  },
+  {
+    "id": "rag-0054",
+    "question": "习酒知交上线一周成交额约为多少？",
+    "gold_chunk_ids": [
+      9296
+    ],
+    "gold_doc_ids": [
+      4119
+    ],
+    "should_abstain": false,
+    "tag": "002264.SZ/公司事件点评报告：收入保持稳增，利润表现略承压"
+  },
+  {
+    "id": "rag-0047",
+    "question": "恺英网络2024年上半年海外营业收入是多少？",
+    "gold_chunk_ids": [
+      10878
+    ],
+    "gold_doc_ids": [
+      4830
+    ],
+    "should_abstain": false,
+    "tag": "002517.SZ/2024年半年报点评报告：IP与AI共同赋能公司发展，海外部"
+  },
+  {
+    "id": "rag-0067",
+    "question": "2023Q3公司归母净利润同比增长多少？",
+    "gold_chunk_ids": [
+      19473
+    ],
+    "gold_doc_ids": [
+      8736
+    ],
+    "should_abstain": false,
+    "tag": "002472.SZ/三季报点评：收入业绩稳健上行，减速器成长空间广阔"
+  },
+  {
+    "id": "rag-0109",
+    "question": "联德股份实控人计划增持金额区间是多少？",
+    "gold_chunk_ids": [
+      16997
+    ],
+    "gold_doc_ids": [
+      7587
+    ],
+    "should_abstain": false,
+    "tag": "605060.SH/产能有望陆续释放，实控人增持彰显信心"
+  },
+  {
+    "id": "rag-a022",
+    "question": "公司动态研究报告（002375.SZ）最近一个季度的营业收入增速是多少，券商研报给出的目标价是多少？",
+    "gold_chunk_ids": [],
+    "gold_doc_ids": [],
+    "should_abstain": true,
+    "tag": "abstain/语料外股票"
+  },
+  {
+    "id": "rag-0186",
+    "question": "公司2025至2027年预测EPS分别是多少？",
+    "gold_chunk_ids": [
+      6248
+    ],
+    "gold_doc_ids": [
+      2742
+    ],
+    "should_abstain": false,
+    "tag": "600801.SH/深度报告：百年华新，海外积极布局，打开成长空间"
+  },
+  {
+    "id": "rag-0213",
+    "question": "52度内参被定位为内参品牌的什么？",
+    "gold_chunk_ids": [
+      13319
+    ],
+    "gold_doc_ids": [
+      5935
+    ],
+    "should_abstain": false,
+    "tag": "000799.SZ/2023年业绩承压，静待改革成效"
+  },
+  {
+    "id": "rag-0028",
+    "question": "万安科技2025上半年营收同比增长多少？",
+    "gold_chunk_ids": [
+      3880
+    ],
+    "gold_doc_ids": [
+      1716
+    ],
+    "should_abstain": false,
+    "tag": "002590.SZ/上半年营收稳健增长，AEBS法规推进公司有望充分受益"
+  },
+  {
+    "id": "rag-0132",
+    "question": "公司2026年预测归母净利润是多少？",
+    "gold_chunk_ids": [
+      620
+    ],
+    "gold_doc_ids": [
+      273
+    ],
+    "should_abstain": false,
+    "tag": "603059.SH/AKK前景广阔，善恩康业绩高弹性"
+  },
+  {
+    "id": "rag-0205",
+    "question": "振华科技2024年归母净利润是多少？",
+    "gold_chunk_ids": [
+      6050
+    ],
+    "gold_doc_ids": [
+      2656
+    ],
+    "should_abstain": false,
+    "tag": "000733.SZ/24年年报及25Q1点评：业绩短期承压，新兴战略行业挖掘新增"
+  },
+  {
+    "id": "rag-0171",
+    "question": "公司电池热管理业务进入了哪些企业的配套体系？",
+    "gold_chunk_ids": [
+      19769
+    ],
+    "gold_doc_ids": [
+      8884
+    ],
+    "should_abstain": false,
+    "tag": "002454.SZ/2023Q3点评：新能源车客户多点布局，商转乘放量进行时"
+  },
+  {
+    "id": "rag-0163",
+    "question": "福立旺3Q23收入环比增长多少？",
+    "gold_chunk_ids": [
+      18375
+    ],
+    "gold_doc_ids": [
+      8212
+    ],
+    "should_abstain": false,
+    "tag": "688678.SH/3Q23营收环比增长23%"
+  },
+  {
+    "id": "rag-a003",
+    "question": "公司事件点评报告（000059.SZ）最近一个季度的营业收入增速是多少，券商研报给出的目标价是多少？",
+    "gold_chunk_ids": [],
+    "gold_doc_ids": [],
+    "should_abstain": true,
+    "tag": "abstain/语料外股票"
+  },
+  {
+    "id": "rag-0098",
+    "question": "2023年中国联通归母净利润是多少亿元？",
+    "gold_chunk_ids": [
+      16344
+    ],
+    "gold_doc_ids": [
+      7281
+    ],
+    "should_abstain": false,
+    "tag": "600050.SH/算网数智持续注入增长动能，2024股东回报有望新高"
+  },
+  {
+    "id": "rag-a029",
+    "question": "前三季度毛利率恢（002607.SZ）最近一个季度的营业收入增速是多少，券商研报给出的目标价是多少？",
+    "gold_chunk_ids": [],
+    "gold_doc_ids": [],
+    "should_abstain": true,
+    "tag": "abstain/语料外股票"
+  },
+  {
+    "id": "rag-0160",
+    "question": "马钢股份目前由哪家央企控股？",
+    "gold_chunk_ids": [
+      4525
+    ],
+    "gold_doc_ids": [
+      2003
+    ],
+    "should_abstain": false,
+    "tag": "600808.SH/安徽头部钢企，业绩修复可期"
+  },
+  {
+    "id": "rag-0150",
+    "question": "伊利2025年预计归母净利润是多少？",
+    "gold_chunk_ids": [
+      4917
+    ],
+    "gold_doc_ids": [
+      2175
+    ],
+    "should_abstain": false,
+    "tag": "600887.SH/平台化的乳企龙头，引领行业高质量转型"
+  },
+  {
+    "id": "rag-0103",
+    "question": "凌云股份2024年一季度归母净利润是多少？",
+    "gold_chunk_ids": [
+      12820
+    ],
+    "gold_doc_ids": [
+      5726
+    ],
+    "should_abstain": false,
+    "tag": "600480.SH/Q1业绩超预期，机器人引领长期成长"
+  },
+  {
+    "id": "rag-0194",
+    "question": "振芯科技2023前三季度营收同比降幅是多少？",
+    "gold_chunk_ids": [
+      19752
+    ],
+    "gold_doc_ids": [
+      8875
+    ],
+    "should_abstain": false,
+    "tag": "300101.SZ/2023年三季报点评：产品更迭致业绩波动，市场景气使发展向好"
+  },
+  {
+    "id": "rag-0223",
+    "question": "公司预计2026年归母净利润是多少？",
+    "gold_chunk_ids": [
+      391
+    ],
+    "gold_doc_ids": [
+      168
+    ],
+    "should_abstain": false,
+    "tag": "300144.SZ/AI双中台赋能标准化复制，轻重资产双轮打开文旅成长新空间"
+  },
+  {
+    "id": "rag-a023",
+    "question": "2023年三季报（002394.SZ）最近一个季度的营业收入增速是多少，券商研报给出的目标价是多少？",
+    "gold_chunk_ids": [],
+    "gold_doc_ids": [],
+    "should_abstain": true,
+    "tag": "abstain/语料外股票"
+  },
+  {
+    "id": "rag-0164",
+    "question": "凯盛新材2023年归母净利润是多少？",
+    "gold_chunk_ids": [
+      16364
+    ],
+    "gold_doc_ids": [
+      7290
+    ],
+    "should_abstain": false,
+    "tag": "301069.SZ/业绩符合预期，新项目推动成长"
+  },
+  {
+    "id": "rag-0198",
+    "question": "2024年上半年思特威智能手机收入为多少？",
+    "gold_chunk_ids": [
+      9801
+    ],
+    "gold_doc_ids": [
+      4344
+    ],
+    "should_abstain": false,
+    "tag": "688213.SH/公司事件点评报告：智能终端回暖驱动增长，业务发展多点开花"
+  },
+  {
+    "id": "rag-0011",
+    "question": "中意财险股权转让对中石油有何好处？",
+    "gold_chunk_ids": [
+      18472
+    ],
+    "gold_doc_ids": [
+      8250
+    ],
+    "should_abstain": false,
+    "tag": "000617.SZ/Q3点评：财务、银行稳步发力，改革助力提质增效"
+  },
+  {
+    "id": "rag-0201",
+    "question": "汾酒24Q2归母净利润同比增速是多少？",
+    "gold_chunk_ids": [
+      10737
+    ],
+    "gold_doc_ids": [
+      4763
+    ],
+    "should_abstain": false,
+    "tag": "600809.SH/淡季调整节奏，蓄力中秋旺季"
+  },
+  {
+    "id": "rag-0005",
+    "question": "彤程电子对北京科华的持股比例是多少？",
+    "gold_chunk_ids": [
+      1873
+    ],
+    "gold_doc_ids": [
+      811
+    ],
+    "should_abstain": false,
+    "tag": "603650.SH/国内半导体光刻胶龙头，打造电子化学品平台型企业"
+  },
+  {
+    "id": "rag-0238",
+    "question": "公司2026年归母净利润预测下调至多少亿元？",
+    "gold_chunk_ids": [
+      276
+    ],
+    "gold_doc_ids": [
+      116
+    ],
+    "should_abstain": false,
+    "tag": "688375.SH/2026年中报点评：短期业绩承压，降本增效与新兴应用拓展蓄力"
+  },
+  {
+    "id": "rag-0264",
+    "question": "米奥会展23Q3毛利率是多少？",
+    "gold_chunk_ids": [
+      19647
+    ],
+    "gold_doc_ids": [
+      8824
+    ],
+    "should_abstain": false,
+    "tag": "300795.SZ/Q3合同负债大幅增长，专业展转型成效显著"
+  },
+  {
+    "id": "rag-0052",
+    "question": "中国重汽2024上半年单车营收是多少？",
+    "gold_chunk_ids": [
+      10887
+    ],
+    "gold_doc_ids": [
+      4834
+    ],
+    "should_abstain": false,
+    "tag": "000951.SZ/重卡周期上行，龙头率先受益"
+  },
+  {
+    "id": "rag-0143",
+    "question": "金徽酒2025年上半年实现营收多少亿元？",
+    "gold_chunk_ids": [
+      4104
+    ],
+    "gold_doc_ids": [
+      1820
+    ],
+    "should_abstain": false,
+    "tag": "603919.SH/公司经营彰显韧性，产品结构持续优化"
+  },
+  {
+    "id": "rag-0149",
+    "question": "公司2024至2026年预计净利润分别是多少？",
+    "gold_chunk_ids": [
+      8788
+    ],
+    "gold_doc_ids": [
+      3887
+    ],
+    "should_abstain": false,
+    "tag": "688082.SH/上修业绩指引，具备长期价值"
+  },
+  {
+    "id": "rag-0037",
+    "question": "正邦科技2024上半年归母净利润亏损多少？",
+    "gold_chunk_ids": [
+      11457
+    ],
+    "gold_doc_ids": [
+      5110
+    ],
+    "should_abstain": false,
+    "tag": "002157.SZ/公司动态研究报告：财务健康重塑，重整转型引领未来发展新篇章"
+  },
+  {
+    "id": "rag-0038",
+    "question": "英科医疗目前一次性手套产能达多少亿只？",
+    "gold_chunk_ids": [
+      2629
+    ],
+    "gold_doc_ids": [
+      1147
+    ],
+    "should_abstain": false,
+    "tag": "300677.SZ/成本优势筑就护城河，成长为全球手套领军企业"
+  },
+  {
+    "id": "rag-0189",
+    "question": "宝丰能源的实际控制人是谁？",
+    "gold_chunk_ids": [
+      8068
+    ],
+    "gold_doc_ids": [
+      3559
+    ],
+    "should_abstain": false,
+    "tag": "600989.SH/新型煤化工优质标的，高质量发展迈上新台阶"
+  },
+  {
+    "id": "rag-0127",
+    "question": "恒银智能终端海外可实现数字人民币与什么结算？",
+    "gold_chunk_ids": [
+      2927
+    ],
+    "gold_doc_ids": [
+      1278
+    ],
+    "should_abstain": false,
+    "tag": "603106.SH/银行智能终端领跑者，持续布局区块链赋能数字货币"
+  },
+  {
+    "id": "rag-0139",
+    "question": "2023年哪项业务推动营收大幅增长？",
+    "gold_chunk_ids": [
+      13734
+    ],
+    "gold_doc_ids": [
+      6113
+    ],
+    "should_abstain": false,
+    "tag": "603322.SH/业绩符合预期，算力业务加速发展"
+  },
+  {
+    "id": "rag-0004",
+    "question": "兆易创新2023年上半年推出哪款超高性能微控制器？",
+    "gold_chunk_ids": [
+      18486
+    ],
+    "gold_doc_ids": [
+      8256
+    ],
+    "should_abstain": false,
+    "tag": "603986.SH/公司深度报告：乘风国产升级产品，穿越周期引领创新"
+  },
+  {
+    "id": "rag-0030",
+    "question": "公司2024年第三季度归母净利润同比增幅为多少？",
+    "gold_chunk_ids": [
+      9263
+    ],
+    "gold_doc_ids": [
+      4107
+    ],
+    "should_abstain": false,
+    "tag": "301050.SZ/2024年报三季报点评：营收与归母净利润创历史新高，下游应用"
+  },
+  {
+    "id": "rag-0077",
+    "question": "肇民科技的产品以什么工程塑料为原材料？",
+    "gold_chunk_ids": [
+      7247
+    ],
+    "gold_doc_ids": [
+      3192
+    ],
+    "should_abstain": false,
+    "tag": "301000.SZ/国产精密注塑领军企业，顺应轻量化趋势加速成长"
+  },
+  {
+    "id": "rag-0152",
+    "question": "2024年前三季度公司毛利率是多少？",
+    "gold_chunk_ids": [
+      8299
+    ],
+    "gold_doc_ids": [
+      3668
+    ],
+    "should_abstain": false,
+    "tag": "000560.SZ/短期政策利好叠加长期行业趋势，迎接存量房交易发展机遇"
+  },
+  {
+    "id": "rag-0106",
+    "question": "乖宝宠物2023年自有品牌收入占营收比例是多少？",
+    "gold_chunk_ids": [
+      8292
+    ],
+    "gold_doc_ids": [
+      3665
+    ],
+    "should_abstain": false,
+    "tag": "301498.SZ/我国宠物食品品牌龙头，股权激励彰显发展信心"
+  },
+  {
+    "id": "rag-a011",
+    "question": "Q2业绩有所改善（002057.SZ）最近一个季度的营业收入增速是多少，券商研报给出的目标价是多少？",
+    "gold_chunk_ids": [],
+    "gold_doc_ids": [],
+    "should_abstain": true,
+    "tag": "abstain/语料外股票"
+  },
+  {
+    "id": "rag-0122",
+    "question": "2024Q2公司营收同比增长多少？",
+    "gold_chunk_ids": [
+      10422
+    ],
+    "gold_doc_ids": [
+      4617
+    ],
+    "should_abstain": false,
+    "tag": "603373.SH/基本盘业务稳健发展叠加海外市场及低空产业加速布局，公司增长潜"
+  },
+  {
+    "id": "rag-0113",
+    "question": "2026年上半年恒逸石化归母净利润预计区间？",
+    "gold_chunk_ids": [
+      663
+    ],
+    "gold_doc_ids": [
+      293
+    ],
+    "should_abstain": false,
+    "tag": "000703.SZ/文莱炼化项目盈利提升，公司上半年业绩大幅增长"
+  },
+  {
+    "id": "rag-0006",
+    "question": "博威合金2024年前三季度归母净利润是多少？",
+    "gold_chunk_ids": [
+      8755
+    ],
+    "gold_doc_ids": [
+      3872
+    ],
+    "should_abstain": false,
+    "tag": "601137.SH/2024Q3点评：新能源带动盈利高增，项目扩建加速成长"
+  },
+  {
+    "id": "rag-0193",
+    "question": "公司预计2025年归母净利润区间是多少？",
+    "gold_chunk_ids": [
+      1879
+    ],
+    "gold_doc_ids": [
+      813
+    ],
+    "should_abstain": false,
+    "tag": "300022.SZ/国内领先的农机流通连锁企业，引入新实控人"
+  },
+  {
+    "id": "rag-0265",
+    "question": "广东宏大2024年归母净利润同比增长多少？",
+    "gold_chunk_ids": [
+      6812
+    ],
+    "gold_doc_ids": [
+      2999
+    ],
+    "should_abstain": false,
+    "tag": "002683.SZ/广东宏大2024年报点评：海内外业务双管齐下，并购项目助力业"
+  },
+  {
+    "id": "rag-0250",
+    "question": "2023年中国海油桶油主要成本是多少美元？",
+    "gold_chunk_ids": [
+      15548
+    ],
+    "gold_doc_ids": [
+      6910
+    ],
+    "should_abstain": false,
+    "tag": "600938.SH/2023年报点评：业绩符合预期，资本支出上调助推产储量齐升"
+  },
+  {
+    "id": "rag-0090",
+    "question": "2023年公司研发投入多少亿元？",
+    "gold_chunk_ids": [
+      13483
+    ],
+    "gold_doc_ids": [
+      6005
+    ],
+    "should_abstain": false,
+    "tag": "300723.SZ/传统业务稳中有进持续发展，AR882研发不断开启新征程"
+  },
+  {
+    "id": "rag-0192",
+    "question": "广西能源在运装机中火电装机容量是多少？",
+    "gold_chunk_ids": [
+      17705
+    ],
+    "gold_doc_ids": [
+      7912
+    ],
+    "should_abstain": false,
+    "tag": "600310.SH/发配售一体化公司，聚焦主业积极布局新能源发电"
+  },
+  {
+    "id": "rag-0060",
+    "question": "公司2023年全年资本开支上调至多少亿美元？",
+    "gold_chunk_ids": [
+      18645
+    ],
+    "gold_doc_ids": [
+      8332
+    ],
+    "should_abstain": false,
+    "tag": "688981.SH/收入环比持续提升，全年资本开支上调"
+  },
+  {
+    "id": "rag-0080",
+    "question": "德业股份三大核心产业链分别是什么？",
+    "gold_chunk_ids": [
+      6847
+    ],
+    "gold_doc_ids": [
+      3016
+    ],
+    "should_abstain": false,
+    "tag": "605117.SH/德业股份首次覆盖报告：光储逆变器优势企业，受益全球新兴市场光"
+  },
+  {
+    "id": "rag-0118",
+    "question": "马应龙2023年零售终端市场份额升至多少？",
+    "gold_chunk_ids": [
+      12609
+    ],
+    "gold_doc_ids": [
+      5632
+    ],
+    "should_abstain": false,
+    "tag": "600993.SH/肛肠细分行业龙头，百年品牌守正创新"
+  },
+  {
+    "id": "rag-0114",
+    "question": "四方光电2024年一季度营收是多少？",
+    "gold_chunk_ids": [
+      13667
+    ],
+    "gold_doc_ids": [
+      6084
+    ],
+    "should_abstain": false,
+    "tag": "688665.SH/车载业务三管齐下，支撑公司增长动能"
+  },
+  {
+    "id": "rag-a009",
+    "question": "大湾区生猪养殖龙（001201.SZ）最近一个季度的营业收入增速是多少，券商研报给出的目标价是多少？",
+    "gold_chunk_ids": [],
+    "gold_doc_ids": [],
+    "should_abstain": true,
+    "tag": "abstain/语料外股票"
+  },
+  {
+    "id": "rag-0214",
+    "question": "2025Q3归母净利润同比增速是多少？",
+    "gold_chunk_ids": [
+      3192
+    ],
+    "gold_doc_ids": [
+      1401
+    ],
+    "should_abstain": false,
+    "tag": "688778.SH/2025年三季报点评报告：钴酸锂销量持续提升，固态电池进展领"
+  },
+  {
+    "id": "rag-0148",
+    "question": "重庆啤酒是哪家公司在华唯一运营平台？",
+    "gold_chunk_ids": [
+      1107
+    ],
+    "gold_doc_ids": [
+      469
+    ],
+    "should_abstain": false,
+    "tag": "600132.SH/首次覆盖：嘉士伯赋能，全国化、高端化、多品牌全面推进"
+  },
+  {
+    "id": "rag-a005",
+    "question": "深耕洁净环保&瓷（000551.SZ）最近一个季度的营业收入增速是多少，券商研报给出的目标价是多少？",
+    "gold_chunk_ids": [],
+    "gold_doc_ids": [],
+    "should_abstain": true,
+    "tag": "abstain/语料外股票"
+  },
+  {
+    "id": "rag-0026",
+    "question": "RK182X采用了什么创新架构？",
+    "gold_chunk_ids": [
+      1548
+    ],
+    "gold_doc_ids": [
+      669
+    ],
+    "should_abstain": false,
+    "tag": "603893.SH/深化AIoT 2.0战略，端侧大模型与协处理器创新驱动业绩高"
+  },
+  {
+    "id": "rag-0055",
+    "question": "麦加芯彩风电叶片涂料市占率约多少？",
+    "gold_chunk_ids": [
+      18023
+    ],
+    "gold_doc_ids": [
+      8054
+    ],
+    "should_abstain": false,
+    "tag": "603062.SH/风电叶片涂料引领者， 借势进军船舶涂料市场"
+  },
+  {
+    "id": "rag-0027",
+    "question": "诺诚健华港股目标价是多少？",
+    "gold_chunk_ids": [
+      11165
+    ],
+    "gold_doc_ids": [
+      4966
+    ],
+    "should_abstain": false,
+    "tag": "688428.SH/奥布替尼增长好于预期，全年销售指引上调至35%同比增速"
+  },
+  {
+    "id": "rag-0237",
+    "question": "国六柴油车装几个氮氧传感器？",
+    "gold_chunk_ids": [
+      4620
+    ],
+    "gold_doc_ids": [
+      2043
+    ],
+    "should_abstain": false,
+    "tag": "300304.SZ/公司事件点评报告：绑定长安辰致，汽车电子平台型厂商再起航"
+  },
+  {
+    "id": "rag-0224",
+    "question": "皖仪科技检漏仪器2024年占营收比例是多少？",
+    "gold_chunk_ids": [
+      2499
+    ],
+    "gold_doc_ids": [
+      1092
+    ],
+    "should_abstain": false,
+    "tag": "688600.SH/精密科学仪器专精者，切入核聚变+医疗仪器持续外拓"
+  },
+  {
+    "id": "rag-0008",
+    "question": "泉州新固体蛋氨酸工厂预计何时投产？",
+    "gold_chunk_ids": [
+      1399
+    ],
+    "gold_doc_ids": [
+      600
+    ],
+    "should_abstain": false,
+    "tag": "600299.SH/全球领先的动物营养添加剂生产企业，积极推进特种产品业务"
+  },
+  {
+    "id": "rag-0137",
+    "question": "研报对该公司2026年给出多少倍PE？",
+    "gold_chunk_ids": [
+      4025
+    ],
+    "gold_doc_ids": [
+      1782
+    ],
+    "should_abstain": false,
+    "tag": "002968.SZ/2025中报点评：战略调整阵痛期显现，未来高质量发展可期"
+  },
+  {
+    "id": "rag-0129",
+    "question": "金新农2026年营收较24年增长目标是多少？",
+    "gold_chunk_ids": [
+      3806
+    ],
+    "gold_doc_ids": [
+      1686
+    ],
+    "should_abstain": false,
+    "tag": "002548.SZ/主业稳健发展，管理变革推动竞争力重塑"
+  },
+  {
+    "id": "rag-0236",
+    "question": "公司2026年预测营业收入是多少亿元？",
+    "gold_chunk_ids": [
+      2089
+    ],
+    "gold_doc_ids": [
+      907
+    ],
+    "should_abstain": false,
+    "tag": "688630.SH/公司事件点评报告：公司业绩高增，AI算力驱动高端PCB与先进"
+  },
+  {
+    "id": "rag-0157",
+    "question": "公司预计2024年归母净利润为多少亿元？",
+    "gold_chunk_ids": [
+      14920
+    ],
+    "gold_doc_ids": [
+      6638
+    ],
+    "should_abstain": false,
+    "tag": "603063.SH/业绩高增，构网型变流、制氢电源领域获突破"
+  },
+  {
+    "id": "rag-0058",
+    "question": "菲利华石英纤维电子布对标哪家国际巨头？",
+    "gold_chunk_ids": [
+      4882
+    ],
+    "gold_doc_ids": [
+      2162
+    ],
+    "should_abstain": false,
+    "tag": "300395.SZ/石英纤维瞄准算力时代蓝海市场，半导体和光学材料赋能大国重器"
+  },
+  {
+    "id": "rag-0029",
+    "question": "山东药玻24Q2归母净利润同比增速是多少？",
+    "gold_chunk_ids": [
+      10845
+    ],
+    "gold_doc_ids": [
+      4814
+    ],
+    "should_abstain": false,
+    "tag": "600529.SH/中硼硅模制瓶持续放量，毛利率改善明显"
+  },
+  {
+    "id": "rag-0215",
+    "question": "AI推动下声学领域哪些技术需求将快速增长？",
+    "gold_chunk_ids": [
+      8699
+    ],
+    "gold_doc_ids": [
+      3845
+    ],
+    "should_abstain": false,
+    "tag": "002241.SZ/3Q24营收环比大增，AI浪潮下长期受益"
+  },
+  {
+    "id": "rag-0131",
+    "question": "公司远期通过并购布局了哪三个IVD方向？",
+    "gold_chunk_ids": [
+      11747
+    ],
+    "gold_doc_ids": [
+      5241
+    ],
+    "should_abstain": false,
+    "tag": "688289.SH/公司深度报告：分子诊断龙头峥嵘初露，力寻平台化发展"
+  },
+  {
+    "id": "rag-0102",
+    "question": "2024年岱美遮阳板全球市占率是多少？",
+    "gold_chunk_ids": [
+      2236
+    ],
+    "gold_doc_ids": [
+      974
+    ],
+    "should_abstain": false,
+    "tag": "603730.SH/全球遮阳板龙头，大内饰+机器人再出发"
+  },
+  {
+    "id": "rag-0226",
+    "question": "卫宁健康何时发布医疗大模型WiNGPT？",
+    "gold_chunk_ids": [
+      5106
+    ],
+    "gold_doc_ids": [
+      2262
+    ],
+    "should_abstain": false,
+    "tag": "300253.SZ/公司动态研究报告：医疗智能化进程持续推进，AI新品有望带动业"
+  },
+  {
+    "id": "rag-0116",
+    "question": "广东宏大拟收购雪峰科技多少股权？",
+    "gold_chunk_ids": [
+      12203
+    ],
+    "gold_doc_ids": [
+      5449
+    ],
+    "should_abstain": false,
+    "tag": "002683.SZ/拟控股雪峰科技，巩固民爆、矿服领先地位"
+  },
+  {
+    "id": "rag-0212",
+    "question": "国民技术四大产品矩阵包含哪些芯片？",
+    "gold_chunk_ids": [
+      1195
+    ],
+    "gold_doc_ids": [
+      511
+    ],
+    "should_abstain": false,
+    "tag": "300077.SZ/光模块MCU积极推进"
+  },
+  {
+    "id": "rag-0020",
+    "question": "OV50K40单次曝光可实现哪一级别动态范围？",
+    "gold_chunk_ids": [
+      13687
+    ],
+    "gold_doc_ids": [
+      6091
+    ],
+    "should_abstain": false,
+    "tag": "603501.SH/公司事件点评报告：CIS“手机+车载”双驱动，24Q1营收利"
+  },
+  {
+    "id": "rag-0141",
+    "question": "星敏感器年产能达到多少台套？",
+    "gold_chunk_ids": [
+      15331
+    ],
+    "gold_doc_ids": [
+      6810
+    ],
+    "should_abstain": false,
+    "tag": "300342.SZ/持续受益卫星高景气，以旧换新有望拉动主业回升"
+  },
+  {
+    "id": "rag-0253",
+    "question": "全志科技2024年归母净利润增速为多少？",
+    "gold_chunk_ids": [
+      6832
+    ],
+    "gold_doc_ids": [
+      3009
+    ],
+    "should_abstain": false,
+    "tag": "300458.SZ/业绩同比高增长，持续完善产业布局"
+  },
+  {
+    "id": "rag-0240",
+    "question": "2024上半年精细化学品板块销量环比增速是多少？",
+    "gold_chunk_ids": [
+      11336
+    ],
+    "gold_doc_ids": [
+      5048
+    ],
+    "should_abstain": false,
+    "tag": "600309.SH/2024年中报点评：周期底部配置价值提升，盈利稳健看好长期发"
+  },
+  {
+    "id": "rag-0013",
+    "question": "公司2025年预计营收是多少亿元？",
+    "gold_chunk_ids": [
+      5491
+    ],
+    "gold_doc_ids": [
+      2432
+    ],
+    "should_abstain": false,
+    "tag": "603699.SH/业绩快速增长，中高端产品持续突破"
+  },
+  {
+    "id": "rag-0227",
+    "question": "亨通光电当前的光纤预制棒产能约为多少？",
+    "gold_chunk_ids": [
+      2003
+    ],
+    "gold_doc_ids": [
+      868
+    ],
+    "should_abstain": false,
+    "tag": "600487.SH/具备特种光纤产能优势，光通信板块迎来景气周期"
+  },
+  {
+    "id": "rag-0128",
+    "question": "新莱应材2023年医药业务收入同比降多少？",
+    "gold_chunk_ids": [
+      13610
+    ],
+    "gold_doc_ids": [
+      6056
+    ],
+    "should_abstain": false,
+    "tag": "300260.SZ/2023年食品业务保持稳健增长，泛半导体业务承压前行"
+  },
+  {
+    "id": "rag-0159",
+    "question": "2024年神马股份尼龙66工业丝销量同比增速是多少？",
+    "gold_chunk_ids": [
+      7276
+    ],
+    "gold_doc_ids": [
+      3204
+    ],
+    "should_abstain": false,
+    "tag": "600810.SH/公司事件点评报告：尼龙系列产品产销量实现同比增长，重点项目持"
+  },
+  {
+    "id": "rag-0051",
+    "question": "赛轮轮胎2023年轮胎产量是多少万条？",
+    "gold_chunk_ids": [
+      13112
+    ],
+    "gold_doc_ids": [
+      5849
+    ],
+    "should_abstain": false,
+    "tag": "601058.SH/业绩表现亮眼，加快推进全球化布局"
+  },
+  {
+    "id": "rag-0015",
+    "question": "2026上半年福斯特归母净利润同比增速是多少？",
+    "gold_chunk_ids": [
+      268
+    ],
+    "gold_doc_ids": [
+      113
+    ],
+    "should_abstain": false,
+    "tag": "603806.SH/光伏胶膜盈利能力大幅修复，电子材料、功能膜业务加速放量"
+  },
+  {
+    "id": "rag-0039",
+    "question": "顶立科技申请转板至哪个交易所上市？",
+    "gold_chunk_ids": [
+      3926
+    ],
+    "gold_doc_ids": [
+      1736
+    ],
+    "should_abstain": false,
+    "tag": "002171.SZ/25年半年报点评：产能释放、产品升级助力业绩增长，精细化管理"
+  },
+  {
+    "id": "rag-0125",
+    "question": "绿联科技2025年归母净利润预计多少？",
+    "gold_chunk_ids": [
+      5101
+    ],
+    "gold_doc_ids": [
+      2260
+    ],
+    "should_abstain": false,
+    "tag": "301606.SZ/公司首次覆盖报告：充电品牌和渠道势能提升，NAS存储赛道星辰"
+  },
+  {
+    "id": "rag-0167",
+    "question": "2024年一季度晶晨股份预计营收多少？",
+    "gold_chunk_ids": [
+      15221
+    ],
+    "gold_doc_ids": [
+      6764
+    ],
+    "should_abstain": false,
+    "tag": "688099.SH/业绩逐季修复，新品驱动第二成长曲线"
+  },
+  {
+    "id": "rag-0024",
+    "question": "2024H1长盈精密归母净利润同比增速是多少？",
+    "gold_chunk_ids": [
+      9355
+    ],
+    "gold_doc_ids": [
+      4145
+    ],
+    "should_abstain": false,
+    "tag": "300115.SZ/“双支柱战略”持续兑现，盈利能力优化"
+  },
+  {
+    "id": "rag-0088",
+    "question": "2024年云办公终端收入是多少？",
+    "gold_chunk_ids": [
+      5581
+    ],
+    "gold_doc_ids": [
+      2470
+    ],
+    "should_abstain": false,
+    "tag": "300628.SZ/云办公终端保持高增，AI导入有望打开新增长点"
+  },
+  {
+    "id": "rag-0046",
+    "question": "2025年公司预计营业收入是多少？",
+    "gold_chunk_ids": [
+      5363
+    ],
+    "gold_doc_ids": [
+      2375
+    ],
+    "should_abstain": false,
+    "tag": "600312.SH/平高电气首次覆盖报告：深耕高压开关设备行业，受益特高压等电网"
+  },
+  {
+    "id": "rag-0099",
+    "question": "欧洲海风单桩加工费为何高于国内？",
+    "gold_chunk_ids": [
+      12542
+    ],
+    "gold_doc_ids": [
+      5601
+    ],
+    "should_abstain": false,
+    "tag": "002487.SZ/风电管桩出海领先者，欧洲和亚洲海风需求拐点在即"
+  },
+  {
+    "id": "rag-0032",
+    "question": "敷尔佳的核心单品是哪两款？",
+    "gold_chunk_ids": [
+      17505
+    ],
+    "gold_doc_ids": [
+      7826
+    ],
+    "should_abstain": false,
+    "tag": "301371.SZ/深度报告：产品+渠道+营销发力，医用敷料龙头高速成长"
+  },
+  {
+    "id": "rag-0221",
+    "question": "2023年公司归母净利润预计为多少？",
+    "gold_chunk_ids": [
+      16527
+    ],
+    "gold_doc_ids": [
+      7363
+    ],
+    "should_abstain": false,
+    "tag": "688027.SH/中电信量子集团入股，量子通信产业化验证提速"
+  },
+  {
+    "id": "rag-0023",
+    "question": "公司2027年预计归母净利润是多少？",
+    "gold_chunk_ids": [
+      4813
+    ],
+    "gold_doc_ids": [
+      2130
+    ],
+    "should_abstain": false,
+    "tag": "300054.SZ/鼎龙股份首次覆盖报告：CMP抛光垫国产供应龙头，半导体材料多"
+  },
+  {
+    "id": "rag-0033",
+    "question": "2025年阳谷华泰营业收入是多少？",
+    "gold_chunk_ids": [
+      1868
+    ],
+    "gold_doc_ids": [
+      809
+    ],
+    "should_abstain": false,
+    "tag": "300121.SZ/年报业绩符合预期，完善产能布局打开增收空间"
+  },
+  {
+    "id": "rag-0242",
+    "question": "永兴材料2026年预计归母净利润为多少亿元？",
+    "gold_chunk_ids": [
+      170
+    ],
+    "gold_doc_ids": [
+      69
+    ],
+    "should_abstain": false,
+    "tag": "002756.SZ/公司深度报告：特钢为盾，新能源为矛，双管齐下提振业绩"
+  },
+  {
+    "id": "rag-a021",
+    "question": "盈利能力显著提升（002367.SZ）最近一个季度的营业收入增速是多少，券商研报给出的目标价是多少？",
+    "gold_chunk_ids": [],
+    "gold_doc_ids": [],
+    "should_abstain": true,
+    "tag": "abstain/语料外股票"
+  },
+  {
+    "id": "rag-0222",
+    "question": "人形机器人灵巧手使用哪种丝杠？",
+    "gold_chunk_ids": [
+      4447
+    ],
+    "gold_doc_ids": [
+      1969
+    ],
+    "should_abstain": false,
+    "tag": "603040.SH/精密冷锻件国产龙头，切入丝杠领域开启新篇章"
+  },
+  {
+    "id": "rag-a007",
+    "question": "事件点评：持续布（000822.SZ）最近一个季度的营业收入增速是多少，券商研报给出的目标价是多少？",
+    "gold_chunk_ids": [],
+    "gold_doc_ids": [],
+    "should_abstain": true,
+    "tag": "abstain/语料外股票"
+  },
+  {
+    "id": "rag-0126",
+    "question": "Q3毛利率同比提升多少个百分点？",
+    "gold_chunk_ids": [
+      18785
+    ],
+    "gold_doc_ids": [
+      8397
+    ],
+    "should_abstain": false,
+    "tag": "300894.SZ/公司信息更新报告：需求不振导致Q3收入下滑，毛利率提升显著"
+  },
+  {
+    "id": "rag-0075",
+    "question": "公司2024年前三季度营收同比增速是多少？",
+    "gold_chunk_ids": [
+      7062
+    ],
+    "gold_doc_ids": [
+      3110
+    ],
+    "should_abstain": false,
+    "tag": "300681.SZ/亿航智能成功获得OC合格证，公司深度参与相关eVTOL制造"
+  },
+  {
+    "id": "rag-0002",
+    "question": "渤海租赁持有Avolon多少股权？",
+    "gold_chunk_ids": [
+      2103
+    ],
+    "gold_doc_ids": [
+      913
+    ],
+    "should_abstain": false,
+    "tag": "000415.SZ/全球飞机租赁龙头再起航"
+  },
+  {
+    "id": "rag-0108",
+    "question": "2023年生物学业务收入是多少亿元？",
+    "gold_chunk_ids": [
+      16385
+    ],
+    "gold_doc_ids": [
+      7300
+    ],
+    "should_abstain": false,
+    "tag": "603259.SH/2023年报点评：业绩符合预期，TIDES等新兴业务加速兑现"
+  },
+  {
+    "id": "rag-0177",
+    "question": "公司首次覆盖给予的目标价是多少？",
+    "gold_chunk_ids": [
+      13391
+    ],
+    "gold_doc_ids": [
+      5966
+    ],
+    "should_abstain": false,
+    "tag": "300339.SZ/2023年报及2024年一季报点评：卡位“鸿蒙+欧拉”生态，"
+  },
+  {
+    "id": "rag-0040",
+    "question": "公司近三年平均分红率是多少？",
+    "gold_chunk_ids": [
+      16989
+    ],
+    "gold_doc_ids": [
+      7583
+    ],
+    "should_abstain": false,
+    "tag": "000848.SZ/高股息率系列：稳居细分龙头，持续尝试突破"
+  },
+  {
+    "id": "rag-0021",
+    "question": "首次覆盖给予公司什么评级？",
+    "gold_chunk_ids": [
+      9306
+    ],
+    "gold_doc_ids": [
+      4123
+    ],
+    "should_abstain": false,
+    "tag": "600301.SH/锡锑涨价齐驱，成长弹性兼具"
+  },
+  {
+    "id": "rag-0119",
+    "question": "华源控股2025年归母净利润同比增长多少？",
+    "gold_chunk_ids": [
+      1257
+    ],
+    "gold_doc_ids": [
+      537
+    ],
+    "should_abstain": false,
+    "tag": "002787.SZ/公司首次覆盖报告：从包装龙头到半导体设备新锐，双轮驱动成长可"
+  },
+  {
+    "id": "rag-0174",
+    "question": "申菱环境2024年1-9月研发费用同比涨幅是多少？",
+    "gold_chunk_ids": [
+      8436
+    ],
+    "gold_doc_ids": [
+      3730
+    ],
+    "should_abstain": false,
+    "tag": "301018.SZ/数据中心业务放量，AI液冷渗透打开成长空间"
+  },
+  {
+    "id": "rag-0197",
+    "question": "永臻股份2024年边框出货量是多少？",
+    "gold_chunk_ids": [
+      4610
+    ],
+    "gold_doc_ids": [
+      2040
+    ],
+    "should_abstain": false,
+    "tag": "603381.SH/边框龙头规模优势渐显，收购捷诺威切入高成长赛道"
+  },
+  {
+    "id": "rag-0110",
+    "question": "金宏气体成立于哪一年？",
+    "gold_chunk_ids": [
+      18119
+    ],
+    "gold_doc_ids": [
+      8105
+    ],
+    "should_abstain": false,
+    "tag": "688106.SH/综合性气体供应商龙头，大宗气体+特种气体并驾齐驱"
+  },
+  {
+    "id": "rag-0235",
+    "question": "天融信2023年前三季度营收同比增长多少？",
+    "gold_chunk_ids": [
+      19202
+    ],
+    "gold_doc_ids": [
+      8606
+    ],
+    "should_abstain": false,
+    "tag": "002212.SZ/公司信息更新报告：提质增效效果显著，现金流明显改善"
+  },
+  {
+    "id": "rag-0041",
+    "question": "2024年鼎捷数智中国台湾AI业务营收增速？",
+    "gold_chunk_ids": [
+      6216
+    ],
+    "gold_doc_ids": [
+      2727
+    ],
+    "should_abstain": false,
+    "tag": "300378.SZ/2024年报及2025年一季报业绩点评报告：业绩平稳增长，A"
+  },
+  {
+    "id": "rag-0079",
+    "question": "2023年蔚蓝锂芯锂电池销量是多少？",
+    "gold_chunk_ids": [
+      15531
+    ],
+    "gold_doc_ids": [
+      6901
+    ],
+    "should_abstain": false,
+    "tag": "002245.SZ/需求复苏进行时，eVTOL等新应用积极开拓"
+  },
+  {
+    "id": "rag-0076",
+    "question": "花园生物在建VD3总产能为多少吨？",
+    "gold_chunk_ids": [
+      12351
+    ],
+    "gold_doc_ids": [
+      5517
+    ],
+    "should_abstain": false,
+    "tag": "300401.SZ/维生素D3价格有改善空间，一纵一横战略保障未来长期发展"
+  },
+  {
+    "id": "rag-0161",
+    "question": "壹连科技核心产品CCS累计出货量是多少？",
+    "gold_chunk_ids": [
+      2475
+    ],
+    "gold_doc_ids": [
+      1082
+    ],
+    "should_abstain": false,
+    "tag": "301631.SZ/公司动态研究报告：深耕电连接组件，新兴业务潜力可观"
+  },
+  {
+    "id": "rag-0074",
+    "question": "盛新锂能2023年归母净利润预计区间是多少？",
+    "gold_chunk_ids": [
+      16964
+    ],
+    "gold_doc_ids": [
+      7572
+    ],
+    "should_abstain": false,
+    "tag": "002240.SZ/锂价大跌压缩公司利润，木绒探明近百万吨锂资源"
+  },
+  {
+    "id": "rag-0010",
+    "question": "公司2025年营业收入预计达到多少亿元？",
+    "gold_chunk_ids": [
+      2461
+    ],
+    "gold_doc_ids": [
+      1075
+    ],
+    "should_abstain": false,
+    "tag": "002138.SZ/传统市场稳步增长，服务器/汽车/钽电容打造新增长曲线"
+  },
+  {
+    "id": "rag-0097",
+    "question": "极核电动上半年销售收入是多少？",
+    "gold_chunk_ids": [
+      4514
+    ],
+    "gold_doc_ids": [
+      1999
+    ],
+    "should_abstain": false,
+    "tag": "603129.SH/2025年半年报点评报告：业绩稳健增长，多元布局助力长期成长"
+  },
+  {
+    "id": "rag-0107",
+    "question": "中裕科技对盛泰创发增资多少现金？",
+    "gold_chunk_ids": [
+      2807
+    ],
+    "gold_doc_ids": [
+      1229
+    ],
+    "should_abstain": false,
+    "tag": "600191.SH/公司事件点评报告：控股结构完成调整，高附加值业务与产业协同推"
+  },
+  {
+    "id": "rag-a018",
+    "question": "苗价上涨带动亏损（002234.SZ）最近一个季度的营业收入增速是多少，券商研报给出的目标价是多少？",
+    "gold_chunk_ids": [],
+    "gold_doc_ids": [],
+    "should_abstain": true,
+    "tag": "abstain/语料外股票"
+  },
+  {
+    "id": "rag-0239",
+    "question": "海尔卡奥斯最终合计持有公司多少股份？",
+    "gold_chunk_ids": [
+      5013
+    ],
+    "gold_doc_ids": [
+      2219
+    ],
+    "should_abstain": false,
+    "tag": "002527.SZ/老牌工业自动化企业，有望借力海尔再上台阶"
+  },
+  {
+    "id": "rag-0232",
+    "question": "小熊电器2023年营收和归母净利润各是多少？",
+    "gold_chunk_ids": [
+      15438
+    ],
+    "gold_doc_ids": [
+      6858
+    ],
+    "should_abstain": false,
+    "tag": "002959.SZ/逆势增长，盈利能力稳中有升"
+  },
+  {
+    "id": "rag-0270",
+    "question": "金卡智能2024H1归母净利润是多少？",
+    "gold_chunk_ids": [
+      11339
+    ],
+    "gold_doc_ids": [
+      5050
+    ],
+    "should_abstain": false,
+    "tag": "300349.SZ/Q2业绩有所承压，前瞻布局氢能、过程计量等新场景"
+  },
+  {
+    "id": "rag-0146",
+    "question": "公司董事长提议回购股票的价格上限是多少？",
+    "gold_chunk_ids": [
+      11700
+    ],
+    "gold_doc_ids": [
+      5223
+    ],
+    "should_abstain": false,
+    "tag": "688256.SH/公司动态研究报告：产业线多维发展，芯片技术创新突破居领先地位"
+  },
+  {
+    "id": "rag-0216",
+    "question": "软通动力首个词元工厂示范项目叫什么？",
+    "gold_chunk_ids": [
+      740
+    ],
+    "gold_doc_ids": [
+      330
+    ],
+    "should_abstain": false,
+    "tag": "301236.SZ/Token工厂定位清晰，深度受益模型商业化"
+  },
+  {
+    "id": "rag-a013",
+    "question": "5G消息商用+云（002123.SZ）最近一个季度的营业收入增速是多少，券商研报给出的目标价是多少？",
+    "gold_chunk_ids": [],
+    "gold_doc_ids": [],
+    "should_abstain": true,
+    "tag": "abstain/语料外股票"
+  },
+  {
+    "id": "rag-0147",
+    "question": "西域旅游2023年景区交通收入占比多少？",
+    "gold_chunk_ids": [
+      8294
+    ],
+    "gold_doc_ids": [
+      3666
+    ],
+    "should_abstain": false,
+    "tag": "300859.SZ/实控人变更为新疆国资，全疆资产赋能发展"
+  },
+  {
+    "id": "rag-0203",
+    "question": "2024年公司营业收入预计同比增长多少？",
+    "gold_chunk_ids": [
+      7473
+    ],
+    "gold_doc_ids": [
+      3291
+    ],
+    "should_abstain": false,
+    "tag": "688169.SH/投入初见成效，长期受益家居智能化升级"
+  },
+  {
+    "id": "rag-0199",
+    "question": "2025年集装箱装卸设备收入占比多少？",
+    "gold_chunk_ids": [
+      1198
+    ],
+    "gold_doc_ids": [
+      512
+    ],
+    "should_abstain": false,
+    "tag": "002685.SZ/港机主业高增长，高端MEMS传感器打造第二增长曲线"
+  },
+  {
+    "id": "rag-0036",
+    "question": "公司上市以来平均分红",
+    "gold_chunk_ids": [
+      3909
+    ],
+    "gold_doc_ids": [
+      1729
+    ],
+    "should_abstain": false,
+    "tag": "002895.SZ/2025年半年报点评：受益于磷矿高景气，公司业绩稳步增长"
+  },
+  {
+    "id": "rag-0019",
+    "question": "万科2023年前三季度归母净利润为多少？",
+    "gold_chunk_ids": [
+      19842
+    ],
+    "gold_doc_ids": [
+      8922
+    ],
+    "should_abstain": false,
+    "tag": "000002.SZ/经营稳健，财务健康"
+  },
+  {
+    "id": "rag-a027",
+    "question": "公司事件点评报告（002559.SZ）最近一个季度的营业收入增速是多少，券商研报给出的目标价是多少？",
+    "gold_chunk_ids": [],
+    "gold_doc_ids": [],
+    "should_abstain": true,
+    "tag": "abstain/语料外股票"
+  },
+  {
+    "id": "rag-0078",
+    "question": "公司预计2023年底隔膜产能达到多少亿平？",
+    "gold_chunk_ids": [
+      19582
+    ],
+    "gold_doc_ids": [
+      8790
+    ],
+    "should_abstain": false,
+    "tag": "002812.SZ/2023年三季报业绩点评：隔膜出货量稳步提升，关注干法产品产"
+  },
+  {
+    "id": "rag-0220",
+    "question": "公司2026Q1研发费用率是多少？",
+    "gold_chunk_ids": [
+      1670
+    ],
+    "gold_doc_ids": [
+      721
+    ],
+    "should_abstain": false,
+    "tag": "688337.SH/Q1业绩快速增长，自研产品、大客户持续突破"
+  },
+  {
+    "id": "rag-0165",
+    "question": "广联航空2024年前三季营收增长多少？",
+    "gold_chunk_ids": [
+      8728
+    ],
+    "gold_doc_ids": [
+      3858
+    ],
+    "should_abstain": false,
+    "tag": "300900.SZ/加大研发投入力度，配套能力持续提升"
+  },
+  {
+    "id": "rag-0206",
+    "question": "许继电气前三季度扣非净利润同比增速为多少？",
+    "gold_chunk_ids": [
+      8964
+    ],
+    "gold_doc_ids": [
+      3964
+    ],
+    "should_abstain": false,
+    "tag": "000400.SZ/业务结构优化提振盈利能力，特高压直流逐步释放业绩弹性"
+  },
+  {
+    "id": "rag-0181",
+    "question": "哈尔斯泰国基地一期哪年全面投产？",
+    "gold_chunk_ids": [
+      2765
+    ],
+    "gold_doc_ids": [
+      1209
+    ],
+    "should_abstain": false,
+    "tag": "002615.SZ/海外产能卡位全球格局，自主品牌开辟价值新篇章"
+  },
+  {
+    "id": "rag-a024",
+    "question": "2023年三季报（002413.SZ）最近一个季度的营业收入增速是多少，券商研报给出的目标价是多少？",
+    "gold_chunk_ids": [],
+    "gold_doc_ids": [],
+    "should_abstain": true,
+    "tag": "abstain/语料外股票"
+  },
+  {
+    "id": "rag-0158",
+    "question": "公司2023年度分红派息率是多少？",
+    "gold_chunk_ids": [
+      16641
+    ],
+    "gold_doc_ids": [
+      7413
+    ],
+    "should_abstain": false,
+    "tag": "000063.SZ/盈利能力表现优异，关注第二曲线尤其是AI算力进展"
+  },
+  {
+    "id": "rag-0124",
+    "question": "平高电气2024年上半年预计净利润区间是多少？",
+    "gold_chunk_ids": [
+      12106
+    ],
+    "gold_doc_ids": [
+      5403
+    ],
+    "should_abstain": false,
+    "tag": "600312.SH/公司半年报超预期，在手订单充足，建议“买进”"
+  },
+  {
+    "id": "rag-0085",
+    "question": "2025年分销业务营收同比增速是多少？",
+    "gold_chunk_ids": [
+      1420
+    ],
+    "gold_doc_ids": [
+      610
+    ],
+    "should_abstain": false,
+    "tag": "001316.SZ/26Q1归母净利润同比增长78%，分销自研双轮驱动"
+  },
+  {
+    "id": "rag-0195",
+    "question": "2026年上半年液冷业务收入占总营收多少？",
+    "gold_chunk_ids": [
+      311
+    ],
+    "gold_doc_ids": [
+      134
+    ],
+    "should_abstain": false,
+    "tag": "688600.SH/盈利能力显著修复，液冷、半导体等新业务拓展顺利"
+  },
+  {
+    "id": "rag-0254",
+    "question": "2024年一季度洽洽食品归母净利润同比增速是多少？",
+    "gold_chunk_ids": [
+      13299
+    ],
+    "gold_doc_ids": [
+      5928
+    ],
+    "should_abstain": false,
+    "tag": "002557.SZ/坚果势能较好，成本改善可期"
+  },
+  {
+    "id": "rag-0176",
+    "question": "苏州银行25H1归母净利润同比增速是多少？",
+    "gold_chunk_ids": [
+      3459
+    ],
+    "gold_doc_ids": [
+      1531
+    ],
+    "should_abstain": false,
+    "tag": "002966.SZ/苏州银行2025年中报点评：中收表现出色，信贷结构优化"
+  },
+  {
+    "id": "rag-0261",
+    "question": "广哈通信2025年上半年归母净利润增速是多少？",
+    "gold_chunk_ids": [
+      4452
+    ],
+    "gold_doc_ids": [
+      1972
+    ],
+    "should_abstain": false,
+    "tag": "300711.SZ/2025半年报点评：新业务快速增长，公司步入高速成长通道"
+  },
+  {
+    "id": "rag-0196",
+    "question": "长城汽车2025财年预计毛利润是多少？",
+    "gold_chunk_ids": [
+      7043
+    ],
+    "gold_doc_ids": [
+      3102
+    ],
+    "should_abstain": false,
+    "tag": "601633.SH/Wey could be key to FY25 earni"
+  },
+  {
+    "id": "rag-0166",
+    "question": "三生国健611产品的临床研发进度如何？",
+    "gold_chunk_ids": [
+      9117
+    ],
+    "gold_doc_ids": [
+      4037
+    ],
+    "should_abstain": false,
+    "tag": "688336.SH/深度报告：深耕自免赛道，创新管线逐步兑现迎来收获期"
+  },
+  {
+    "id": "rag-0185",
+    "question": "2024年归母净利润预计为多少亿元？",
+    "gold_chunk_ids": [
+      13508
+    ],
+    "gold_doc_ids": [
+      6016
+    ],
+    "should_abstain": false,
+    "tag": "000425.SZ/海外业务稳定增长，盈利能力提升"
+  },
+  {
+    "id": "rag-0044",
+    "question": "盐湖股份现在钾肥产能是多少？",
+    "gold_chunk_ids": [
+      278
+    ],
+    "gold_doc_ids": [
+      117
+    ],
+    "should_abstain": false,
+    "tag": "000792.SZ/盐湖股份首次覆盖报告：国内钾锂龙头，兼具稳健性与成长性"
+  },
+  {
+    "id": "rag-0007",
+    "question": "公司Q3营业利润率同比提升多少？",
+    "gold_chunk_ids": [
+      19638
+    ],
+    "gold_doc_ids": [
+      8819
+    ],
+    "should_abstain": false,
+    "tag": "600887.SH/利润超出预期，把握复苏机遇"
+  },
+  {
+    "id": "rag-a020",
+    "question": "数据要素价值持续（002354.SZ）最近一个季度的营业收入增速是多少，券商研报给出的目标价是多少？",
+    "gold_chunk_ids": [],
+    "gold_doc_ids": [],
+    "should_abstain": true,
+    "tag": "abstain/语料外股票"
+  },
+  {
+    "id": "rag-0168",
+    "question": "鼎泰高科2023年Q3归母净利润环比增速是多少？",
+    "gold_chunk_ids": [
+      19361
+    ],
+    "gold_doc_ids": [
+      8681
+    ],
+    "should_abstain": false,
+    "tag": "301377.SZ/PCB钻针全球龙头，重点布局数控刀具"
+  },
+  {
+    "id": "rag-0003",
+    "question": "公司2026年预计归母净利润是多少？",
+    "gold_chunk_ids": [
+      1120
+    ],
+    "gold_doc_ids": [
+      474
+    ],
+    "should_abstain": false,
+    "tag": "300866.SZ/从品牌出海标杆到全球创新平台：安克的终局跃迁"
+  },
+  {
+    "id": "rag-0070",
+    "question": "中国银河新任总裁此前长期负责哪类业务？",
+    "gold_chunk_ids": [
+      19061
+    ],
+    "gold_doc_ids": [
+      8527
+    ],
+    "should_abstain": false,
+    "tag": "601881.SH/公司首次覆盖报告：进击，以机构业务打造大投行"
+  },
+  {
+    "id": "rag-0231",
+    "question": "与SK合资的EAA项目预计何时投产？",
+    "gold_chunk_ids": [
+      11980
+    ],
+    "gold_doc_ids": [
+      5348
+    ],
+    "should_abstain": false,
+    "tag": "002648.SZ/年产80万吨多碳醇项目投产，完善碳三产业链上下游一体化"
+  },
+  {
+    "id": "rag-0162",
+    "question": "华林证券2025年归母净利润同比增长多少？",
+    "gold_chunk_ids": [
+      1576
+    ],
+    "gold_doc_ids": [
+      683
+    ],
+    "should_abstain": false,
+    "tag": "002945.SZ/华林证券2025年年报点评：科技金融赋能，另类投资出色"
+  },
+  {
+    "id": "rag-0130",
+    "question": "公司清洗业务2022年收入占比多少？",
+    "gold_chunk_ids": [
+      16626
+    ],
+    "gold_doc_ids": [
+      7406
+    ],
+    "should_abstain": false,
+    "tag": "300969.SZ/紧跟智能化，拓展微电机、ADAS清洗及热管理"
+  },
+  {
+    "id": "rag-0084",
+    "question": "中矿资源2024H1归母净利润是多少？",
+    "gold_chunk_ids": [
+      11278
+    ],
+    "gold_doc_ids": [
+      5024
+    ],
+    "should_abstain": false,
+    "tag": "002738.SZ/锂矿自给率提升，完成Kitumba铜矿收购"
+  },
+  {
+    "id": "rag-0095",
+    "question": "微导纳米成立于哪一年？",
+    "gold_chunk_ids": [
+      17306
+    ],
+    "gold_doc_ids": [
+      7735
+    ],
+    "should_abstain": false,
+    "tag": "688147.SH/立足ALD布局光伏&半导体，拓展CVD打开成长空间"
+  },
+  {
+    "id": "rag-0092",
+    "question": "泰国基地一期项目预计带来多少利润增量？",
+    "gold_chunk_ids": [
+      8693
+    ],
+    "gold_doc_ids": [
+      3842
+    ],
+    "should_abstain": false,
+    "tag": "301220.SZ/深度报告：全球香精香料细分龙头，泰国工厂助力业绩迈入新台阶"
+  },
+  {
+    "id": "rag-0045",
+    "question": "公司已掌握哪种半导体散热材料技术？",
+    "gold_chunk_ids": [
+      11901
+    ],
+    "gold_doc_ids": [
+      5311
+    ],
+    "should_abstain": false,
+    "tag": "301285.SZ/深耕消费电子连接器，布局新能源&芯片散热打造全新增长曲线"
+  },
+  {
+    "id": "rag-a012",
+    "question": "民营龙头钢企旗下（002075.SZ）最近一个季度的营业收入增速是多少，券商研报给出的目标价是多少？",
+    "gold_chunk_ids": [],
+    "gold_doc_ids": [],
+    "should_abstain": true,
+    "tag": "abstain/语料外股票"
+  },
+  {
+    "id": "rag-0204",
+    "question": "永和股份2025H1归母净利润同比增速是多少？",
+    "gold_chunk_ids": [
+      4408
+    ],
+    "gold_doc_ids": [
+      1955
+    ],
+    "should_abstain": false,
+    "tag": "605020.SH/业绩增长显著，制冷剂持续高景气，含氟高分子材料修复"
+  },
+  {
+    "id": "rag-0263",
+    "question": "2024年前三季度沃特股份归母净利润同比增长多少？",
+    "gold_chunk_ids": [
+      8991
+    ],
+    "gold_doc_ids": [
+      3975
+    ],
+    "should_abstain": false,
+    "tag": "002886.SZ/2024年三季报点评：第三季度利润同比增长显著，特种高分子材"
+  },
+  {
+    "id": "rag-0245",
+    "question": "物理AI产品目前实现多少收入？",
+    "gold_chunk_ids": [
+      3896
+    ],
+    "gold_doc_ids": [
+      1723
+    ],
+    "should_abstain": false,
+    "tag": "688507.SH/上半年收入稳健增长，物理AI加速落地"
+  },
+  {
+    "id": "rag-0091",
+    "question": "公司低压变频器市占率是多少？",
+    "gold_chunk_ids": [
+      10869
+    ],
+    "gold_doc_ids": [
+      4825
+    ],
+    "should_abstain": false,
+    "tag": "300124.SZ/半年报业绩点评：收入同比增长30%，新能源汽车业务收入实现较"
+  },
+  {
+    "id": "rag-0169",
+    "question": "电投产融重组后将成为A股第几家核电运营上市公司？",
+    "gold_chunk_ids": [
+      9406
+    ],
+    "gold_doc_ids": [
+      4167
+    ],
+    "should_abstain": false,
+    "tag": "000958.SZ/“能源+金融”双主业，拟进行资产重组打造A股第三家核电运营公"
+  },
+  {
+    "id": "rag-a014",
+    "question": "Q2利润承压，B（002135.SZ）最近一个季度的营业收入增速是多少，券商研报给出的目标价是多少？",
+    "gold_chunk_ids": [],
+    "gold_doc_ids": [],
+    "should_abstain": true,
+    "tag": "abstain/语料外股票"
+  },
+  {
+    "id": "rag-a015",
+    "question": "2023年三季报（002153.SZ）最近一个季度的营业收入增速是多少，券商研报给出的目标价是多少？",
+    "gold_chunk_ids": [],
+    "gold_doc_ids": [],
+    "should_abstain": true,
+    "tag": "abstain/语料外股票"
+  },
+  {
+    "id": "rag-0268",
+    "question": "科达利2023年归母净利润是多少？",
+    "gold_chunk_ids": [
+      14945
+    ],
+    "gold_doc_ids": [
+      6649
+    ],
+    "should_abstain": false,
+    "tag": "002850.SZ/公司盈利韧性依旧，国内外扩张提速"
+  },
+  {
+    "id": "rag-a002",
+    "question": "2023年中报点（000012.SZ）最近一个季度的营业收入增速是多少，券商研报给出的目标价是多少？",
+    "gold_chunk_ids": [],
+    "gold_doc_ids": [],
+    "should_abstain": true,
+    "tag": "abstain/语料外股票"
+  },
+  {
+    "id": "rag-0269",
+    "question": "共同药业在甾体起始物料领域市占率约多少？",
+    "gold_chunk_ids": [
+      15295
+    ],
+    "gold_doc_ids": [
+      6796
+    ],
+    "should_abstain": false,
+    "tag": "300966.SZ/聚焦甾体药物领域，产品向下游延展打开成长空间"
+  },
+  {
+    "id": "rag-0249",
+    "question": "1H24公司工控营收同比增速是多少？",
+    "gold_chunk_ids": [
+      9956
+    ],
+    "gold_doc_ids": [
+      4412
+    ],
+    "should_abstain": false,
+    "tag": "603290.SH/下游光伏需求短期回落，客户与产品持续拓展"
+  },
+  {
+    "id": "rag-0063",
+    "question": "2026年上半年中国铀业外购天然铀收入是多少？",
+    "gold_chunk_ids": [
+      19
+    ],
+    "gold_doc_ids": [
+      7
+    ],
+    "should_abstain": false,
+    "tag": "001280.SZ/国内天然铀专营平台，将受益于全球核电发展浪潮"
+  },
+  {
+    "id": "rag-0094",
+    "question": "公司2023年预计实现归母净利润多少亿元？",
+    "gold_chunk_ids": [
+      19036
+    ],
+    "gold_doc_ids": [
+      8514
+    ],
+    "should_abstain": false,
+    "tag": "002831.SZ/Q3收入降幅收窄，盈利能力坚挺，关注需求复苏"
+  },
+  {
+    "id": "rag-0225",
+    "question": "海容冷链第三季度收入同比增长多少？",
+    "gold_chunk_ids": [
+      9289
+    ],
+    "gold_doc_ids": [
+      4116
+    ],
+    "should_abstain": false,
+    "tag": "603187.SH/2024年三季报点评：发力冷藏及海外业务，营收止跌回升"
+  },
+  {
+    "id": "rag-0016",
+    "question": "汤臣倍健预计2026年抖音渠道收入如何？",
+    "gold_chunk_ids": [
+      1283
+    ],
+    "gold_doc_ids": [
+      548
+    ],
+    "should_abstain": false,
+    "tag": "300146.SZ/磨砺以须，倍道而进"
+  },
+  {
+    "id": "rag-0144",
+    "question": "2024年公司制冷剂板块营业收入是多少？",
+    "gold_chunk_ids": [
+      7843
+    ],
+    "gold_doc_ids": [
+      3459
+    ],
+    "should_abstain": false,
+    "tag": "600160.SH/制冷剂价格持续上涨，长期逻辑向好"
+  }
+]

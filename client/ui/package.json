@@ -1,0 +1,44 @@
+{
+  "name": "qtrader-ui",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vue-tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "type-check": "vue-tsc --noEmit",
+    "test:unit": "vitest run",
+    "test:watch": "vitest",
+    "test:coverage": "vitest run --coverage",
+    "test:e2e": "playwright test",
+    "test:e2e:ui": "playwright test --ui",
+    "test:all": "vue-tsc --noEmit && vitest run && playwright test",
+    "postinstall": "npx playwright install chromium"
+  },
+  "dependencies": {
+    "axios": "^1.7.9",
+    "dompurify": "^3.4.13",
+    "echarts": "^5.5.1",
+    "marked": "^15.0.7",
+    "markstream-vue": "^2.0.6",
+    "mermaid": "11.17.2",
+    "pinia": "^3.0.2",
+    "vue": "^3.5.13",
+    "vue-router": "^4.5.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.52.0",
+    "@testing-library/jest-dom": "^6.6.3",
+    "@testing-library/vue": "^8.1.0",
+    "@types/node": "^26.1.1",
+    "@vitejs/plugin-vue": "^5.2.3",
+    "@vitest/coverage-v8": "^3.1.1",
+    "@vue/test-utils": "^2.4.6",
+    "happy-dom": "^18.0.1",
+    "typescript": "~5.7.3",
+    "vite": "^6.2.5",
+    "vitest": "^3.1.1",
+    "vue-tsc": "^2.2.8"
+  }
+}

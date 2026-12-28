@@ -1,0 +1,19 @@
+.close-panel { min-inline-size: 0; scroll-margin-block-start: 10px; }
+h2 { font: inherit; margin: 0; }
+p { margin: 6px 0; }
+.context, small { font-size: var(--text-sm); color: var(--color-text-secondary); }
+.context code { overflow-wrap: anywhere; }
+small { display: block; margin-block-start: 2px; font-weight: 400; }
+button, summary, a { color: var(--color-primary-hover); }
+button { font: inherit; border: 0; background: transparent; cursor: pointer; min-height: 28px; }
+button:disabled { color: var(--color-text-secondary); cursor: wait; }
+summary { cursor: pointer; padding-block: 6px; inline-size: fit-content; }
+.error { color: var(--color-danger); }
+.table-wrap { overflow: auto; max-inline-size: 100%; }
+table { border-collapse: collapse; inline-size: 100%; font-size: var(--text-sm); font-variant-numeric: tabular-nums; white-space: nowrap; }
+th, td { padding: 7px 10px; border-block-end: 1px solid var(--color-border-light); text-align: end; }
+thead th { color: var(--color-text-secondary); font-weight: 500; background: var(--color-surface-alt); }
+th:first-child, td:nth-child(2) { text-align: start; }
+th[scope="row"] { font-weight: 600; }
+a { text-underline-offset: .2em; }
+:is(button, a, summary, .table-wrap):focus-visible { outline: 2px solid var(--color-primary-hover); outline-offset: -2px; }

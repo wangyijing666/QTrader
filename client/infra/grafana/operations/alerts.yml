@@ -1,0 +1,65 @@
+groups:
+  - name: qtrader
+    rules:
+      - alert: QTraderUnavailable
+        expr: up{job="qtrader"} == 0 or absent(up{job="qtrader"})
+        for: 45s
+        labels:
+          severity: critical
+        annotations:
+          summary: QTrader 连续无法抓取
+          description: 检查 Flask 服务是否启动，并核对观测目标地址。
+      - alert: EvidenceStorageUnavailable
+        expr: |
+          (up{job="qtrader_probe",module="evidence"} == 0 or absent(qtrader_probe_evidence_connected) or qtrader_probe_evidence_connected == 0)
+          and on() (up{job="qtrader"} == 1)
+        for: 1m
+        labels:
+          severity: critical
+        annotations:
+          summary: 执行证据存储不可核验
+          description: 在 QTrader 的日志和执行证据中检查 MySQL、归档查询及访问来源。
+      - alert: QmtDisconnectedDuringTrading
+        expr: |
+          (qtrader_probe_qmt_connected == 0)
+          and on() (qtrader_probe_qmt_disabled == 0)
+          and on() (qtrader_probe_market_trading == 1)
+        for: 2m
+        labels:
+          severity: warning
+        annotations:
+          summary: 交易时段 QMT 持续断连
+          description: 检查 QMT 终端和共享服务心跳。
+      - alert: EvidenceWriteFailed
+        expr: increase(qtrader_evidence_write_failures_total[5m]) > 0
+        labels:
+          severity: critical
+        annotations:
+          summary: 最近五分钟有执行证据写入失败
+          description: 通过 QTrader 日志的应用 Trace ID 查找受影响的执行。
+      - alert: OperationsProbeUnavailable
+        expr: |
+          (up{job="qtrader_probe",module!="evidence"} == 0 or up{job="observability_exporter"} == 0 or qtrader_daily_publication_verified == 0 or absent(qtrader_daily_publication_verified))
+          and on() (up{job="qtrader"} == 1)
+        for: 1m
+        labels:
+          severity: warning
+        annotations:
+          summary: QTrader 状态探针无法获取数据
+          description: 打开采集目标查看对应探针和最近一次失败原因。
+      - alert: DailyCoverageOverdue
+        expr: qtrader_daily_coverage_ready == 0
+        for: 15m
+        labels:
+          severity: warning
+        annotations:
+          summary: 行情已过应到时间，仍缺目标交易日
+          description: 到达日线计划导入时刻后，预期交易日的有效行情覆盖持续不足，请查看数据中心日 K 月历和导入记录。
+      - alert: ReviewArchiveOverdue
+        expr: qtrader_review_archive_pending == 1
+        for: 10m
+        labels:
+          severity: warning
+        annotations:
+          summary: 日 K 已就绪，复盘仍未归档
+          description: 应复盘交易日的日线覆盖已经达标，仍缺少该日归档，请检查导入任务的复盘结果。

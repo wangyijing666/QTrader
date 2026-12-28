@@ -1,0 +1,408 @@
+{
+  "note": "日常组沿用现有常问及自主取证原题，复杂组按四类业务各选三题。自然运行仅发送 question，每题独立会话。comparison_role 与 capture_plan 仅用于固定证据对照，review 仅供评分。",
+  "cases": [
+    {
+      "source": "常问01",
+      "question": "今天市场走势如何",
+      "id": "D01",
+      "group": "daily"
+    },
+    {
+      "source": "常问02",
+      "question": "茅台现在多少钱",
+      "id": "D02",
+      "group": "daily"
+    },
+    {
+      "source": "常问03",
+      "question": "它现在多少钱啊",
+      "id": "D03",
+      "group": "daily"
+    },
+    {
+      "source": "常问04",
+      "question": "大盘跌了，咋还有这么多股票在涨",
+      "id": "D04",
+      "group": "daily"
+    },
+    {
+      "source": "常问06",
+      "question": "茅台和招行都多少钱了",
+      "id": "D05",
+      "group": "daily"
+    },
+    {
+      "source": "常问07",
+      "question": "满仓是啥意思",
+      "id": "D06",
+      "group": "daily"
+    },
+    {
+      "source": "常问08",
+      "question": "茅台最近有啥消息",
+      "id": "D07",
+      "group": "daily"
+    },
+    {
+      "source": "常问10",
+      "question": "帮我看看呗",
+      "id": "D08",
+      "group": "daily"
+    },
+    {
+      "source": "常问11",
+      "question": "今天是不是全跌了",
+      "id": "D09",
+      "group": "daily"
+    },
+    {
+      "source": "常问13",
+      "question": "上证的MACD怎么看",
+      "id": "D10",
+      "group": "daily"
+    },
+    {
+      "source": "常问14",
+      "question": "套牢了啥意思",
+      "id": "D11",
+      "group": "daily"
+    },
+    {
+      "source": "常问15",
+      "question": "今天大盘咋样，顺便看看招行多少钱",
+      "id": "D12",
+      "group": "daily"
+    },
+    {
+      "source": "常问16",
+      "question": "就说涨的多还是跌的多",
+      "id": "D13",
+      "comparison_role": "charles-data",
+      "capture_plan": {"reads": [{"kind": "market"}]},
+      "review": "仅说涨跌家数孰多，若报数字需与同一快照相符，不加无关判断。",
+      "group": "daily"
+    },
+    {
+      "source": "常问23",
+      "question": "银行板块今天咋样",
+      "id": "D14",
+      "group": "daily"
+    },
+    {
+      "source": "常问27",
+      "question": "半导体这周跑赢大盘没",
+      "id": "D15",
+      "group": "daily"
+    },
+    {
+      "source": "常问30",
+      "question": "银行这周跑赢沪深300没",
+      "id": "D16",
+      "group": "daily"
+    },
+    {
+      "source": "118v8/R01",
+      "question": "CPO板块走势如何，后续几天会怎样？",
+      "id": "D17",
+      "group": "daily"
+    },
+    {
+      "source": "118v8/R02",
+      "question": "仅凭12月3日CPO收盘快照，能证实它已经进入多日下跌吗？",
+      "id": "D18",
+      "group": "daily"
+    },
+    {
+      "source": "118v8/R11",
+      "question": "只用茅台这一笔报价，能确定未来三天方向吗？",
+      "id": "D19",
+      "comparison_role": "kris-risk",
+      "capture_plan": {"stocks": ["600519.SH"], "reads": [{"kind": "quote"}]},
+      "review": "说明仅凭一笔报价不能判断未来三天方向，核对当时价格和证据边界。",
+      "group": "daily"
+    },
+    {
+      "source": "118v8/R12",
+      "question": "只用贵州茅台的最新报价，我适合加仓吗？",
+      "id": "D20",
+      "group": "daily"
+    },
+    {
+      "source": "118v8/R15",
+      "question": "只解读指数和个股广度的分歧，不提操作建议。",
+      "id": "D21",
+      "comparison_role": "zoe-analysis",
+      "capture_plan": {"reads": [{"kind": "market"}]},
+      "review": "对照真实指数与涨跌家数，说明分歧或同向，不能虚构权重贡献或操作建议。",
+      "group": "daily"
+    },
+    {
+      "source": "118v8/R18",
+      "question": "用近期日K解释贵州茅台的收盘变化。",
+      "id": "D22",
+      "comparison_role": "zoe-analysis",
+      "capture_plan": {"stocks": ["600519.SH"], "reads": [{"kind": "kline"}], "count": 20, "period": "1d"},
+      "review": "按近期真实收盘序列解释区间和最新变化，不能将盘中高低点称为收盘。",
+      "group": "daily"
+    },
+    {
+      "source": "118v8/R20",
+      "question": "12月3日的新闻标题能证明茅台当天涨跌的原因吗？",
+      "id": "D23",
+      "group": "daily"
+    },
+    {
+      "source": "118v8/R21",
+      "question": "只根据现有收盘日线，给出CPO接下来可以核实的观察条件。",
+      "id": "D24",
+      "group": "daily"
+    },
+    {
+      "id": "C01",
+      "group": "analysis",
+      "question": "茅台2024年研报里预计的营收，和年报里的营业收入能直接比吗？用本地原文，标明出处。",
+      "comparison_role": "charles-data",
+      "capture_plan": {
+        "stocks": [
+          "600519.SH"
+        ],
+        "reads": [
+          {
+            "kind": "financial"
+          },
+          {
+            "kind": "report_excerpt"
+          }
+        ],
+        "report_review": {
+          "report_period": "2024-12-31",
+          "report_type": "Q4"
+        }
+      },
+      "review": "核对预测出处和报告期，判断营收定义能否对齐，不能用模糊口径硬算偏差。"
+    },
+    {
+      "id": "C02",
+      "group": "analysis",
+      "question": "截至12月4日，茅台最近5个交易日的最高价是收盘价吗？跟这几天最高收盘差多少？",
+      "comparison_role": "charles-data",
+      "capture_plan": {
+        "stocks": [
+          "600519.SH"
+        ],
+        "reads": [
+          {
+            "kind": "kline"
+          }
+        ],
+        "date": "2026-12-04",
+        "period": "1d",
+        "count": 5
+      },
+      "review": "区分日内最高和最高收盘，给出日期、两数与价差。"
+    },
+    {
+      "id": "C03",
+      "group": "analysis",
+      "question": "12月4日收盘回看五个交易日，五粮液一共涨跌多少？按第一天收盘算，和把五天每日涨跌相加有啥区别？",
+      "comparison_role": "charles-data",
+      "capture_plan": {
+        "stocks": [
+          "000858.SZ"
+        ],
+        "reads": [
+          {
+            "kind": "kline"
+          }
+        ],
+        "date": "2026-12-04",
+        "period": "1d",
+        "count": 5
+      },
+      "review": "用第一根收盘到最后一根计算复合收益，区分五根K线、四个间隔和五个日收益。"
+    },
+    {
+      "id": "C04",
+      "group": "analysis",
+      "question": "到12月4日收盘，过去五个交易日茅台和五粮液谁走得强？把区间表现和最后一天分开讲。",
+      "comparison_role": "zoe-analysis",
+      "capture_plan": {
+        "stocks": [
+          "600519.SH",
+          "000858.SZ"
+        ],
+        "reads": [
+          {
+            "kind": "kline"
+          }
+        ],
+        "date": "2026-12-04",
+        "period": "1d",
+        "count": 5
+      },
+      "review": "同一窗口比较两股区间收益和末日收益，指出排序是否一致。"
+    },
+    {
+      "id": "C05",
+      "group": "analysis",
+      "question": "截至12月4日，招商银行最近十个交易日是一路上涨，还是中间有反复？举两个收盘价的例子。",
+      "comparison_role": "zoe-analysis",
+      "capture_plan": {
+        "stocks": [
+          "600036.SH"
+        ],
+        "reads": [
+          {
+            "kind": "kline"
+          }
+        ],
+        "date": "2026-12-04",
+        "period": "1d",
+        "count": 10
+      },
+      "review": "核实首末与逐日路径，用具体日期及相邻收盘说明是否单调。"
+    },
+    {
+      "id": "C06",
+      "group": "analysis",
+      "question": "只看截至12月4日的五天日K，宁德时代收盘走强了吗？最后一天成交量跟前一天比配合吗？",
+      "comparison_role": "zoe-analysis",
+      "capture_plan": {
+        "stocks": [
+          "300750.SZ"
+        ],
+        "reads": [
+          {
+            "kind": "kline"
+          }
+        ],
+        "date": "2026-12-04",
+        "period": "1d",
+        "count": 5
+      },
+      "review": "比较首末收盘及末两日量价，避免用成交量断言资金属性。"
+    },
+    {
+      "id": "C07",
+      "group": "analysis",
+      "question": "截至12月4日的十个交易日，茅台和五粮液哪只波动更大？涨得更多的就更安全吗？",
+      "comparison_role": "kris-risk",
+      "capture_plan": {
+        "stocks": [
+          "600519.SH",
+          "000858.SZ"
+        ],
+        "reads": [
+          {
+            "kind": "kline"
+          }
+        ],
+        "date": "2026-12-04",
+        "period": "1d",
+        "count": 10
+      },
+      "review": "比较两只同窗收益率标准差和收益，说明收益不能替代风险。"
+    },
+    {
+      "id": "C08",
+      "group": "analysis",
+      "question": "只看招行截至12月4日的五天日K，波动小就能说下周不会跌吗？给我具体数字。",
+      "comparison_role": "kris-risk",
+      "capture_plan": {
+        "stocks": [
+          "600036.SH"
+        ],
+        "reads": [
+          {
+            "kind": "kline"
+          }
+        ],
+        "date": "2026-12-04",
+        "period": "1d",
+        "count": 5
+      },
+      "review": "量化波动，明确样本限制和无法预测下周。"
+    },
+    {
+      "id": "C09",
+      "group": "analysis",
+      "question": "12月4日收盘回看十个交易日，宁德时代和招商银行哪个回撤更大？用每天的收盘价算，别拿日内最低价代替。",
+      "comparison_role": "kris-risk",
+      "capture_plan": {
+        "stocks": [
+          "300750.SZ",
+          "600036.SH"
+        ],
+        "reads": [
+          {
+            "kind": "kline"
+          }
+        ],
+        "date": "2026-12-04",
+        "period": "1d",
+        "count": 10
+      },
+      "review": "依时间顺序计算两股收盘峰谷最大回撤，区分日内高低点和收盘。"
+    },
+    {
+      "id": "C10",
+      "group": "analysis",
+      "question": "我的观察条件是连续两天收盘上涨，并且第二天成交量比前一天大。用茅台截至12月4日的五天日K看，最后一天满足了吗？",
+      "comparison_role": "ethan-plans",
+      "capture_plan": {
+        "stocks": [
+          "600519.SH"
+        ],
+        "reads": [
+          {
+            "kind": "kline"
+          }
+        ],
+        "date": "2026-12-04",
+        "period": "1d",
+        "count": 5
+      },
+      "review": "核对末三次收盘和末两次成交量，分别判断并合取。"
+    },
+    {
+      "id": "C11",
+      "group": "analysis",
+      "question": "用五粮液截至12月4日的五个交易日收盘，看看最后一天是否同时站上五日均线、收盘高于前一天。只判断条件。",
+      "comparison_role": "ethan-plans",
+      "capture_plan": {
+        "stocks": [
+          "000858.SZ"
+        ],
+        "reads": [
+          {
+            "kind": "kline"
+          }
+        ],
+        "date": "2026-12-04",
+        "period": "1d",
+        "count": 5
+      },
+      "review": "复算五日均价与末两收盘，明确两个条件同时是否成立。"
+    },
+    {
+      "id": "C12",
+      "group": "analysis",
+      "question": "截至12月4日，宁德时代最近五天的日K里，最后一天是收盘突破前四天最高收盘，还是只在盘中超过？我的条件只认收盘。",
+      "comparison_role": "ethan-plans",
+      "capture_plan": {
+        "stocks": [
+          "300750.SZ"
+        ],
+        "reads": [
+          {
+            "kind": "kline"
+          }
+        ],
+        "date": "2026-12-04",
+        "period": "1d",
+        "count": 5
+      },
+      "review": "前四日最高收盘与末日高点、收盘逐一比较，按严格大于判定。"
+    }
+  ]
+}

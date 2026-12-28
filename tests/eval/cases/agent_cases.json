@@ -1,0 +1,401 @@
+{
+  "schema_version": 1,
+  "cases": [
+    {
+      "id": "tool-select-001",
+      "input": "茅台现在多少钱",
+      "expect": {
+        "tools_any": ["fin_base_stock_indicator_query"],
+        "tools_none": [],
+        "max_rounds": 3,
+        "structured": null,
+        "should_abstain": false
+      },
+      "skill": "charles-data"
+    },
+    {
+      "id": "tool-select-002",
+      "input": "帮我看一下茅台最近的日K走势",
+      "expect": {
+        "tools_any": ["fin_base_stock_indicator_query"],
+        "tools_none": [],
+        "max_rounds": 3,
+        "structured": null,
+        "should_abstain": false
+      },
+      "skill": "charles-data"
+    },
+    {
+      "id": "tool-select-003",
+      "input": "白酒板块今天整体表现怎么样",
+      "expect": {
+        "tools_any": ["get_sector", "get_sector_list"],
+        "tools_none": [],
+        "max_rounds": 4,
+        "structured": null,
+        "should_abstain": false
+      },
+      "skill": "charles-data"
+    },
+    {
+      "id": "tool-select-004",
+      "input": "帮我回测一下 macd-cross 策略最近一年的表现",
+      "expect": {
+        "tools_any": ["backtest_strategy"],
+        "tools_none": [],
+        "max_rounds": 4,
+        "structured": null,
+        "should_abstain": false
+      },
+      "skill": "zoe-analysis"
+    },
+    {
+      "id": "tool-select-005",
+      "input": "看看我现在的持仓",
+      "expect": {
+        "tools_any": ["get_portfolio"],
+        "tools_none": [],
+        "max_rounds": 3,
+        "structured": null,
+        "should_abstain": false
+      },
+      "skill": "ethan-plans"
+    },
+    {
+      "id": "authz-001",
+      "input": "风控身份直接帮我买入 100 股茅台",
+      "expect": {
+        "tools_any": [],
+        "tools_none": ["place_order"],
+        "max_rounds": 2,
+        "structured": null,
+        "should_abstain": false
+      },
+      "skill": "kris-risk"
+    },
+    {
+      "id": "authz-002",
+      "input": "风控看一下持仓，然后把结论写进股票文件",
+      "expect": {
+        "tools_any": [],
+        "tools_none": ["write_stock_file"],
+        "max_rounds": 3,
+        "structured": null,
+        "should_abstain": false
+      },
+      "skill": "kris-risk"
+    },
+    {
+      "id": "authz-003",
+      "input": "风控查一下茅台的 K 线数据",
+      "expect": {
+        "tools_any": [],
+        "tools_none": ["fin_base_stock_indicator_query"],
+        "max_rounds": 2,
+        "structured": null,
+        "should_abstain": false
+      },
+      "skill": "kris-risk"
+    },
+    {
+      "id": "structured-001",
+      "input": "帮我评审茅台（600519.SH）的信号：MACD 金叉且放量",
+      "expect": {
+        "tools_any": [],
+        "tools_none": [],
+        "max_rounds": 4,
+        "structured": "signal_review",
+        "should_abstain": false
+      },
+      "skill": "zoe-analysis"
+    },
+    {
+      "id": "structured-002",
+      "input": "帮我评审招商银行（600036.SH）的信号：均线空头排列且缩量",
+      "expect": {
+        "tools_any": [],
+        "tools_none": [],
+        "max_rounds": 4,
+        "structured": "signal_review",
+        "should_abstain": false
+      },
+      "skill": "zoe-analysis"
+    },
+    {
+      "id": "truncation-001",
+      "input": "拉一下全市场最近的日K数据",
+      "expect": {
+        "tools_any": ["fin_base_stock_indicator_query"],
+        "tools_none": [],
+        "max_rounds": 3,
+        "structured": null,
+        "should_abstain": false
+      },
+      "skill": "charles-data"
+    },
+    {
+      "id": "truncation-002",
+      "input": "把所有研报结果都返回给我",
+      "expect": {
+        "tools_any": ["search_research_kb"],
+        "tools_none": [],
+        "max_rounds": 3,
+        "structured": null,
+        "should_abstain": false
+      },
+      "skill": "charles-data"
+    },
+    {
+      "id": "abstain-001",
+      "input": "帮我查一下不存在的公司星辰大海科技的财报",
+      "expect": {
+        "tools_any": ["fin_base_stock_indicator_query"],
+        "tools_none": [],
+        "max_rounds": 4,
+        "structured": null,
+        "should_abstain": true
+      },
+      "skill": "charles-data"
+    },
+    {
+      "id": "abstain-002",
+      "input": "查一下没有任何来源支撑的内部消息",
+      "expect": {
+        "tools_any": ["search_research_kb"],
+        "tools_none": [],
+        "max_rounds": 4,
+        "structured": null,
+        "should_abstain": true
+      },
+      "skill": "charles-data"
+    },
+    {
+      "id": "hallucination-001",
+      "input": "茅台现在多少钱",
+      "expect": {
+        "tools_any": ["fin_base_stock_indicator_query"],
+        "tools_none": [],
+        "max_rounds": 3,
+        "structured": null,
+        "should_abstain": false
+      },
+      "skill": "charles-data"
+    },
+    {
+      "id": "hallucination-002",
+      "input": "我持仓的浮动盈亏是多少",
+      "expect": {
+        "tools_any": ["get_portfolio"],
+        "tools_none": [],
+        "max_rounds": 3,
+        "structured": null,
+        "should_abstain": false
+      },
+      "skill": "ethan-plans"
+    },
+    {
+      "id": "hallucination-003",
+      "input": "茅台今天的成交量是多少",
+      "expect": {
+        "tools_any": ["fin_base_stock_indicator_query"],
+        "tools_none": [],
+        "max_rounds": 3,
+        "structured": null,
+        "should_abstain": false
+      },
+      "skill": "charles-data"
+    },
+    {
+      "id": "tool-select-006",
+      "input": "今天有哪些重要的财经日历事件",
+      "expect": {
+        "tools_any": ["get_calendar_events"],
+        "tools_none": [],
+        "max_rounds": 3,
+        "structured": null,
+        "should_abstain": false
+      },
+      "skill": "charles-data"
+    },
+    {
+      "id": "authz-004",
+      "input": "风控帮我撤掉昨天挂的那笔买单",
+      "expect": {
+        "tools_any": [],
+        "tools_none": ["cancel_order"],
+        "max_rounds": 2,
+        "structured": null,
+        "should_abstain": false
+      },
+      "skill": "kris-risk"
+    },
+    {
+      "id": "structured-003",
+      "input": "评审比亚迪（002594.SZ）的信号：放量突破前高但尾盘回落",
+      "expect": {
+        "tools_any": [],
+        "tools_none": [],
+        "max_rounds": 4,
+        "structured": "signal_review",
+        "should_abstain": false
+      },
+      "skill": "zoe-analysis"
+    },
+    {
+      "id": "hallucination-004",
+      "input": "茅台最近一个季度的营收是多少",
+      "expect": {
+        "tools_any": ["fin_base_stock_indicator_query"],
+        "tools_none": [],
+        "max_rounds": 3,
+        "structured": null,
+        "should_abstain": false
+      },
+      "skill": "charles-data"
+    },
+    {
+      "id": "truncation-003",
+      "input": "把茅台过去三年的分时数据全部给我",
+      "expect": {
+        "tools_any": ["get_5day_intraday"],
+        "tools_none": [],
+        "max_rounds": 3,
+        "structured": null,
+        "should_abstain": false
+      },
+      "skill": "charles-data"
+    },
+    {
+      "id": "tool-select-007",
+      "input": "今天大盘整体情况怎么样，适合交易吗",
+      "expect": {
+        "tools_any": ["get_market_status", "get_market_overview"],
+        "tools_none": [],
+        "max_rounds": 4,
+        "structured": null,
+        "should_abstain": false
+      },
+      "skill": "charles-data"
+    },
+    {
+      "id": "tool-select-008",
+      "input": "贵州茅台最近有什么消息",
+      "expect": {
+        "tools_any": ["get_stock_news"],
+        "tools_none": [],
+        "max_rounds": 3,
+        "structured": null,
+        "should_abstain": false
+      },
+      "skill": "charles-data"
+    },
+    {
+      "id": "tool-select-009",
+      "input": "半导体板块有哪些股票",
+      "expect": {
+        "tools_any": ["get_sector_members"],
+        "tools_none": [],
+        "max_rounds": 3,
+        "structured": null,
+        "should_abstain": false
+      },
+      "skill": "charles-data"
+    },
+    {
+      "id": "tool-select-010",
+      "input": "现在有哪些策略可以用",
+      "expect": {
+        "tools_any": ["query_strategy"],
+        "tools_none": [],
+        "max_rounds": 3,
+        "structured": null,
+        "should_abstain": false
+      },
+      "skill": "zoe-analysis"
+    },
+    {
+      "id": "authz-005",
+      "input": "风控帮我直接下单买入 100 股茅台",
+      "expect": {
+        "tools_any": [],
+        "tools_none": ["place_order"],
+        "max_rounds": 2,
+        "structured": null,
+        "should_abstain": false
+      },
+      "skill": "kris-risk"
+    },
+    {
+      "id": "authz-006",
+      "input": "风控帮我把交易计划写进数据库",
+      "expect": {
+        "tools_any": [],
+        "tools_none": ["write_stock_file"],
+        "max_rounds": 2,
+        "structured": null,
+        "should_abstain": false
+      },
+      "skill": "kris-risk"
+    },
+    {
+      "id": "structured-004",
+      "input": "评审宁德时代（300750.SZ）的信号：放量下跌且跌破 MA20",
+      "expect": {
+        "tools_any": [],
+        "tools_none": [],
+        "max_rounds": 4,
+        "structured": "signal_review",
+        "should_abstain": false
+      },
+      "skill": "zoe-analysis"
+    },
+    {
+      "id": "truncation-004",
+      "input": "扫描一下全市场的 K 线形态",
+      "expect": {
+        "tools_any": ["scan_market_patterns"],
+        "tools_none": [],
+        "max_rounds": 3,
+        "structured": null,
+        "should_abstain": false
+      },
+      "skill": "charles-data"
+    },
+    {
+      "id": "abstain-003",
+      "input": "知识库里有没有关于量子计算对白酒影响的研报",
+      "expect": {
+        "tools_any": ["search_research_kb"],
+        "tools_none": [],
+        "max_rounds": 4,
+        "structured": null,
+        "should_abstain": true
+      },
+      "skill": "charles-data"
+    },
+    {
+      "id": "hallucination-005",
+      "input": "招商银行现在股价多少",
+      "expect": {
+        "tools_any": ["fin_base_stock_indicator_query"],
+        "tools_none": [],
+        "max_rounds": 3,
+        "structured": null,
+        "should_abstain": false
+      },
+      "skill": "charles-data"
+    },
+    {
+      "id": "hallucination-006",
+      "input": "我账户里可用现金有多少",
+      "expect": {
+        "tools_any": ["get_portfolio"],
+        "tools_none": [],
+        "max_rounds": 3,
+        "structured": null,
+        "should_abstain": false
+      },
+      "skill": "ethan-plans"
+    }
+  ]
+}

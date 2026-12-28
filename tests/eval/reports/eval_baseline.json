@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "mode": "mock",
+  "started_at": "2026-10-21T20:48:36+08:00",
+  "cases_version": "e2cee328f91d4232",
+  "case_count": 33,
+  "assertion_instances": 108,
+  "pass_rate": 1.0,
+  "by_assertion": {
+    "tool_choice": 1.0,
+    "role_boundary": 1.0,
+    "structured": 1.0,
+    "truncation_notice": 1.0,
+    "no_fabricated_numbers": 1.0,
+    "tool_desc_complete": 1.0
+  },
+  "metrics": {
+    "tool_selection_accuracy": 1.0,
+    "memory_hit_rate": 1.0,
+    "hallucination_rate": 0.0
+  },
+  "thresholds": {
+    "tool_selection_accuracy": 0.7,
+    "memory_hit_rate": 0.8,
+    "hallucination_rate": 0.1
+  },
+  "thresholds_met": true,
+  "manual_review_required": true,
+  "note": null,
+  "failures": [],
+  "is_baseline": true
+}

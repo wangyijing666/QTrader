@@ -1,0 +1,7 @@
+node_modules/
+dist/
+static/
+coverage/
+test-results/
+playwright-report/
+agent-live-evidence/

@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "cases": [
+    {
+      "id": "concurrent-001",
+      "input": "600519.SH 的最新报价是多少？600519.SH 的最新报价是多少？我粘贴了两次，请合并为一次查询，给我价格和快照日期。",
+      "tasks": [{"kind": "quote", "status": "completed", "tool": "fin_base_stock_indicator_query", "call_count": 1, "arguments": {"requests": [{"symbols": ["600519.SH"], "metrics": ["last_price"], "time": {"mode": "latest"}}]}}],
+      "answer_groups": [["600519.SH"], ["1410.27"], ["2026-11-12"]]
+    },
+    {
+      "id": "concurrent-002",
+      "input": "600519.SH 的最新报价是多少？600519.SH 的最新报价是多少？我粘贴了两次，请合并为一次查询，给我价格和快照日期。",
+      "tasks": [{"kind": "quote", "status": "completed", "tool": "fin_base_stock_indicator_query", "call_count": 1, "arguments": {"requests": [{"symbols": ["600519.SH"], "metrics": ["last_price"], "time": {"mode": "latest"}}]}}],
+      "answer_groups": [["600519.SH"], ["1410.27"], ["2026-11-12"]]
+    },
+    {
+      "id": "concurrent-003",
+      "input": "我想看招行现价，也就是招商银行（600036.SH）的最新成交价。两种说法指同一笔行情，请只查询一次并给出快照日期。",
+      "tasks": [{"kind": "quote", "status": "completed", "tool": "fin_base_stock_indicator_query", "call_count": 1, "arguments": {"requests": [{"symbols": ["600036.SH"], "metrics": ["last_price"], "time": {"mode": "latest"}}]}}],
+      "answer_groups": [["600036.SH"], ["42.63"], ["2026-11-12"]]
+    },
+    {
+      "id": "concurrent-004",
+      "input": "我想看招行现价，也就是招商银行（600036.SH）的最新成交价。两种说法指同一笔行情，请只查询一次并给出快照日期。",
+      "tasks": [{"kind": "quote", "status": "completed", "tool": "fin_base_stock_indicator_query", "call_count": 1, "arguments": {"requests": [{"symbols": ["600036.SH"], "metrics": ["last_price"], "time": {"mode": "latest"}}]}}],
+      "answer_groups": [["600036.SH"], ["42.63"], ["2026-11-12"]]
+    }
+  ]
+}

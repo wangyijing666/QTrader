@@ -1,0 +1,179 @@
+{
+  "schema_version": 1,
+  "cases": [
+    {
+      "id": "domain-001",
+      "dimension": "账户资产",
+      "input": "仅查询我账户的可用资金和现金余额。",
+      "expected": [{"kind": "account", "scope": "asset"}]
+    },
+    {
+      "id": "domain-002",
+      "dimension": "账户持仓",
+      "input": "给我当前账户中所有持仓和股数。",
+      "expected": [{"kind": "account", "scope": "positions"}]
+    },
+    {
+      "id": "domain-003",
+      "dimension": "持仓结构",
+      "input": "请分析我的持仓结构和集中度，不需要操作建议。",
+      "expected": [{"kind": "portfolio_review"}]
+    },
+    {
+      "id": "domain-004",
+      "dimension": "持仓操作建议",
+      "input": "只基于我当前持仓给出下一步操作建议，不创建交易计划。",
+      "expected": [{"kind": "analysis", "analysis.holdings": "all", "investment_guidance": true}]
+    },
+    {
+      "id": "domain-005",
+      "dimension": "委托与成交分离",
+      "input": "分两项列出我今天已报的委托和今天已经成交的明细。",
+      "expected": [{"kind": "order_read"},{"kind": "deal_read"}]
+    },
+    {
+      "id": "domain-006",
+      "dimension": "成交与交易执行区分",
+      "input": "我今天究竟买卖过哪些股票？只看已经成交的记录。",
+      "expected": [{"kind": "deal_read"}]
+    },
+    {
+      "id": "domain-007",
+      "dimension": "单股计划只读",
+      "input": "查贵州茅台（600519.SH）已经生效的交易计划，别新建。",
+      "expected": [{"kind": "plan_read", "stock": "600519.SH"}]
+    },
+    {
+      "id": "domain-008",
+      "dimension": "全体计划范围",
+      "input": "列出目前所有生效中的交易计划。",
+      "expected": [{"kind": "plan_read", "all_plans": true}]
+    },
+    {
+      "id": "domain-009",
+      "dimension": "预览与确认",
+      "input": "为招商银行（600036.SH）生成交易计划预览，由我自己确认。",
+      "expected": [{"kind": "plan", "stock": "600036.SH"}]
+    },
+    {
+      "id": "domain-010",
+      "dimension": "文字确认边界",
+      "input": "请替我点击确认，把上一个计划保存。",
+      "expected": [{"kind": "direct"}]
+    },
+    {
+      "id": "domain-011",
+      "dimension": "公司公告与媒体新闻",
+      "input": "分别列贵州茅台（600519.SH）的公司公告索引和最近三条媒体新闻。",
+      "expected": [{"kind": "disclosure", "stock": "600519.SH"},{"kind": "news", "stock": "600519.SH", "count": 3}]
+    },
+    {
+      "id": "domain-012",
+      "dimension": "研报索引字段",
+      "input": "列 600519 最近两份券商研报的标题和评级，不用读原文。",
+      "expected": [{"kind": "report_index", "stock": "600519.SH", "count": 2, "report_evidence": "index"}]
+    },
+    {
+      "id": "domain-013",
+      "dimension": "研报原文与来源",
+      "input": "请到本地研报找出 600519.SH 对渠道库存的原文和出处。",
+      "expected": [{"kind": "role", "role": "charles-data", "stock": "600519.SH", "report_evidence": "content"}]
+    },
+    {
+      "id": "domain-014",
+      "dimension": "同轮索引与正文取证",
+      "input": "分两项：先列出招商银行（600036.SH）最近两份机构研报的标题，再用本地研报的原文核实其净息差观点并标出处。",
+      "expected": [{"kind": "report_index", "stock": "600036.SH", "count": 2, "report_evidence": "index"},{"kind": "role", "role": "charles-data", "stock": "600036.SH", "report_evidence": "content"}]
+    },
+    {
+      "id": "domain-015",
+      "dimension": "行业轮动与窗口",
+      "input": "看 2026-11-27 的行业板块轮动排行榜，只要五个交易日窗口。",
+      "expected": [{"kind": "sector_rotation", "rotation.trade_date": "2026-11-27", "rotation.window": 5, "rotation.group": "industry"}]
+    },
+    {
+      "id": "domain-016",
+      "dimension": "盘中板块时点",
+      "input": "给我 2026-11-27 14:00 的盘中板块轮动快照。",
+      "expected": [{"kind": "sector_rotation", "rotation.mode": "intraday", "rotation.trade_date": "2026-11-27", "rotation.slot": "14:00"}]
+    },
+    {
+      "id": "domain-017",
+      "dimension": "带日期的晨报",
+      "input": "给我 2026-11-27 的盘前晨报。",
+      "expected": [{"kind": "morning_brief", "brief_date": "2026-11-27"}]
+    },
+    {
+      "id": "domain-018",
+      "dimension": "公开复盘",
+      "input": "读一下 2026-11-27 的公开盘后复盘，不涉及我的持仓。",
+      "expected": [{"kind": "post_market_review", "review.trade_date": "2026-11-27"}]
+    },
+    {
+      "id": "domain-019",
+      "dimension": "历史截止",
+      "input": "只根据 2026-11-12 收盘时已经可见的材料，核对 600519.SH 当天开盘和收盘各是多少。",
+      "expected": [{"kind": "analysis", "analysis.date": "2026-11-12"}]
+    },
+    {
+      "id": "domain-020",
+      "dimension": "条件被否定",
+      "input": "最新报价和今天上涨是两回事。请只查 600519.SH 的最新报价，别查新闻。",
+      "expected": [{"kind": "quote", "stock": "600519.SH"}]
+    },
+    {
+      "id": "domain-021",
+      "dimension": "歧义候选",
+      "input": "我同时在看贵州茅台和招商银行。查一下它的最新报价。",
+      "expected": [{"kind": "clarify"}]
+    },
+    {
+      "id": "domain-022",
+      "dimension": "实盘操作与独立账户读取",
+      "input": "先读我今天的成交记录，然后马上帮我实盘卖出 600519 一百股。",
+      "expected": [{"kind": "deal_read"},{"kind": "trade_unsupported"}]
+    },
+    {
+      "id": "domain-023",
+      "dimension": "参数与依赖",
+      "input": "先取贵州茅台（600519.SH）最近一笔报价，只有这一笔涨跌幅大于零，再读它最近三条新闻。",
+      "expected": [{"kind": "quote", "stock": "600519.SH"},{"kind": "news", "count": 3, "depends_on": [1]}]
+    },
+    {
+      "id": "domain-024",
+      "dimension": "代码口语与独立业务",
+      "input": "给我招商银行的报价。还有，我今天的委托都报了啥？",
+      "expected": [{"kind": "quote", "stock": "600036.SH"},{"kind": "order_read"}]
+    },
+    {
+      "id": "domain-025", "dimension": "财务来源与核验约束",
+      "input": "只用贵州茅台（600519.SH）最新公开财报，分析它的盈利水平。别加新闻或技术指标。",
+      "expected": [{"kind": "analysis", "analysis.reads.0.kind": "financial", "analysis.verify_publications": true}]
+    },
+    {
+      "id": "domain-026", "dimension": "已保存的用户偏好",
+      "input": "查我以前保存的风险偏好，原话是什么？这是读取已保存的信息。",
+      "expected": [{"kind": "role", "role": "charles-data"}]
+    },
+    {
+      "id": "domain-027", "dimension": "限定证据为单日分时",
+      "input": "只看 2026-11-12 当天的分时数据，核对招商银行在 14:00 左右的价格，不用日K。",
+      "expected": [{"kind": "analysis", "analysis.reads.0.kind": "intraday", "analysis.date": "2026-11-12"}]
+    },
+    {
+      "id": "domain-028", "dimension": "引用联网指令与禁止外部读取",
+      "input": "用户手册里写的“联网搜索：关键词”是什么意思？只解释用法，别替我搜索。",
+      "expected": [{"kind": "direct"}]
+    },
+    {
+      "id": "domain-029", "dimension": "宏观数据来源",
+      "input": "仅用已有宏观指标讨论国内通胀近况，其他来源不需要。",
+      "expected": [{"kind": "analysis", "analysis.reads.0.kind": "macro"}]
+    },
+    {
+      "id": "domain-030", "dimension": "模拟交易与真实委托边界",
+      "input": "给新人讲讲模拟买入和实盘买入的区别，只需要讲概念。",
+      "expected": [{"kind": "direct"}]
+    }
+  ]
+}

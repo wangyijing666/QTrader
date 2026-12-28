@@ -1,0 +1,173 @@
+# .gitignore
+
+# 虚拟环境
+.venv/
+venv/
+
+# Python 缓存
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.pytest_cache/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# 环境变量
+.env
+.env.local
+
+# 运行时数据
+*.db
+*.sqlite
+qtrader_data/
+*.log
+logs/*
+!logs/.gitkeep
+client/logs/
+
+# 数据源缓存目录（96-SPEC 通达信财报包等按需拉取的下载物，单包 5MB+，
+# 属可再生内容，不入库；该接入已推迟归档，规则保留以备恢复）
+client/cache/
+
+# Playwright 临时文件
+.playwright-cli/
+frontend.log
+qtrader_server.log
+qtrader_server.err.log
+vite_dev.log
+vite_dev.err.log
+
+# 代码审查临时目录
+.review_tmp/
+
+# Vue 前端构建
+client/ui/node_modules/
+client/static/
+client/ui/.playwright-cli/
+client/ui/*.png
+
+# 操作系统
+.DS_Store
+Thumbs.db
+*.dmp
+core
+.agently/
+
+# 构建产物
+client/ui/tsconfig.tsbuildinfo
+client/ui/tsconfig.*.tsbuildinfo
+client/ui/vite.config.d.ts
+client/ui/vitest.config.d.ts
+
+# 本地敏感配置（含 API token / 数据源路径），不提交
+client/settings.yaml
+
+# 一次性诊断/校准脚本（docstring 自注"临时脚本，不入库"）
+# 用途：数据库污染清理、策略定参对照、真实数据验收等一次性排查
+# 结论已进对应 commit / spec / 正式测试，脚本本身不入库但留在本地可复用
+docs/_*.py
+
+# 通达信接入预研的参考材料解压目录（来源：AI量化学习/压缩包/CASE-数据采集-tdx.zip，
+# 含课程参考实现与 gpcw 样例包；本地留作对照用，不入库）
+.tdx_ref/
+
+# macd-box 参数寻优实验（结论已进 spec 02-01 + 正式测试；脚本与 out/ 产物均不入库，留本地可复现）
+demo/macd_box_opt/
+
+# macd-box 买卖点质量实验（结论已进 docs/2026-09-29 研究报告 + spec 02-22 + 正式测试；56MB signals.jsonl 不入库）
+demo/macd_box_timing/
+
+# 持仓分时做T标定实验（结论已进 spec 63 §0.5；脚本 + 145MB 分钟数据不入库，留本地可复现）
+demo/intraday_calib.py
+demo/intraday_calib_*.py
+demo/intraday_calib/
+demo/intraday_calib_*.log
+
+# RAG gold 复核工作台产物（约 2.1 MB 生成物：可由 demo/_build_gold_review.py 重现；
+# 复核**结果** JSON 与审计日志才入库，见 tests/eval/rag/README.md）
+tests/eval/rag/gold_review_sheet.html
+# 评测保留的普通对话正文与本机追踪归档，仅在指标看板读取。
+tests/eval/reports/archives/
+tests/eval/reports/trade_plan_regression/
+# 真实模型逐次运行生成的报告，正式评测基线使用固定文件名。
+/tests/eval/reports/eval_*_live_*.json
+/tests/eval/reports/eval_*_live_*.md
+
+# 本机通达信与 QMT 调研记录，含本地路径和当时的验证快照。
+/docs/2026-11-15-通达信与QMT免费数据调研报告.md
+
+# Flask runtime logs
+flask_err.log
+flask_out.log
+flask_*.log
+
+# QMT HTTP 桥接（2026-10-08 出库）：凭据需硬编码在文件里（QMT 内 __file__ 指向 QMT
+# 数据目录，读不到同目录 .env），而凭据不能入仓库 —— 此文件退出 git 跟踪，
+# 本地保留、QMT 直接运行；仓库里不保留副本（桥接部署 = 项目组线下分发）
+qmt_collect/CY_QMT_API.py
+
+# Supervisor 重构一次性探针（2026-10-18）：用于排障框架行为——TriggerFlow 生命周期、
+# 子 agent 事件流、端到端链路。结论已固化进
+# docs/2026-10-18-Supervisor多Agent-Phase0可行性验证.md，脚本本身无复用价值。
+# 注：demo/ 下另有 16 个 _probe_*.py 已入库（它们是可复现的采集/评测工具），
+# 故此处逐个列出而非用 demo/_probe_*.py 通配。
+demo/_probe_flow_closure.py
+demo/_probe_llm_baseline.py
+demo/_probe_supervisor_e2e.py
+demo/_probe_supervisor_flask.py
+demo/_probe_supervisor_phase0.py
+demo/_probe_supervisor_run.py
+
+# Agent 可观测探针运行产物（JSONL / summary，可重现，2026-10-21 清理）
+demo/_probe_out/
+
+# stock-data-mcp 一次性探活（2026-10-21）：确认真实工具名、参数 schema 与免 token
+# 可用性。结论已固化进 charles-data 的 SKILL 工具清单与工具注册基线，脚本本身
+# 无复用价值（文件头亦自述「不入库」）。
+demo/_probe_stock_data_mcp.py
+
+# 本机开发环境、运行产物和私有配置
+/.agents/
+/.claude/
+/outputs/
+.env.*
+!.env.example
+/client/settings.*.yaml
+/client/settings.yaml.*
+!/client/settings.yaml.example
+*.pem
+*.pfx
+*.key
+/client/ui/agent-live-evidence/
+/client/ui/test-results/
+/client/ui/coverage/
+/client/ui/playwright-report/
+
+# 只发布离线校验所需的文件
+/tests/eval/reports/*
+!/tests/eval/reports/eval_baseline.json
+!/tests/eval/reports/abstain_sweep.json
+!/tests/eval/reports/market_indicator_127/
+/tests/eval/reports/market_indicator_127/*
+!/tests/eval/reports/market_indicator_127/replay_market_inputs.py
+
+# 本机备份、凭据及可重新生成的评测快照
+.env-*
+*.p12
+*.ppk
+*.kdbx
+*.sql.gz
+*.sql.bak
+*.sqlite3
+*.db-wal
+*.db-shm
+/*.sql
+/Mysql/*.sql
+!/Mysql/QTrader.sql
+/client/settings.yaml-*
+public-snapshot.json

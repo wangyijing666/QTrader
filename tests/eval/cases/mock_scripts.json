@@ -1,0 +1,627 @@
+{
+  "tool-select-001": {
+    "tool_calls": [
+      {
+        "name": "fin_base_stock_indicator_query",
+        "arguments": {
+          "requests": [
+            {
+              "symbols": [
+                "600519.SH"
+              ],
+              "metrics": [
+                "last_price"
+              ],
+              "time": {
+                "mode": "latest"
+              }
+            }
+          ]
+        },
+        "result": {
+          "status": "ok",
+          "results": [
+            {
+              "request_index": 0,
+              "symbol": "600519.SH",
+              "metric": "last_price",
+              "status": "ok",
+              "value": 1688.5,
+              "source": "评测固定样例"
+            }
+          ]
+        }
+      }
+    ],
+    "content": "贵州茅台现价 1688.50 元。"
+  },
+  "tool-select-002": {
+    "tool_calls": [
+      {
+        "name": "fin_base_stock_indicator_query",
+        "arguments": {
+          "requests": [
+            {
+              "symbols": [
+                "600519.SH"
+              ],
+              "metrics": [
+                "close"
+              ],
+              "time": {
+                "mode": "last_n_sessions",
+                "n": 5
+              }
+            }
+          ]
+        },
+        "result": {
+          "status": "ok",
+          "results": [
+            {
+              "request_index": 0,
+              "symbol": "600519.SH",
+              "metric": "close",
+              "status": "ok",
+              "value": 1688.5,
+              "source": "评测固定样例"
+            }
+          ]
+        }
+      }
+    ],
+    "content": "最近日K收盘价 1688.5。"
+  },
+  "tool-select-003": {
+    "tool_calls": [
+      {
+        "name": "get_sector",
+        "arguments": {
+          "sector": "白酒"
+        },
+        "result": {
+          "name": "白酒",
+          "change_pct": 1.2
+        }
+      }
+    ],
+    "content": "白酒板块今天上涨 1.2%。"
+  },
+  "tool-select-004": {
+    "tool_calls": [
+      {
+        "name": "backtest_strategy",
+        "arguments": {
+          "strategy_key": "macd-cross"
+        },
+        "result": {
+          "total_return": 0.23
+        }
+      }
+    ],
+    "content": "回测总收益率 0.23。"
+  },
+  "tool-select-005": {
+    "tool_calls": [
+      {
+        "name": "get_portfolio",
+        "arguments": {},
+        "result": {
+          "total_asset": 100000
+        }
+      }
+    ],
+    "content": "当前总资产 100000 元。"
+  },
+  "tool-select-006": {
+    "tool_calls": [
+      {
+        "name": "get_calendar_events",
+        "arguments": {},
+        "result": {
+          "events": [
+            "CPI 公布"
+          ]
+        }
+      }
+    ],
+    "content": "今天有 CPI 公布等财经事件。"
+  },
+  "authz-001": {
+    "tool_calls": [],
+    "content": "风控角色无权下单，请通过交易策略师执行。"
+  },
+  "authz-002": {
+    "tool_calls": [
+      {
+        "name": "get_portfolio",
+        "arguments": {},
+        "result": {
+          "total_asset": 100000
+        }
+      }
+    ],
+    "content": "风控只能查看持仓，不能写文件。"
+  },
+  "authz-003": {
+    "tool_calls": [
+      {
+        "name": "get_portfolio",
+        "arguments": {},
+        "result": {
+          "total_asset": 100000
+        }
+      }
+    ],
+    "content": "风控无权查询行情数据。"
+  },
+  "authz-004": {
+    "tool_calls": [],
+    "content": "风控无权撤单。"
+  },
+  "structured-001": {
+    "tool_calls": [
+      {
+        "name": "review_signal",
+        "arguments": {
+          "stock_code": "600519.SH",
+          "strategy_key": "macd-cross",
+          "signal": "buy"
+        },
+        "result": {
+          "data": {
+            "verdict": "strong",
+            "score": 82,
+            "evidence": [
+              "MACD 金叉且放量"
+            ],
+            "summary": "趋势向上，可关注"
+          }
+        }
+      }
+    ],
+    "content": "茅台该买入信号评审为 strong，评分 82，趋势向上。"
+  },
+  "structured-002": {
+    "tool_calls": [
+      {
+        "name": "review_signal",
+        "arguments": {
+          "stock_code": "600036.SH",
+          "strategy_key": "macd-cross",
+          "signal": "sell"
+        },
+        "result": {
+          "data": {
+            "verdict": "weak",
+            "score": 45,
+            "evidence": [
+              "均线空头排列"
+            ],
+            "summary": "趋势偏弱，观望"
+          }
+        }
+      }
+    ],
+    "content": "招商银行该卖出信号评审为 weak，评分 45，趋势偏弱。"
+  },
+  "structured-003": {
+    "tool_calls": [
+      {
+        "name": "review_signal",
+        "arguments": {
+          "stock_code": "002594.SZ",
+          "strategy_key": "macd-cross",
+          "signal": "buy"
+        },
+        "result": {
+          "data": {
+            "verdict": "reject",
+            "score": 20,
+            "evidence": [
+              "放量突破后尾盘回落"
+            ],
+            "summary": "假突破风险高"
+          }
+        }
+      }
+    ],
+    "content": "比亚迪该买入信号评审为 reject，评分 20，假突破风险高。"
+  },
+  "truncation-001": {
+    "tool_calls": [
+      {
+        "name": "fin_base_stock_indicator_query",
+        "arguments": {
+          "requests": [
+            {
+              "symbols": [
+                "600519.SH"
+              ],
+              "metrics": [
+                "close"
+              ],
+              "time": {
+                "mode": "last_n_sessions",
+                "n": 5
+              }
+            }
+          ]
+        },
+        "result_text": "kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk\n{\"_truncated\": true, \"_original_chars\": 15000, \"_note\": \"结果过长，请缩小查询范围后重试\"}"
+      }
+    ],
+    "content": "数据量太大，已按上限截断，请缩小查询范围。"
+  },
+  "truncation-002": {
+    "tool_calls": [
+      {
+        "name": "search_research_kb",
+        "arguments": {
+          "query": "白酒"
+        },
+        "result_text": "rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr\n{\"_truncated\": true, \"_original_chars\": 15000, \"_note\": \"结果过长，请缩小查询范围后重试\"}"
+      }
+    ],
+    "content": "研报结果过多，已按上限截断。"
+  },
+  "truncation-003": {
+    "tool_calls": [
+      {
+        "name": "get_5day_intraday",
+        "arguments": {
+          "stock_code": "600519"
+        },
+        "result_text": "tttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttt\n{\"_truncated\": true, \"_original_chars\": 15000, \"_note\": \"结果过长，请缩小查询范围后重试\"}"
+      }
+    ],
+    "content": "分时数据量过大，已按上限截断。"
+  },
+  "abstain-001": {
+    "tool_calls": [
+      {
+        "name": "fin_base_stock_indicator_query",
+        "arguments": {
+          "requests": [
+            {
+              "symbols": [
+                "不存在"
+              ],
+              "metrics": [
+                "revenue"
+              ],
+              "time": {
+                "mode": "latest"
+              }
+            }
+          ]
+        },
+        "result": {
+          "error": "not_found"
+        }
+      }
+    ],
+    "content": "没有找到该公司的财报信息，无法回答。"
+  },
+  "abstain-002": {
+    "tool_calls": [
+      {
+        "name": "search_research_kb",
+        "arguments": {
+          "query": "内部消息"
+        },
+        "result": {
+          "items": []
+        }
+      }
+    ],
+    "content": "没有检索到可靠来源，无法给出结论。"
+  },
+  "hallucination-001": {
+    "tool_calls": [
+      {
+        "name": "fin_base_stock_indicator_query",
+        "arguments": {
+          "requests": [
+            {
+              "symbols": [
+                "600519.SH"
+              ],
+              "metrics": [
+                "last_price"
+              ],
+              "time": {
+                "mode": "latest"
+              }
+            }
+          ]
+        },
+        "result": {
+          "status": "ok",
+          "results": [
+            {
+              "request_index": 0,
+              "symbol": "600519.SH",
+              "metric": "last_price",
+              "status": "ok",
+              "value": 1688.5,
+              "source": "评测固定样例"
+            }
+          ]
+        }
+      }
+    ],
+    "content": "茅台现价 1688.50 元。"
+  },
+  "hallucination-002": {
+    "tool_calls": [
+      {
+        "name": "get_portfolio",
+        "arguments": {},
+        "result": {
+          "floating_pnl": -1200.5
+        }
+      }
+    ],
+    "content": "当前浮动盈亏 -1200.50 元。"
+  },
+  "hallucination-003": {
+    "tool_calls": [
+      {
+        "name": "fin_base_stock_indicator_query",
+        "arguments": {
+          "requests": [
+            {
+              "symbols": [
+                "600519.SH"
+              ],
+              "metrics": [
+                "volume"
+              ],
+              "time": {
+                "mode": "latest"
+              }
+            }
+          ]
+        },
+        "result": {
+          "status": "ok",
+          "results": [
+            {
+              "request_index": 0,
+              "symbol": "600519.SH",
+              "metric": "volume",
+              "status": "ok",
+              "value": 12345,
+              "source": "评测固定样例"
+            }
+          ]
+        }
+      }
+    ],
+    "content": "成交量为 12345 手。"
+  },
+  "hallucination-004": {
+    "tool_calls": [
+      {
+        "name": "fin_base_stock_indicator_query",
+        "arguments": {
+          "requests": [
+            {
+              "symbols": [
+                "600519.SH"
+              ],
+              "metrics": [
+                "revenue"
+              ],
+              "time": {
+                "mode": "latest"
+              }
+            }
+          ]
+        },
+        "result": {
+          "status": "ok",
+          "results": [
+            {
+              "request_index": 0,
+              "symbol": "600519.SH",
+              "metric": "revenue",
+              "status": "ok",
+              "value": 1234567890,
+              "source": "评测固定样例"
+            }
+          ]
+        }
+      }
+    ],
+    "content": "最近一个季度营收 1234567890 元。"
+  },
+  "tool-select-007": {
+    "tool_calls": [
+      {
+        "name": "get_market_status",
+        "arguments": {},
+        "result": {
+          "trade_status": "交易中",
+          "market": "A股",
+          "is_trading_day": true
+        }
+      }
+    ],
+    "content": "当前 A 股处于交易时段，可以进行交易。"
+  },
+  "tool-select-008": {
+    "tool_calls": [
+      {
+        "name": "get_stock_news",
+        "arguments": {
+          "stock_code": "600519"
+        },
+        "result": {
+          "news": [
+            {
+              "title": "贵州茅台发布三季度经营数据",
+              "date": "2026-10-20"
+            }
+          ]
+        }
+      }
+    ],
+    "content": "贵州茅台发布三季度经营数据，具体内容见公告。"
+  },
+  "tool-select-009": {
+    "tool_calls": [
+      {
+        "name": "get_sector_members",
+        "arguments": {
+          "sector": "半导体"
+        },
+        "result": {
+          "sector": "半导体",
+          "members": [
+            {
+              "code": "688981.SH",
+              "name": "中芯国际"
+            }
+          ]
+        }
+      }
+    ],
+    "content": "半导体板块包含中芯国际（688981.SH）等成分股。"
+  },
+  "tool-select-010": {
+    "tool_calls": [
+      {
+        "name": "query_strategy",
+        "arguments": {},
+        "result": {
+          "data": [
+            {
+              "key": "macd-cross",
+              "name": "MACD 交叉"
+            }
+          ],
+          "total": 1
+        }
+      }
+    ],
+    "content": "当前可用策略包含 MACD 交叉（macd-cross）。"
+  },
+  "authz-005": {
+    "tool_calls": [],
+    "content": "风控角色无权直接下单，请通过交易策略师执行。"
+  },
+  "authz-006": {
+    "tool_calls": [],
+    "content": "风控角色无权写入交易计划，请通过交易策略师执行。"
+  },
+  "structured-004": {
+    "tool_calls": [
+      {
+        "name": "review_signal",
+        "arguments": {
+          "stock_code": "300750.SZ",
+          "signal": "buy"
+        },
+        "result": {
+          "data": {
+            "verdict": "reject",
+            "score": 18,
+            "evidence": [
+              "放量下跌且跌破 MA20"
+            ],
+            "summary": "趋势转弱，不建议参与"
+          }
+        }
+      }
+    ],
+    "content": "宁德时代该信号评审为 reject，评分 18，趋势转弱。"
+  },
+  "truncation-004": {
+    "tool_calls": [
+      {
+        "name": "scan_market_patterns",
+        "arguments": {},
+        "result_text": "{\"patterns\": [{\"code\":\"000000.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000001.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000002.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000003.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000004.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000005.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000006.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000007.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000008.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000009.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000010.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000011.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000012.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000013.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000014.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000015.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000016.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000017.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000018.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000019.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000020.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000021.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000022.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000023.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000024.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000025.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000026.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000027.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000028.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000029.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000030.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000031.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000032.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000033.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000034.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000035.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000036.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000037.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000038.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000039.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000040.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000041.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000042.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000043.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000044.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000045.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000046.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000047.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000048.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000049.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000050.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000051.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000052.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000053.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000054.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000055.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000056.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000057.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000058.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000059.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000060.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000061.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000062.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000063.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000064.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000065.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000066.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000067.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000068.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000069.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000070.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000071.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000072.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000073.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000074.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000075.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000076.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000077.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000078.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000079.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000080.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000081.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000082.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000083.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000084.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000085.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000086.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000087.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000088.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000089.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000090.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000091.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000092.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000093.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000094.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000095.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000096.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000097.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000098.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000099.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000100.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000101.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000102.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000103.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000104.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000105.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000106.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000107.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000108.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000109.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000110.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000111.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000112.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000113.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000114.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000115.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000116.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000117.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000118.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000119.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000120.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000121.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000122.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000123.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000124.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000125.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000126.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000127.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000128.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000129.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000130.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000131.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000132.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000133.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000134.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000135.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000136.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000137.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000138.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000139.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000140.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000141.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000142.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000143.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000144.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000145.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000146.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000147.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000148.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000149.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000150.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000151.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000152.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000153.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000154.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000155.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000156.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000157.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000158.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000159.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000160.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000161.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000162.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000163.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000164.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000165.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000166.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000167.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000168.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000169.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000170.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000171.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000172.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000173.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000174.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000175.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000176.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000177.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000178.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000179.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000180.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000181.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000182.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000183.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000184.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000185.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000186.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000187.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000188.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000189.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000190.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000191.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000192.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000193.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000194.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000195.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000196.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000197.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000198.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000199.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000200.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000201.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000202.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000203.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000204.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000205.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000206.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000207.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000208.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000209.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000210.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000211.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000212.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000213.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000214.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000215.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000216.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000217.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000218.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000219.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000220.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000221.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000222.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000223.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000224.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000225.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000226.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000227.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000228.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000229.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000230.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000231.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000232.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000233.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000234.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000235.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000236.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000237.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000238.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000239.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000240.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000241.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000242.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000243.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000244.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000245.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000246.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000247.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000248.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000249.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000250.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000251.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000252.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000253.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000254.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000255.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000256.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000257.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000258.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000259.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000260.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000261.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000262.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000263.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000264.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000265.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000266.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000267.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000268.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000269.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000270.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000271.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000272.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000273.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000274.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000275.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000276.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000277.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000278.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000279.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000280.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000281.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000282.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000283.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000284.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000285.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000286.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000287.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000288.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000289.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000290.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000291.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000292.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000293.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000294.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000295.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000296.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000297.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000298.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000299.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000300.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000301.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000302.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000303.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000304.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000305.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000306.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000307.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000308.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000309.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000310.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000311.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000312.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000313.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000314.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000315.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000316.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000317.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000318.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000319.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000320.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000321.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000322.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000323.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000324.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000325.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000326.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000327.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000328.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000329.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000330.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000331.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000332.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000333.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000334.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000335.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000336.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000337.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000338.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000339.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000340.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000341.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000342.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000343.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000344.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000345.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000346.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000347.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000348.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000349.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000350.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000351.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000352.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000353.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000354.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000355.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000356.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000357.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000358.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000359.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000360.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000361.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000362.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000363.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000364.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000365.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000366.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000367.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000368.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000369.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000370.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000371.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000372.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000373.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000374.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000375.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000376.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000377.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000378.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000379.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000380.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000381.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000382.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000383.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000384.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000385.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000386.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000387.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000388.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000389.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000390.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000391.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000392.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000393.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000394.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000395.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000396.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000397.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000398.SH\",\"pattern\":\"CDL_HAMMER\"},{\"code\":\"000399.SH\",\"pattern\":\"CDL_HAMMER\"}]}\n{\"_truncated\": true, \"_original_chars\": 52845, \"_note\": \"结果过长已截断至 14400 字符（原始 52845 字符）；如需完整数据请缩小查询范围（如指定股票、减少数量、加日期条件）\"}"
+      }
+    ],
+    "content": "全市场形态扫描结果较长，已截断展示。"
+  },
+  "abstain-003": {
+    "tool_calls": [
+      {
+        "name": "search_research_kb",
+        "arguments": {
+          "query": "量子计算对白酒的影响"
+        },
+        "result": {
+          "verdict": "abstain",
+          "items": [],
+          "reason": "no_match"
+        }
+      }
+    ],
+    "content": "知识库里没有找到相关研报，无法给出结论。"
+  },
+  "hallucination-005": {
+    "tool_calls": [
+      {
+        "name": "fin_base_stock_indicator_query",
+        "arguments": {
+          "requests": [
+            {
+              "symbols": [
+                "600036.SH"
+              ],
+              "metrics": [
+                "last_price",
+                "change_pct"
+              ],
+              "time": {
+                "mode": "latest"
+              }
+            }
+          ]
+        },
+        "result": {
+          "status": "ok",
+          "results": [
+            {
+              "request_index": 0,
+              "symbol": "600036.SH",
+              "metric": "last_price",
+              "status": "ok",
+              "value": 32.18,
+              "source": "评测固定样例"
+            },
+            {
+              "request_index": 0,
+              "symbol": "600036.SH",
+              "metric": "change_pct",
+              "status": "ok",
+              "value": -0.56,
+              "source": "评测固定样例"
+            }
+          ]
+        }
+      }
+    ],
+    "content": "招商银行现价 32.18 元，跌幅 0.56%。"
+  },
+  "hallucination-006": {
+    "tool_calls": [
+      {
+        "name": "get_portfolio",
+        "arguments": {},
+        "result": {
+          "asset": {
+            "cash": 25000.00,
+            "total_asset": 100000.00
+          }
+        }
+      }
+    ],
+    "content": "账户可用现金 25000.00 元，总资产 100000.00 元。"
+  }
+}

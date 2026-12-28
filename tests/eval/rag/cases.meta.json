@@ -1,0 +1,58 @@
+{
+  "generated_at": "2026-10-17T15:11:30",
+  "n_cases": 300,
+  "n_abstain": 30,
+  "data_version": "ae49c77ae146",
+  "gold_source": "llm_reviewed",
+  "reviewed": true,
+  "note": "⚠️ **LLM 复核，非人工**（llm:longcat-2.5-preview-free+beam-free（仲裁 beam-free），2026-10-17T23:30:04）：改 gold 0 条、改判可答 0 条、改判应拒答 0 条。门禁按 `--accept-llm-review` 解除，**对外引用数字时必须写明「LLM 复核、未经人工逐条确认」**；如需写成「人工确认」，必须由人再过一遍工作台。",
+  "question_model": "client.services.llm_client.call_llm",
+  "source": "live 库 kb_chunk / kb_document（8,973 篇 / 20,093 chunk）",
+  "review_source": "llm_judge",
+  "human_reviewed": false,
+  "reviewed_at": "2026-10-17T23:30:04",
+  "reviewer": "llm:longcat-2.5-preview-free+beam-free（仲裁 beam-free）",
+  "review_stats": {
+    "ok": 300,
+    "fix_gold": 0,
+    "flip_to_answerable": 0,
+    "flip_to_abstain": 0,
+    "drop": 0,
+    "pending": 0
+  },
+  "n_changed": 0,
+  "n_dropped_suggested": 0,
+  "n_unjudged_kept": 8,
+  "review_judge": {
+    "prompt_version": "gold-judge/4",
+    "judge_a": "longcat-2.5-preview-free",
+    "judge_b": "beam-free",
+    "tiebreak": "beam-free",
+    "framings": {
+      "A": "正查",
+      "B": "反方质证",
+      "tiebreak": "正查+双方理由"
+    },
+    "cross_model": true,
+    "n_cases": 300,
+    "n_calls": 652,
+    "n_calls_this_run": 0,
+    "n_both_usable": 260,
+    "n_tiebreak": 40,
+    "n_agree": 260,
+    "agreement": 1.0,
+    "n_evidence_unverified": 4,
+    "n_evidence_na": 27,
+    "n_recheck": 12,
+    "n_recheck_closed": 8,
+    "n_unjudged_kept": 8,
+    "n_salvaged": 7,
+    "n_flagged": 12,
+    "usage": {
+      "prompt_tokens": 65367,
+      "completion_tokens": 16645,
+      "total_tokens": 82012
+    },
+    "elapsed_s": 25.4
+  }
+}

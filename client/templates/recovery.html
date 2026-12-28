@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>QTrader 只读恢复</title>
+  <style>
+    body { margin: 0 auto; max-width: 64rem; padding: 1.5rem; font: 1rem/1.6 system-ui, sans-serif; color: #182532; background: #f7f9fc; }
+    h1, h2 { line-height: 1.25; }
+    nav, #entries { display: flex; gap: .5rem; flex-wrap: wrap; margin-block: 1rem; }
+    button { padding: .4rem .7rem; border: 1px solid #8ea3b5; border-radius: .25rem; background: white; color: #174874; font: inherit; cursor: pointer; }
+    button:hover, button:focus-visible { outline: 2px solid #255e94; outline-offset: 1px; }
+    pre { padding: 1rem; border: 1px solid #bfccd8; background: white; white-space: pre-wrap; overflow-wrap: anywhere; }
+  </style>
+</head>
+<body>
+  <h1>QTrader 只读恢复</h1>
+  <p>在恢复后的数据库和备份文件中核对证据。此模式不启动交易计划监控、审批写入、AI 或通知。</p>
+  <nav aria-label="恢复内容">
+    <button type="button" data-view="plans">交易计划与版本</button>
+    <button type="button" data-view="approvals">审批状态</button>
+    <button type="button" data-view="sessions">聊天与轨迹</button>
+    <button type="button" data-view="evals">评测归档</button>
+  </nav>
+  <section aria-labelledby="view-title">
+    <h2 id="view-title">请选择要核对的内容</h2>
+    <div id="entries"></div>
+    <p id="status" role="status"></p>
+    <pre id="detail" hidden></pre>
+  </section>
+  <script>
+    const title = document.querySelector('#view-title')
+    const entries = document.querySelector('#entries')
+    const detail = document.querySelector('#detail')
+    const status = document.querySelector('#status')
+    const encode = encodeURIComponent
+    let requestId = 0
+
+    function link(label, handler) {
+      const button = document.createElement('button')
+      button.type = 'button'
+      button.textContent = label
+      button.onclick = handler
+      entries.append(button)
+    }
+
+    async function show(label, path, links) {
+      const current = ++requestId
+      title.textContent = label
+      entries.replaceChildren()
+      detail.hidden = true
+      detail.textContent = ''
+      status.textContent = '读取中…'
+      try {
+        const response = await fetch('/api/recovery/' + path)
+        if (!response.ok) throw new Error(`HTTP ${response.status}`)
+        const result = await response.json()
+        if (current !== requestId) return
+        links?.(result)
+        status.textContent = Array.isArray(result) && !result.length ? '备份中没有此类记录。' : ''
+        detail.textContent = JSON.stringify(result, null, 2)
+        detail.hidden = false
+      } catch (error) {
+        if (current === requestId) status.textContent = `读取失败：${error.message}`
+      }
+    }
+
+    const views = {
+      plans: rows => rows.forEach(row => link(`${row.stock_code} · 查历史版本`, () =>
+        show(`${row.stock_code} 历史版本`, `plans/${encode(row.stock_code)}/versions`))),
+      sessions: rows => rows.forEach(row => link(row.title || row.key, () =>
+        show(row.title || row.key, `sessions/${encode(row.key)}`, messages => {
+          for (const item of messages.filter(item => item.trace_id)) {
+            link(`查看轨迹 ${item.trace_id.slice(0, 8)}`, () => show('聊天轨迹', `trace/${encode(item.trace_id)}`))
+          }
+        }))),
+      evals: data => {
+        if (data.since && !data.include_hidden) {
+          link('查看全部备份归档（含看板隐藏项）', () => show('全部备份归档', 'evals?include_hidden=1', views.evals))
+        }
+        data.reports.forEach(report => link(report.label || report.report_file, () => {
+          const path = `evals/${encode(report.report_file)}`
+          show('评测试次', `${path}/trials`, trials => trials.filter(trial => trial.trace_id).forEach(trial => {
+            const label = trial.case_id && trial.trial_index != null
+              ? `${trial.case_id} · 试次 ${trial.trial_index}` : `查看轨迹 ${trial.trace_id.slice(0, 8)}`
+            link(label, () => show('归档轨迹', `${path}/trace/${encode(trial.trace_id)}`))
+          }))
+        }))
+      },
+    }
+    document.querySelectorAll('[data-view]').forEach(button => {
+      button.onclick = () => show(button.textContent, button.dataset.view, views[button.dataset.view])
+    })
+  </script>
+</body>
+</html>

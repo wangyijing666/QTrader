@@ -1,0 +1,4250 @@
+{
+  "schema": "qtrader.gold_review/1",
+  "data_version": "ae49c77ae146",
+  "cases_file": "tests/eval/rag/cases.json",
+  "review_source": "llm_judge",
+  "reviewer": "llm:longcat-2.5-preview-free+beam-free（仲裁 beam-free）",
+  "reviewed_at": "2026-10-17T23:30:04",
+  "judge": {
+    "prompt_version": "gold-judge/4",
+    "judge_a": "longcat-2.5-preview-free",
+    "judge_b": "beam-free",
+    "tiebreak": "beam-free",
+    "framings": {
+      "A": "正查",
+      "B": "反方质证",
+      "tiebreak": "正查+双方理由"
+    },
+    "cross_model": true,
+    "n_cases": 300,
+    "n_calls": 652,
+    "n_calls_this_run": 0,
+    "n_both_usable": 260,
+    "n_tiebreak": 40,
+    "n_agree": 260,
+    "agreement": 1.0,
+    "n_evidence_unverified": 4,
+    "n_evidence_na": 27,
+    "n_recheck": 12,
+    "n_recheck_closed": 8,
+    "n_unjudged_kept": 8,
+    "n_salvaged": 7,
+    "n_flagged": 12,
+    "usage": {
+      "prompt_tokens": 65367,
+      "completion_tokens": 16645,
+      "total_tokens": 82012
+    },
+    "elapsed_s": 25.4
+  },
+  "items": {
+    "rag-0257": {
+      "verdict": "ok",
+      "gold_chunk_ids": [],
+      "note": "gold明确写出2023年氨基酸销售量7.72万吨",
+      "confidence": 0.99,
+      "evidence_span": "销售量达7.72万吨，同比增长29.87%",
+      "evidence_verified": true,
+      "salvaged": false,
+      "decided_by": "agree:longcat-2.5-preview-free+beam-free",
+      "judges": {
+        "A": "ok",
+        "B": "ok"
+      }
+    },
+    "rag-0217": {
+      "verdict": "ok",
+      "gold_chunk_ids": [],
+      "note": "gold片段明确指出优化了再布线、智能纠偏等核心环节",
+      "confidence": 0.98,
+      "evidence_span": "公司WLP晶圆级封装设备在再布线、智能纠偏等核心环节持续优化",
+      "evidence_verified": true,
+      "salvaged": false,
+      "decided_by": "agree:longcat-2.5-preview-free+beam-free",
+      "judges": {
+        "A": "ok",
+        "B": "ok"
+      }
+    },
+    "rag-0260": {
+      "verdict": "ok",
+      "gold_chunk_ids": [],
+      "note": "gold片段直接给出2024年市占率33.4%",
+      "confidence": 0.98,
+      "evidence_span": "2024年市占率达到33.4%",
+      "evidence_verified": true,
+      "salvaged": false,
+      "decided_by": "tiebreak:beam-free",
+      "judges": {
+        "A": "ok",
+        "B": null
+      }
+    },
+    "rag-0248": {
+      "verdict": "ok",
+      "gold_chunk_ids": [],
+      "note": "gold 原文直接给出2023年归母净利润同比增长87.67%",
+      "confidence": 0.98,
+      "evidence_span": "归母净利润4.98亿元，同比增长87.67%",
+      "evidence_verified": true,
+      "salvaged": false,
+      "decided_by": "agree:longcat-2.5-preview-free+beam-free",
+      "judges": {
+        "A": "ok",
+        "B": "ok"
+      }
+    },
+    "rag-0035": {
+      "verdict": "ok",
+      "gold_chunk_ids": [],
+      "note": "gold片段直接给出Q3归母净利润同比增速+94.22%",
+      "confidence": 0.99,
+      "evidence_span": "归母净利润13.41亿元，同比+94.22%",
+      "evidence_verified": true,
+      "salvaged": false,
+      "decided_by": "agree:longcat-2.5-preview-free+beam-free",
+      "judges": {
+        "A": "ok",
+        "B": "ok"
+      }
+    },
+    "rag-0188": {
+      "verdict": "ok",
+      "gold_chunk_ids": [],
+      "note": "gold片段直接给出24H1归母净利润同比增速+29%",
+      "confidence": 0.99,
+      "evidence_span": "实现归母净利润0.94亿元，同比+29%",
+      "evidence_verified": true,
+      "salvaged": false,
+      "decided_by": "agree:longcat-2.5-preview-free+beam-free",
+      "judges": {
+        "A": "ok",
+        "B": "ok"
+      }
+    },
+    "rag-0247": {
+      "verdict": "ok",
+      "gold_chunk_ids": [],
+      "note": "gold 片段直接给出 2024 年营收同比 +21.8%",
+      "confidence": 0.99,
+      "evidence_span": "2024年公司实现营收13亿元，同比+21.8%",
+      "evidence_verified": true,
+      "salvaged": false,
+      "decided_by": "agree:longcat-2.5-preview-free+beam-free",
+      "judges": {
+        "A": "ok",
+        "B": "ok"
+      }
+    },
+    "rag-a017": {
+      "verdict": "ok",
+      "gold_chunk_ids": [],
+      "note": "候选均为其他股票，无002197数据",
+      "confidence": 0.95,
+      "evidence_span": "",
+      "evidence_verified": null,
+      "salvaged": false,
+      "decided_by": "tiebreak:beam-free",
+      "judges": {
+        "A": null,
+        "B": "ok"
+      }
+    },
+    "rag-0043": {
+      "verdict": "ok",
+      "gold_chunk_ids": [],
+      "note": "gold片段直接给出2023年扣非归母净利1.94亿",
+      "confidence": 0.99,
+      "evidence_span": "扣非归母净利1.94亿，实现扭亏为盈",
+      "evidence_verified": true,
+      "salvaged": false,
+      "decided_by": "agree:longcat-2.5-preview-free+beam-free",
+      "judges": {
+        "A": "ok",
+        "B": "ok"
+      }
+    },
+    "rag-0262": {
+      "verdict": "ok",
+      "gold_chunk_ids": [],
+      "note": "gold明确给出沙特项目一期产能为20GW",
+      "confidence": 0.99,
+      "evidence_span": "项目一期规划产能20GW",
+      "evidence_verified": true,
+      "salvaged": false,
+      "decided_by": "agree:longcat-2.5-preview-free+beam-free",
+      "judges": {
+        "A": "ok",
+        "B": "ok"
+      }
+    },
+    "rag-0001": {
+      "verdict": "ok",
+      "gold_chunk_ids": [],
+      "note": "gold 片段直接给出收购后具备的综合能力表述",
+      "confidence": 0.95,
+      "evidence_span": "公司将具备“研发+产品+供应链”的综合能力",
+      "evidence_verified": true,
+      "salvaged": false,
+      "decided_by": "agree:longcat-2.5-preview-free+beam-free",
+      "judges": {
+        "A": "ok",
+        "B": "ok"
+      }
+    },
+    "rag-0009": {
+      "verdict": "ok",
+      "gold_chunk_ids": [],
+      "note": "gold片段直接给出2024年营收预测4.71亿元",
+      "confidence": 0.99,
+      "evidence_span": "预计2024-2026年营业总收入分别为4.71亿元",
+      "evidence_verified": true,
+      "salvaged": false,
+      "decided_by": "agree:longcat-2.5-preview-free+beam-free",
+      "judges": {
+        "A": "ok",
+        "B": "ok"
+      }
+    },
+    "rag-a010": {
+      "verdict": "ok",
+      "gold_chunk_ids": [],
+      "note": "语料中无001223.SZ数据，拒答标注成立",
+      "confidence": 0.95,
+      "evidence_span": "",
+      "evidence_verified": null,
+      "salvaged": false,
+      "decided_by": "agree:longcat-2.5-preview-free+beam-free",
+      "judges": {
+        "A": "ok",
+        "B": "ok"
+      }
+    },
+    "rag-0211": {
+      "verdict": "ok",
+      "gold_chunk_ids": [],
+      "note": "gold片段直接给出境外毛利率31.39%",
+      "confidence": 0.99,
+      "evidence_span": "2023年境内、境外毛利率分别为25.13%、31.39%",
+      "evidence_verified": true,
+      "salvaged": false,
+      "decided_by": "agree:longcat-2.5-preview-free+beam-free",
+      "judges": {
+        "A": "ok",
+        "B": "ok"
+      }
+    },
+    "rag-0087": {
+      "verdict": "ok",
+      "gold_chunk_ids": [],
+      "note": "gold明确给出2023研发费用率提升2.5pct",
+      "confidence": 0.99,
+      "evidence_span": "研发费用率 23.9%，较上年的 21.4%提升 2.5pct",
+      "evidence_verified": true,
+      "salvaged": false,
+      "decided_by": "agree:longcat-2.5-preview-free+beam-free",
+      "judges": {
+        "A": "ok",
+        "B": "ok"
+      }
+    },
+    "rag-0115": {
+      "verdict": "ok",
+      "gold_chunk_ids": [],
+      "note": "gold片段直接给出2026Q1归母净利润同比+121.2%",
+      "confidence": 0.98,
+      "evidence_span": "归母净利润0.12亿元（同比+121.2%）",
+      "evidence_verified": true,
+      "salvaged": false,
+      "decided_by": "agree:longcat-2.5-preview-free+beam-free",
+      "judges": {
+        "A": "ok",
+        "B": "ok"
+      }
+    },
+    "rag-0105": {
+      "verdict": "ok",
+      "gold_chunk_ids": [],
+      "note": "gold片段明确给出25年目标价71.25元/股，答案可直接读出",
+      "confidence": 0.99,
+      "evidence_span": "给予公司25年40倍PE估值，对应目标价71.25元/股",
+      "evidence_verified": true,
+      "salvaged": false,
+      "decided_by": "agree:longcat-2.5-preview-free+beam-free",
+      "judges": {
+        "A": "ok",
+        "B": "ok"
+      }
+    },
+    "rag-0266": {
+      "verdict": "ok",
+      "gold_chunk_ids": [],
+      "note": "gold 片段明确给出 2025H1 营收同比增长 59.95%，答案可直接读出",
+      "confidence": 0.99,
+      "evidence_span": "2025H1，公司实现营业收入17.37亿元，同比增长59.95%",
+      "evidence_verified": true,
+      "salvaged": false,
+      "decided_by": "agree:longcat-2.5-preview-free+beam-free",
+      "judges": {
+        "A": "ok",
+        "B": "ok"
+      }
+    },
+    "rag-0228": {
+      "verdict": "ok",
+      "gold_chunk_ids": [],
+      "note": "gold片段直接给出指南名称与版本，答案可直读",
+      "confidence": 0.98,
+      "evidence_span": "已被《中国老年糖尿病指南（2024版）》列为一线用药",
+      "evidence_verified": true,
+      "salvaged": false,
+      "decided_by": "agree:longcat-2.5-preview-free+beam-free",
+      "judges": {
+        "A": "ok",
+        "B": "ok"
+      }
+    },
+    "rag-0145": {
+      "verdict": "ok",
+      "gold_chunk_ids": [],
+      "note": "gold片段明确记载天鹤DB基于openGauss内核，答案可直接读出",
+      "confidence": 0.99,
+      "evidence_span": "公司自研基于openGauss内核的数据库商业发行版天鹤DB",
+      "evidence_verified": true,
+      "salvaged": false,
+      "decided_by": "agree:longcat-2.5-preview-free+beam-free",
+      "judges": {
+        "A": "ok",
+        "B": "ok"
+      }
+    },
+    "rag-0251": {
+      "verdict": "ok",
+      "gold_chunk_ids": [],
+      "note": "gold 明确给出 2025 年预测股息率 4%",
+      "confidence": 0.99,
+      "evidence_span": "公司2025-2027年股息率或将达到4%、4.5%、4.9%",
+      "evidence_verified": true,
+      "salvaged": false,
+      "decided_by": "agree:longcat-2.5-preview-free+beam-free",
+      "judges": {
+        "A": "ok",
+        "B": "ok"
+      }
+    },
+    "rag-0209": {
+      "verdict": "ok",
+      "gold_chunk_ids": [],
+      "note": "gold片段直接给出达产后年产值25.2亿元",
+      "confidence": 0.99,
+      "evidence_span": "完全达产后生产能力预计从2120台提升至3780台，年产值从19.65亿元提升至25.2亿元",
+      "evidence_verified": true,
+      "salvaged": false,
+      "decided_by": "agree:longcat-2.5-preview-free+beam-free",
+      "judges": {
+        "A": "ok",
+        "B": "ok"
+      }
+    },
+    "rag-0234": {
+      "verdict": "ok",
+      "gold_chunk_ids": [],
+      "note": "gold明确给出2025年归母净利润1.69亿元",
+      "confidence": 0.99,
+      "evidence_span": "预计公司2025–2027年归母净利润分别为1.69/2.18/2.69亿元",
+      "evidence_verified": true,
+      "salvaged": false,
+      "decided_by": "agree:longcat-2.5-preview-free+beam-free",
+      "judges": {
+        "A": "ok",
+        "B": "ok"
+      }
+    },
+    "rag-0096": {
+      "verdict": "ok",
+      "gold_chunk_ids": [],
+      "note": "gold明示布局空间段、地面段产品打造规模化能力",
+      "confidence": 0.99,
+      "evidence_span": "航天环宇布局空间段、地面段产品，打造星载天线、地面信关站天伺馈、卫星通信等规模化能力",
+      "evidence_verified": true,
+      "salvaged": false,
+      "decided_by": "agree:longcat-2.5-preview-free+beam-free",
+      "judges": {
+        "A": "ok",
+        "B": "ok"
+      }
+    },
+    "rag-0089": {
+      "verdict": "ok",
+      "gold_chunk_ids": [],
+      "note": "gold明确记载2025年成立整椅实验室",
+      "confidence": 0.99,
+      "evidence_span": "2025年，成立整椅实验室与研发团队",
+      "evidence_verified": true,
+      "salvaged": false,
+      "decided_by": "agree:longcat-2.5-preview-free+beam-free",
+      "judges": {
+        "A": "ok",
+        "B": "ok"
+      }
+    },
+    "rag-0153": {
+      "verdict": "ok",
+      "gold_chunk_ids": [],
+      "note": "gold片段直接给出科美特净利润增长主因",
+      "confidence": 0.95,
+      "evidence_span": "净利润增加主要为斯洋国际分红2,010万所致",
+      "evidence_verified": true,
+      "salvaged": false,
+      "decided_by": "agree:longcat-2.5-preview-free+beam-free",
+      "judges": {
+        "A": "ok",
+        "B": "ok"
+      }
+    },
+    "rag-0014": {
+      "verdict": "ok",
+      "gold_chunk_ids": [],
+      "note": "gold片段直接写明2025年算力营收占比76.53%",
+      "confidence": 0.99,
+      "evidence_span": "营收占比从2023年的15.02%跃升至2025年的76.53%",
+      "evidence_verified": true,
+      "salvaged": false,
+      "decided_by": "agree:longcat-2.5-preview-free+beam-free",
+      "judges": {
+        "A": "ok",
+        "B": "ok"
+      }
+    },
+    "rag-a030": {
+      "verdict": "ok",
+      "gold_chunk_ids": [],
+      "note": "候选均非002609.SZ，语料外股票，应拒答成立",
+      "confidence": 0.95,
+      "evidence_span": "无",
+      "evidence_verified": null,
+      "salvaged": false,
+      "decided_by": "agree:longcat-2.5-preview-free+beam-free",
+      "judges": {
+        "A": "ok",
+        "B": "ok"
+      }
+    },
+    "rag-a016": {
+      "verdict": "ok",
+      "gold_chunk_ids": [],
+      "note": "候选片段均不涉及002160.SZ，无目标价及营收增速数据，应拒答成立",
+      "confidence": 0.95,
+      "evidence_span": "",
+      "evidence_verified": null,
+      "salvaged": false,
+      "decided_by": "agree:longcat-2.5-preview-free+beam-free",
+      "judges": {
+        "A": "ok",
+        "B": "ok"
+      }
+    },
+    "rag-0190": {
+      "verdict": "ok",
+      "gold_chunk_ids": [],
+      "note": "gold片段直接给出归母净利润同比降幅-69.08%",
+      "confidence": 0.99,
+      "evidence_span": "归母净利润1.28亿元（YoY-69.08%）",
+      "evidence_verified": true,
+      "salvaged": false,
+      "decided_by": "agree:longcat-2.5-preview-free+beam-free",
+      "judges": {
+        "A": "ok",
+        "B": "ok"
+      }
+    },
+    "rag-0210": {
+      "verdict": "ok",
+      "gold_chunk_ids": [],
+      "note": "gold片段直接给出智能坐便器收入15.6亿元及占营收比重20.4%",
+      "confidence": 0.98,
+      "evidence_span": "公司智能坐便器实现收入15.6亿元，同比+12.5%，占营收比重达20.4%，同比+1.9pct",
+      "evidence_verified": true,
+      "salvaged": false,
+      "decided_by": "agree:longcat-2.5-preview-free+beam-free",
+      "judges": {
+        "A": "ok",
+        "B": "ok"
+      }
+    },
+    "rag-0151": {
+      "verdict": "ok",
+      "gold_chunk_ids": [],
+      "note": "gold 片段明确给出530万吨钾肥产能，直接可答",
+      "confidence": 0.99,
+      "evidence_span": "目前，公司拥有530万吨钾肥产能，居国内首位",
+      "evidence_verified": true,
+      "salvaged": false,
+      "decided_by": "agree:longcat-2.5-preview-free+beam-free",
+      "judges": {
+        "A": "ok",
+        "B": "ok"
+      }
+    },
+    "rag-0082": {
+      "verdict": "ok",
+      "gold_chunk_ids": [],
+      "note": "gold 片段直接给出2024上半年AIGC中台营收约2500万元",
+      "confidence": 0.98,
+      "evidence_span": "AIGC中台产品及相关服务在2024年上半年营收实现约2,500万元的营收",
+      "evidence_verified": true,
+      "salvaged": false,
+      "decided_by": "agree:longcat-2.5-preview-free+beam-free",
+      "judges": {
+        "A": "ok",
+        "B": "ok"
+      }
+    },
+    "rag-0218": {
+      "verdict": "ok",
+      "gold_chunk_ids": [],
+      "note": "gold 片段直接给出募资上限 28.32 亿元",
+      "confidence": 0.99,
+      "evidence_span": "拟募资不超过 28.32 亿元（含 28.32 亿元）",
+      "evidence_verified": true,
+      "salvaged": false,
+      "decided_by": "agree:longcat-2.5-preview-free+beam-free",
+      "judges": {
+        "A": "ok",
+        "B": "ok"
+      }
+    },
+    "rag-0244": {
+      "verdict": "ok",
+      "gold_chunk_ids": [],
+      "note": "gold片段直接给出2025全年营收38.30亿元",
+      "confidence": 1.0,
+      "evidence_span": "全年营收38.30亿元/同比+50.39%",
+      "evidence_verified": true,
+      "salvaged": false,
+      "decided_by": "agree:longcat-2.5-preview-free+beam-free",
+      "judges": {
+        "A": "ok",
+        "B": "ok"
+      }
+    },
+    "rag-0069": {
+      "verdict": "ok",
+      "gold_chunk_ids": [],
+      "note": "gold片段直接给出新能源收入63.61亿元",
+      "confidence": 0.99,
+      "evidence_span": "公司新能源业务收入63.61亿元，同比大增168.39%",
+      "evidence_verified": true,
+      "salvaged": false,
+      "decided_by": "agree:longcat-2.5-preview-free+beam-free",
+      "judges": {
+        "A": "ok",
+        "B": "ok"
+      }
+    },
+    "rag-0053": {
+      "verdict": "ok",
+      "gold_chunk_ids": [],
+      "note": "gold片段直接给出精密零组件2025年收入5.95亿元",
+      "confidence": 0.99,
+      "evidence_span": "精密零组件业务2025年收入为5.95亿元，同比增长7.58%",
+      "evidence_verified": true,
+      "salvaged": false,
+      "decided_by": "agree:longcat-2.5-preview-free+beam-free",
+      "judges": {
+        "A": "ok",
+        "B": "ok"
+      }
+    },
+    "rag-0191": {
+      "verdict": "ok",
+      "gold_chunk_ids": [],
+      "note": "gold片段直接给出2024H1消费电子收入占比34.88%",
+      "confidence": 0.99,
+      "evidence_span": "来自消费电子、其他消费品、工业用品和科研院所的收入占比分别为34.88%",
+      "evidence_verified": true,
+      "salvaged": false,
+      "decided_by": "tiebreak:beam-free",
+      "judges": {
+        "A": "ok",
+        "B": null
+      }
+    },
+    "rag-0259": {
+      "verdict": "ok",
+      "gold_chunk_ids": [],
+      "note": "gold直接给出净利率同比变动-9.39个百分点",
+      "confidence": 0.99,
+      "evidence_span": "净利率分别为62.00%/26.12%，同比变动+1.04/-9.39个百分点",
+      "evidence_verified": true,
+      "salvaged": false,
+      "decided_by": "agree:longcat-2.5-preview-free+beam-free",
+      "judges": {
+        "A": "ok",
+        "B": "ok"
+      }
+    },
+    "rag-0071": {
+      "verdict": "ok",
+      "gold_chunk_ids": [],
+      "note": "gold 明确给出2025年归母净利润0.81亿元，答案可直接读出。",
+      "confidence": 0.98,
+      "evidence_span": "预计公司2025-2027年归母净利润分别为0.81/1.13/1.45亿元",
+      "evidence_verified": true,
+      "salvaged": false,
+      "decided_by": "agree:longcat-2.5-preview-free+beam-free",
+      "judges": {
+        "A": "ok",
+        "B": "ok"
+      }
+    },
+    "rag-0175": {
+      "verdict": "ok",
+      "gold_chunk_ids": [],
+      "note": "gold片段直接给出2025年归母净利润60.55亿元",
+      "confidence": 0.99,
+      "evidence_span": "实现归母净利润60.55亿元，同比增长37.24%",
+      "evidence_verified": true,
+      "salvaged": false,
+      "decided_by": "agree:longcat-2.5-preview-free+beam-free",
+      "judges": {
+        "A": "ok",
+        "B": "ok"
+      }
+    },
+    "rag-a019": {
+      "verdict": "ok",
+      "gold_chunk_ids": [],
+      "note": "候选均为其他股票研报，与002354无关",
+      "confidence": 0.85,
+      "evidence_span": "",
+      "evidence_verified": null,
+      "salvaged": false,
+      "decided_by": "agree:longcat-2.5-preview-free+beam-free",
+      "judges": {
+        "A": "ok",
+        "B": "ok"
+      }
+    },
+    "rag-0042": {
+      "verdict": "ok",
+      "gold_chunk_ids": [],
+      "note": "gold片段直接给出综合毛利率41.17%",
+      "confidence": 0.99,
+      "evidence_span": "2025年前三季度综合毛利率为41.17%",
+      "evidence_verified": true,
+      "salvaged": false,
+      "decided_by": "agree:longcat-2.5-preview-free+beam-free",
+      "judges": {
+        "A": "ok",
+        "B": "ok"
+      }
+    },
+    "rag-0267": {
+      "verdict": "ok",
+      "gold_chunk_ids": [],
+      "note": "gold 片段直接给出成立年份1994年，答案明确。",
+      "confidence": 1.0,
+      "evidence_span": "公司成立于1994年",
+      "evidence_verified": true,
+      "salvaged": false,
+      "decided_by": "agree:longcat-2.5-preview-free+beam-free",
+      "judges": {
+        "A": "ok",
+        "B": "ok"
+      }
+    },
+    "rag-0252": {
+      "verdict": "ok",
+      "gold_chunk_ids": [],
+      "note": "gold片段直接给出Q1毛利率同比+1.92pct，可答",
+      "confidence": 0.98,
+      "evidence_span": "2024Q1公司毛利率为30.43%，同比+1.92pct",
+      "evidence_verified": true,
+      "salvaged": false,
+      "decided_by": "agree:longcat-2.5-preview-free+beam-free",
+      "judges": {
+        "A": "ok",
+        "B": "ok"
+      }
+    },
+    "rag-0101": {
+      "verdict": "ok",
+      "gold_chunk_ids": [],
+      "note": "gold直接给出品牌名iBUILDING，答案明确",
+      "confidence": 0.99,
+      "evidence_span": "美的集团以iBUILDING作为品牌",
+      "evidence_verified": true,
+      "salvaged": false,
+      "decided_by": "agree:longcat-2.5-preview-free+beam-free",
+      "judges": {
+        "A": "ok",
+        "B": "ok"
+      }
+    },
+    "rag-0140": {
+      "verdict": "ok",
+      "gold_chunk_ids": [],
+      "note": "gold片段直接给出2023年家装墙面漆营收26.32亿",
+      "confidence": 0.99,
+      "evidence_span": "家装墙面漆营收从2015年的4.39亿增长至2023年的26.32亿",
+      "evidence_verified": true,
+      "salvaged": false,
+      "decided_by": "agree:longcat-2.5-preview-free+beam-free",
+      "judges": {
+        "A": "ok",
+        "B": "ok"
+      }
+    },
+    "rag-0022": {
+      "verdict": "ok",
+      "gold_chunk_ids": [],
+      "note": "gold 片段直接给出割草机器人测试阶段",
+      "confidence": 0.98,
+      "evidence_span": "目前已全面进入底盘性能调试、自动驾驶系统联调的关键测试阶段",
+      "evidence_verified": true,
+      "salvaged": false,
+      "decided_by": "agree:longcat-2.5-preview-free+beam-free",
+      "judges": {
+        "A": "ok",
+        "B": "ok"
+      }
+    },
+    "rag-0184": {
+      "verdict": "ok",
+      "gold_chunk_ids": [],
+      "note": "gold 片段直接给出2023年市占率超过60%",
+      "confidence": 0.99,
+      "evidence_span": "2023年市占率超过60%",
+      "evidence_verified": true,
+      "salvaged": false,
+      "decided_by": "agree:longcat-2.5-preview-free+beam-free",
+      "judges": {
+        "A": "ok",
+        "B": "ok"
+      }
+    },
+    "rag-0187": {
+      "verdict": "ok",
+      "gold_chunk_ids": [],
+      "note": "gold片段明确给出毛利率同比+2pct",
+      "confidence": 0.98,
+      "evidence_span": "公司上半年毛利率45.18%，同比+2pct",
+      "evidence_verified": true,
+      "salvaged": false,
+      "decided_by": "agree:longcat-2.5-preview-free+beam-free",
+      "judges": {
+        "A": "ok",
+        "B": "ok"
+      }
+    },
+    "rag-0093": {
+      "verdict": "ok",
+      "gold_chunk_ids": [],
+      "note": "gold片段直接给出Q3营收117.46亿元",
+      "confidence": 0.99,
+      "evidence_span": "2023Q3公司实现营收117.46亿元（同比+13.39%）",
+      "evidence_verified": true,
+      "salvaged": false,
+      "decided_by": "agree:longcat-2.5-preview-free+beam-free",
+      "judges": {
+        "A": "ok",
+        "B": "ok"
+      }
+    },
+    "rag-0200": {
+      "verdict": "ok",
+      "gold_chunk_ids": [],
+      "note": "gold片段直接给出Q2能源管理系统收入及同环比增速",
+      "confidence": 0.98,
+      "evidence_span": "能源管理系统收入1.7亿元，同比增长49%，环比增长13%",
+      "evidence_verified": true,
+      "salvaged": false,
+      "decided_by": "agree:longcat-2.5-preview-free+beam-free",
+      "judges": {
+        "A": "ok",
+        "B": "ok"
+      }
+    },
+    "rag-a004": {
+      "verdict": "ok",
+      "gold_chunk_ids": [],
+      "note": "候选片段均不涉及000401.SZ，无相关语料",
+      "confidence": 0.99,
+      "evidence_span": "",
+      "evidence_verified": null,
+      "salvaged": false,
+      "decided_by": "agree:longcat-2.5-preview-free+beam-free",
+      "judges": {
+        "A": "ok",
+        "B": "ok"
+      }
+    },
+    "rag-0121": {
+      "verdict": "ok",
+      "gold_chunk_ids": [],
+      "note": "gold 片段明确列出四大主要品牌，直接可答。",
+      "confidence": 0.99,
+      "evidence_span": "公司目前拥有索菲亚、司米、华鹤、米兰纳四大主要品牌",
+      "evidence_verified": true,
+      "salvaged": false,
+      "decided_by": "agree:longcat-2.5-preview-free+beam-free",
+      "judges": {
+        "A": "ok",
+        "B": "ok"
+      }
+    },
+    "rag-0230": {
+      "verdict": "ok",
+      "gold_chunk_ids": [],
+      "note": "gold 片段明确给出近 4.2 亿产值，可直接回答",
+      "confidence": 0.99,
+      "evidence_span": "预计合计将为公司带来近 4.2 亿产值",
+      "evidence_verified": true,
+      "salvaged": false,
+      "decided_by": "agree:longcat-2.5-preview-free+beam-free",
+      "judges": {
+        "A": "ok",
+        "B": "ok"
+      }
+    },
+    "rag-0031": {
+      "verdict": "ok",
+      "gold_chunk_ids": [],
+      "note": "gold直接含收入及增长率，可一步读出",
+      "confidence": 0.99,
+      "evidence_span": "上半年公司优生优育检测收入1.56亿元，较去年同期相比增长16.92%",
+      "evidence_verified": true,
+      "salvaged": false,
+      "decided_by": "agree:longcat-2.5-preview-free+beam-free",
+      "judges": {
+        "A": "ok",
+        "B": "ok"
+      }
+    },
+    "rag-0207": {
+      "verdict": "ok",
+      "gold_chunk_ids": [],
+      "note": "gold片段直接给出23年末未完成设备订单金额",
+      "confidence": 0.99,
+      "evidence_span": "截至23年末，公司未完成设备订单282.58亿元",
+      "evidence_verified": true,
+      "salvaged": false,
+      "decided_by": "agree:longcat-2.5-preview-free+beam-free",
+      "judges": {
+        "A": "ok",
+        "B": "ok"
+      }
+    },
+    "rag-0142": {
+      "verdict": "ok",
+      "gold_chunk_ids": [],
+      "note": "gold 片段直接给出 165 亿元数据",
+      "confidence": 0.99,
+      "evidence_span": "2024年我国集换卡市场规模为165亿元",
+      "evidence_verified": true,
+      "salvaged": false,
+      "decided_by": "agree:longcat-2.5-preview-free+beam-free",
+      "judges": {
+        "A": "ok",
+        "B": "ok"
+      }
+    },
+    "rag-0086": {
+      "verdict": "ok",
+      "gold_chunk_ids": [],
+      "note": "gold片段直接给出2024年归母净利润同比增速38.9%",
+      "confidence": 1.0,
+      "evidence_span": "实现归母净利润1.22亿元，同比增长38.9%",
+      "evidence_verified": true,
+      "salvaged": false,
+      "decided_by": "agree:longcat-2.5-preview-free+beam-free",
+      "judges": {
+        "A": "ok",
+        "B": "ok"
+      }
+    },
+    "rag-0179": {
+      "verdict": "ok",
+      "gold_chunk_ids": [],
+      "note": "gold片段直接给出截至9月底门店3344家",
+      "confidence": 0.99,
+      "evidence_span": "截至9月底公司拥有线下门店3344家",
+      "evidence_verified": true,
+      "salvaged": false,
+      "decided_by": "tiebreak:beam-free",
+      "judges": {
+        "A": "ok",
+        "B": null
+      }
+    },
+    "rag-a028": {
+      "verdict": "ok",
+      "gold_chunk_ids": [],
+      "note": "候选均非002585.SZ，也无目标价，维持拒答",
+      "confidence": 0.95,
+      "evidence_span": "",
+      "evidence_verified": null,
+      "salvaged": false,
+      "decided_by": "agree:longcat-2.5-preview-free+beam-free",
+      "judges": {
+        "A": "ok",
+        "B": "ok"
+      }
+    },
+    "rag-0134": {
+      "verdict": "ok",
+      "gold_chunk_ids": [],
+      "note": "gold片段直接给出2023年海外销量31.60万辆",
+      "confidence": 0.99,
+      "evidence_span": "2023年，公司海外销量31.60万辆",
+      "evidence_verified": true,
+      "salvaged": false,
+      "decided_by": "agree:longcat-2.5-preview-free+beam-free",
+      "judges": {
+        "A": "ok",
+        "B": "ok"
+      }
+    },
+    "rag-0072": {
+      "verdict": "ok",
+      "gold_chunk_ids": [],
+      "note": "gold明确给出2023年8月去库存结束、转入补库",
+      "confidence": 0.95,
+      "evidence_span": "2023年8月中国工业企业产成品存货同比增加2.4%，改变下降趋势",
+      "evidence_verified": true,
+      "salvaged": false,
+      "decided_by": "agree:longcat-2.5-preview-free+beam-free",
+      "judges": {
+        "A": "ok",
+        "B": "ok"
+      }
+    },
+    "rag-a008": {
+      "verdict": "ok",
+      "gold_chunk_ids": [],
+      "note": "候选均非000948.SZ，无相关数据",
+      "confidence": 0.98,
+      "evidence_span": "",
+      "evidence_verified": null,
+      "salvaged": false,
+      "decided_by": "tiebreak:beam-free",
+      "judges": {
+        "A": null,
+        "B": "ok"
+      }
+    },
+    "rag-0170": {
+      "verdict": "ok",
+      "gold_chunk_ids": [],
+      "note": "gold片段明确给出Q2归母净利润同比-4.2%",
+      "confidence": 0.99,
+      "evidence_span": "Q2单季度实现归母净利润3.6亿元，同比-4.2%",
+      "evidence_verified": false,
+      "salvaged": false,
+      "decided_by": "agree:longcat-2.5-preview-free+beam-free",
+      "judges": {
+        "A": "ok",
+        "B": "ok"
+      }
+    },
+    "rag-0243": {
+      "verdict": "ok",
+      "gold_chunk_ids": [],
+      "note": "gold直接给出2024归母净利润33.5亿元",
+      "confidence": 0.99,
+      "evidence_span": "归母净利润33.5亿元，同比+21.7%",
+      "evidence_verified": true,
+      "salvaged": false,
+      "decided_by": "agree:longcat-2.5-preview-free+beam-free",
+      "judges": {
+        "A": "ok",
+        "B": "ok"
+      }
+    },
+    "rag-0034": {
+      "verdict": "ok",
+      "gold_chunk_ids": [],
+      "note": "gold直接写明归母净利润4.79亿元",
+      "confidence": 0.99,
+      "evidence_span": "实现归母净利润4.79亿元",
+      "evidence_verified": true,
+      "salvaged": false,
+      "decided_by": "agree:longcat-2.5-preview-free+beam-free",
+      "judges": {
+        "A": "ok",
+        "B": "ok"
+      }
+    },
+    "rag-0120": {
+      "verdict": "ok",
+      "gold_chunk_ids": [],
+      "note": "gold片段直接给出归母净利润同比减少50%到55%",
+      "confidence": 0.99,
+      "evidence_span": "同比减少50%到55%",
+      "evidence_verified": true,
+      "salvaged": false,
+      "decided_by": "agree:longcat-2.5-preview-free+beam-free",
+      "judges": {
+        "A": "ok",
+        "B": "ok"
+      }
+    },
+    "rag-0233": {
+      "verdict": "ok",
+      "gold_chunk_ids": [],
+      "note": "gold片段直接给出36.8%，与候选片段一致",
+      "confidence": 1.0,
+      "evidence_span": "2023年公司全球动力电池市占率达到36.8%",
+      "evidence_verified": true,
+      "salvaged": false,
+      "decided_by": "agree:longcat-2.5-preview-free+beam-free",
+      "judges": {
+        "A": "ok",
+        "B": "ok"
+      }
+    },
+    "rag-a001": {
+      "verdict": "ok",
+      "gold_chunk_ids": [],
+      "note": "候选均为其他股票，无0000001.SZ任何数据",
+      "confidence": 0.95,
+      "evidence_span": "0000001.SZ 2024-09-01｜洋河股份：短期业绩承压",
+      "evidence_verified": null,
+      "salvaged": false,
+      "decided_by": "agree:longcat-2.5-preview-free+beam-free",
+      "judges": {
+        "A": "ok",
+        "B": "ok"
+      }
+    },
+    "rag-0173": {
+      "verdict": "ok",
+      "gold_chunk_ids": [],
+      "note": "gold 片段直接给出答案，事实清晰可答",
+      "confidence": 0.98,
+      "evidence_span": "2024年公司红外截止滤光片组件出货量居国内第一",
+      "evidence_verified": true,
+      "salvaged": false,
+      "decided_by": "agree:longcat-2.5-preview-free+beam-free",
+      "judges": {
+        "A": "ok",
+        "B": "ok"
+      }
+    },
+    "rag-0056": {
+      "verdict": "ok",
+      "gold_chunk_ids": [],
+      "note": "gold片段明确写明减薄机已应用于硅、碳化硅晶圆减薄",
+      "confidence": 0.98,
+      "evidence_span": "公司研发生产的减薄机已应用于硅、碳化硅晶圆的减薄工艺",
+      "evidence_verified": true,
+      "salvaged": false,
+      "decided_by": "agree:longcat-2.5-preview-free+beam-free",
+      "judges": {
+        "A": "ok",
+        "B": "ok"
+      }
+    },
+    "rag-0219": {
+      "verdict": "ok",
+      "gold_chunk_ids": [],
+      "note": "gold片段直接给出23Q3单季归母净利润0.53亿元",
+      "confidence": 0.99,
+      "evidence_span": "23Q3单季实现营业收入1557.4亿元，同比下降9.8%；归母净利润0.53亿元",
+      "evidence_verified": true,
+      "salvaged": false,
+      "decided_by": "agree:longcat-2.5-preview-free+beam-free",
+      "judges": {
+        "A": "ok",
+        "B": "ok"
+      }
+    },
+    "rag-0081": {
+      "verdict": "ok",
+      "gold_chunk_ids": [],
+      "note": "gold片段直接给出前三季度扣非归母净利润3.11亿元",
+      "confidence": 0.99,
+      "evidence_span": "扣非归母净利润3.11亿元（同比-48.62%）",
+      "evidence_verified": true,
+      "salvaged": false,
+      "decided_by": "agree:longcat-2.5-preview-free+beam-free",
+      "judges": {
+        "A": "ok",
+        "B": "ok"
+      }
+    },
+    "rag-0258": {
+      "verdict": "ok",
+      "gold_chunk_ids": [],
+      "note": "gold片段直接给出2023Q3归母净利润同比增速+28%",
+      "confidence": 0.99,
+      "evidence_span": "归母净利润0.61亿元，同比+28%，环比+29%",
+      "evidence_verified": true,
+      "salvaged": false,
+      "decided_by": "agree:longcat-2.5-preview-free+beam-free",
+      "judges": {
+        "A": "ok",
+        "B": "ok"
+      }
+    },
+    "rag-0100": {
+      "verdict": "ok",
+      "gold_chunk_ids": [],
+      "note": "gold 片段直接给出2024年归母净利10.56亿元",
+      "confidence": 0.99,
+      "evidence_span": "实现归母净利10.56亿元/+63.74%",
+      "evidence_verified": true,
+      "salvaged": false,
+      "decided_by": "agree:longcat-2.5-preview-free+beam-free",
+      "judges": {
+        "A": "ok",
+        "B": "ok"
+      }
+    },
+    "rag-0202": {
+      "verdict": "ok",
+      "gold_chunk_ids": [],
+      "note": "gold片段明确给出终裁单独税率1.24%，与候选一致",
+      "confidence": 0.99,
+      "evidence_span": "森麒麟泰国复审终裁单独税率为1.24％",
+      "evidence_verified": true,
+      "salvaged": false,
+      "decided_by": "agree:longcat-2.5-preview-free+beam-free",
+      "judges": {
+        "A": "ok",
+        "B": "ok"
+      }
+    },
+    "rag-0025": {
+      "verdict": "ok",
+      "gold_chunk_ids": [],
+      "note": "gold片段直接给出2023年归母净利润0.58亿元",
+      "confidence": 0.99,
+      "evidence_span": "归母净利润0.58亿元，同比增长167.04%",
+      "evidence_verified": true,
+      "salvaged": false,
+      "decided_by": "agree:longcat-2.5-preview-free+beam-free",
+      "judges": {
+        "A": "ok",
+        "B": "ok"
+      }
+    },
+    "rag-0018": {
+      "verdict": "ok",
+      "gold_chunk_ids": [],
+      "note": "gold片段直接给出前三季度营收61.54亿元",
+      "confidence": 0.99,
+      "evidence_span": "前三季度公司实现营业收入61.54亿元，同比+29.33%",
+      "evidence_verified": true,
+      "salvaged": false,
+      "decided_by": "agree:longcat-2.5-preview-free+beam-free",
+      "judges": {
+        "A": "ok",
+        "B": "ok"
+      }
+    },
+    "rag-0135": {
+      "verdict": "ok",
+      "gold_chunk_ids": [],
+      "note": "gold片段直接给出海外收入占比5.21%",
+      "confidence": 0.99,
+      "evidence_span": "2023年公司海外收入达4.39亿元，占比为5.21%。",
+      "evidence_verified": true,
+      "salvaged": false,
+      "decided_by": "agree:longcat-2.5-preview-free+beam-free",
+      "judges": {
+        "A": "ok",
+        "B": "ok"
+      }
+    },
+    "rag-0048": {
+      "verdict": "ok",
+      "gold_chunk_ids": [],
+      "note": "gold含明确同比增长数据，可直接回答",
+      "confidence": 0.99,
+      "evidence_span": "归母净利润2.96亿元，同比增长25.26%",
+      "evidence_verified": true,
+      "salvaged": false,
+      "decided_by": "agree:longcat-2.5-preview-free+beam-free",
+      "judges": {
+        "A": "ok",
+        "B": "ok"
+      }
+    },
+    "rag-0156": {
+      "verdict": "ok",
+      "gold_chunk_ids": [],
+      "note": "gold 片段直接载明 5 年期 EMC 服务模式",
+      "confidence": 0.99,
+      "evidence_span": "发布“5”年期EMC服务模式",
+      "evidence_verified": true,
+      "salvaged": false,
+      "decided_by": "agree:longcat-2.5-preview-free+beam-free",
+      "judges": {
+        "A": "ok",
+        "B": "ok"
+      }
+    },
+    "rag-0049": {
+      "verdict": "ok",
+      "gold_chunk_ids": [],
+      "note": "gold 明确给出 2023 年商用车内饰业务有望回升",
+      "confidence": 0.98,
+      "evidence_span": "预计 2023 年较高毛利率的商用车内饰业务有望实现回升",
+      "evidence_verified": true,
+      "salvaged": false,
+      "decided_by": "agree:longcat-2.5-preview-free+beam-free",
+      "judges": {
+        "A": "ok",
+        "B": "ok"
+      }
+    },
+    "rag-0073": {
+      "verdict": "ok",
+      "gold_chunk_ids": [],
+      "note": "gold片段直接给出2024H1刻蚀设备收入26.98亿元",
+      "confidence": 1.0,
+      "evidence_span": "2024H1，公司刻蚀设备收入26.98亿元，较上年同期增长约56.68%",
+      "evidence_verified": true,
+      "salvaged": false,
+      "decided_by": "agree:longcat-2.5-preview-free+beam-free",
+      "judges": {
+        "A": "ok",
+        "B": "ok"
+      }
+    },
+    "rag-0050": {
+      "verdict": "ok",
+      "gold_chunk_ids": [],
+      "note": "gold片段直接给出2024年归母净利润2.86亿元",
+      "confidence": 0.99,
+      "evidence_span": "归母净利润（2.86亿元，-5.57%）",
+      "evidence_verified": true,
+      "salvaged": false,
+      "decided_by": "agree:longcat-2.5-preview-free+beam-free",
+      "judges": {
+        "A": "ok",
+        "B": "ok"
+      }
+    },
+    "rag-0182": {
+      "verdict": "ok",
+      "gold_chunk_ids": [],
+      "note": "gold 含 2023 服务外包收入及增速",
+      "confidence": 0.98,
+      "evidence_span": "服务外包营业收入为34.91亿元，同比增加2.38%",
+      "evidence_verified": true,
+      "salvaged": false,
+      "decided_by": "agree:longcat-2.5-preview-free+beam-free",
+      "judges": {
+        "A": "ok",
+        "B": "ok"
+      }
+    },
+    "rag-0057": {
+      "verdict": "ok",
+      "gold_chunk_ids": [],
+      "note": "gold片段直接给出首次授予31人",
+      "confidence": 0.99,
+      "evidence_span": "首次授予对象共31人",
+      "evidence_verified": true,
+      "salvaged": false,
+      "decided_by": "agree:longcat-2.5-preview-free+beam-free",
+      "judges": {
+        "A": "ok",
+        "B": "ok"
+      }
+    },
+    "rag-0117": {
+      "verdict": "ok",
+      "gold_chunk_ids": [],
+      "note": "gold 明确给出大型门店净利率17%，可直接读出",
+      "confidence": 0.99,
+      "evidence_span": "净利率为17%/12%，大型门店投资回收期4~5年",
+      "evidence_verified": true,
+      "salvaged": false,
+      "decided_by": "agree:longcat-2.5-preview-free+beam-free",
+      "judges": {
+        "A": "ok",
+        "B": "ok"
+      }
+    },
+    "rag-0133": {
+      "verdict": "ok",
+      "gold_chunk_ids": [],
+      "note": "gold明确给出2026年归母净利润3.4亿元",
+      "confidence": 0.99,
+      "evidence_span": "归母净利润分别为3.4、7.0、10.5亿元",
+      "evidence_verified": true,
+      "salvaged": false,
+      "decided_by": "agree:longcat-2.5-preview-free+beam-free",
+      "judges": {
+        "A": "ok",
+        "B": "ok"
+      }
+    },
+    "rag-0155": {
+      "verdict": "ok",
+      "gold_chunk_ids": [],
+      "note": "gold片段明确写出12个独立家族事业部，直接回答问题",
+      "confidence": 0.99,
+      "evidence_span": "裂变成12个独立家族事业部",
+      "evidence_verified": true,
+      "salvaged": false,
+      "decided_by": "agree:longcat-2.5-preview-free+beam-free",
+      "judges": {
+        "A": "ok",
+        "B": "ok"
+      }
+    },
+    "rag-0241": {
+      "verdict": "ok",
+      "gold_chunk_ids": [],
+      "note": "gold片段直接给出营业总收入及同比增速",
+      "confidence": 0.99,
+      "evidence_span": "2025H1实现营业总收入为8.89亿元，yoy+7.23%",
+      "evidence_verified": true,
+      "salvaged": false,
+      "decided_by": "agree:longcat-2.5-preview-free+beam-free",
+      "judges": {
+        "A": "ok",
+        "B": "ok"
+      }
+    },
+    "rag-0064": {
+      "verdict": "ok",
+      "gold_chunk_ids": [],
+      "note": "gold片段直接给出Q3归母净利润25.11亿元",
+      "confidence": 1.0,
+      "evidence_span": "实现归母净利润25.11亿元，同比+226%",
+      "evidence_verified": true,
+      "salvaged": false,
+      "decided_by": "agree:longcat-2.5-preview-free+beam-free",
+      "judges": {
+        "A": "ok",
+        "B": "ok"
+      }
+    },
+    "rag-0138": {
+      "verdict": "ok",
+      "gold_chunk_ids": [],
+      "note": "gold直接给出2023年归母净利润预测",
+      "confidence": 0.99,
+      "evidence_span": "调整归母净利润预测至16.50、23.25、32.04亿元",
+      "evidence_verified": true,
+      "salvaged": false,
+      "decided_by": "agree:longcat-2.5-preview-free+beam-free",
+      "judges": {
+        "A": "ok",
+        "B": "ok"
+      }
+    },
+    "rag-0229": {
+      "verdict": "ok",
+      "gold_chunk_ids": [],
+      "note": "gold 片段直接给出实际控制人华能集团",
+      "confidence": 0.999,
+      "evidence_span": "中国华能集团有限公司（以下简称“华能集团”）为公司实际控制人",
+      "evidence_verified": true,
+      "salvaged": false,
+      "decided_by": "agree:longcat-2.5-preview-free+beam-free",
+      "judges": {
+        "A": "ok",
+        "B": "ok"
+      }
+    },
+    "rag-0178": {
+      "verdict": "ok",
+      "gold_chunk_ids": [],
+      "note": "gold 片段明确给出前三季度归母净利润同比增长 398.75%",
+      "confidence": 1.0,
+      "evidence_span": "归母净利润0.42亿元，同比增长398.75%",
+      "evidence_verified": true,
+      "salvaged": false,
+      "decided_by": "agree:longcat-2.5-preview-free+beam-free",
+      "judges": {
+        "A": "ok",
+        "B": "ok"
+      }
+    },
+    "rag-0012": {
+      "verdict": "ok",
+      "gold_chunk_ids": [],
+      "note": "gold片段直接给出营收同比增幅区间",
+      "confidence": 0.99,
+      "evidence_span": "同比增长84.98%-96.73%",
+      "evidence_verified": true,
+      "salvaged": false,
+      "decided_by": "agree:longcat-2.5-preview-free+beam-free",
+      "judges": {
+        "A": "ok",
+        "B": "ok"
+      }
+    },
+    "rag-0083": {
+      "verdict": "ok",
+      "gold_chunk_ids": [],
+      "note": "gold片段直接给出Q3毛利率40.69%",
+      "confidence": 0.99,
+      "evidence_span": "Q3单季度毛利率同比提升3.23pct至40.69%",
+      "evidence_verified": true,
+      "salvaged": false,
+      "decided_by": "agree:longcat-2.5-preview-free+beam-free",
+      "judges": {
+        "A": "ok",
+        "B": "ok"
+      }
+    },
+    "rag-0136": {
+      "verdict": "ok",
+      "gold_chunk_ids": [],
+      "note": "gold片段直接给出2023年营收35.9亿元",
+      "confidence": 0.99,
+      "evidence_span": "2023年公司实现营业收入35.9亿元，同比增长13.6%",
+      "evidence_verified": true,
+      "salvaged": false,
+      "decided_by": "agree:longcat-2.5-preview-free+beam-free",
+      "judges": {
+        "A": "ok",
+        "B": "ok"
+      }
+    },
+    "rag-0066": {
+      "verdict": "ok",
+      "gold_chunk_ids": [],
+      "note": "gold片段明确给出2023年上半年已完成建设，事实直接可读",
+      "confidence": 0.98,
+      "evidence_span": "2023年上半年，公司定增项目之一5G和服务器电源的自动化产线已经完成了建设",
+      "evidence_verified": true,
+      "salvaged": false,
+      "decided_by": "agree:longcat-2.5-preview-free+beam-free",
+      "judges": {
+        "A": "ok",
+        "B": "ok"
+      }
+    },
+    "rag-0104": {
+      "verdict": "ok",
+      "gold_chunk_ids": [],
+      "note": "gold片段直接给出2024年预计归母净利润1.27亿元",
+      "confidence": 0.99,
+      "evidence_span": "我们预计公司2024-2026年归母净利润为1.27、1.86、2.47亿元",
+      "evidence_verified": true,
+      "salvaged": false,
+      "decided_by": "tiebreak:beam-free",
+      "judges": {
+        "A": "ok",
+        "B": null
+      }
+    },
+    "rag-0183": {
+      "verdict": "ok",
+      "gold_chunk_ids": [],
+      "note": "gold明确写出Q3收入同比下降28.5%",
+      "confidence": 0.98,
+      "evidence_span": "其中Q3收入7.3亿元，同比下降28.5%",
+      "evidence_verified": true,
+      "salvaged": false,
+      "decided_by": "agree:longcat-2.5-preview-free+beam-free",
+      "judges": {
+        "A": "ok",
+        "B": "ok"
+      }
+    },
+    "rag-0154": {
+      "verdict": "ok",
+      "gold_chunk_ids": [],
+      "note": "gold 明确给出有机硅毛利率为-3.69%",
+      "confidence": 0.99,
+      "evidence_span": "有机硅系列产品收入同增6.61%至28.22亿元，销量、均价分别为31.13万吨",
+      "evidence_verified": true,
+      "salvaged": false,
+      "decided_by": "agree:longcat-2.5-preview-free+beam-free",
+      "judges": {
+        "A": "ok",
+        "B": "ok"
+      }
+    },
+    "rag-a006": {
+      "verdict": "ok",
+      "gold_chunk_ids": [],
+      "note": "000789.SZ不在语料中，候选均为其他股票，应拒答成立",
+      "confidence": 0.95,
+      "evidence_span": "无（本题被标为「应拒答」）",
+      "evidence_verified": null,
+      "salvaged": false,
+      "decided_by": "agree:longcat-2.5-preview-free+beam-free",
+      "judges": {
+        "A": "ok",
+        "B": "ok"
+      }
+    },
+    "rag-0068": {
+      "verdict": "ok",
+      "gold_chunk_ids": [],
+      "note": "gold 明确含采矿证取得时间",
+      "confidence": 0.98,
+      "evidence_span": "于2024年2月取得巴彦包勒格矿区银多金属矿《采矿许可证》",
+      "evidence_verified": true,
+      "salvaged": false,
+      "decided_by": "agree:longcat-2.5-preview-free+beam-free",
+      "judges": {
+        "A": "ok",
+        "B": "ok"
+      }
+    },
+    "rag-0208": {
+      "verdict": "ok",
+      "gold_chunk_ids": [],
+      "note": "gold片段直接给出2023年归母净利润同比增幅81.03%",
+      "confidence": 0.99,
+      "evidence_span": "归母净利润2.27亿元（+81.03%）",
+      "evidence_verified": true,
+      "salvaged": false,
+      "decided_by": "tiebreak:beam-free",
+      "judges": {
+        "A": "ok",
+        "B": null
+      }
+    },
+    "rag-0065": {
+      "verdict": "ok",
+      "gold_chunk_ids": [],
+      "note": "gold片段含前三季度归母净利润数据，直接可读",
+      "confidence": 1.0,
+      "evidence_span": "归母净利润1.28亿元（+53.2%）",
+      "evidence_verified": true,
+      "salvaged": false,
+      "decided_by": "agree:longcat-2.5-preview-free+beam-free",
+      "judges": {
+        "A": "ok",
+        "B": "ok"
+      }
+    },
+    "rag-0017": {
+      "verdict": "ok",
+      "gold_chunk_ids": [],
+      "note": "gold片段直接给出第三季度营收1.45亿元",
+      "confidence": 0.99,
+      "evidence_span": "2023年第三季度，公司实现营收1.45亿元",
+      "evidence_verified": true,
+      "salvaged": false,
+      "decided_by": "agree:longcat-2.5-preview-free+beam-free",
+      "judges": {
+        "A": "ok",
+        "B": "ok"
+      }
+    },
+    "rag-0255": {
+      "verdict": "ok",
+      "gold_chunk_ids": [],
+      "note": "gold 片段直接给出 2023 年研发费用 24.47 亿元",
+      "confidence": 0.99,
+      "evidence_span": "2023年度，公司投入研发费用24.47亿元，同比增长45%",
+      "evidence_verified": true,
+      "salvaged": false,
+      "decided_by": "agree:longcat-2.5-preview-free+beam-free",
+      "judges": {
+        "A": "ok",
+        "B": "ok"
+      }
+    },
+    "rag-0112": {
+      "verdict": "ok",
+      "gold_chunk_ids": [],
+      "note": "gold 片段直接给出 2024Q1 营收同比增速 72.3%",
+      "confidence": 0.99,
+      "evidence_span": "公司营业收入同比增长72.3%",
+      "evidence_verified": true,
+      "salvaged": false,
+      "decided_by": "agree:longcat-2.5-preview-free+beam-free",
+      "judges": {
+        "A": "ok",
+        "B": "ok"
+      }
+    },
+    "rag-0061": {
+      "verdict": "ok",
+      "gold_chunk_ids": [],
+      "note": "gold片段直接给出23-25年归母净利预测数据",
+      "confidence": 0.99,
+      "evidence_span": "预计 23-25 年实现归母净利分别为 41.04/48.94/54.79 亿元",
+      "evidence_verified": true,
+      "salvaged": false,
+      "decided_by": "agree:longcat-2.5-preview-free+beam-free",
+      "judges": {
+        "A": "ok",
+        "B": "ok"
+      }
+    },
+    "rag-0111": {
+      "verdict": "ok",
+      "gold_chunk_ids": [],
+      "note": "gold片段直接给出Q3归母净利润同比+72.7%",
+      "confidence": 0.99,
+      "evidence_span": "实现归母净利润0.8亿元，同比+72.7%",
+      "evidence_verified": true,
+      "salvaged": false,
+      "decided_by": "agree:longcat-2.5-preview-free+beam-free",
+      "judges": {
+        "A": "ok",
+        "B": "ok"
+      }
+    },
+    "rag-0172": {
+      "verdict": "ok",
+      "gold_chunk_ids": [],
+      "note": "gold片段明确列出忠州基地二期产能规划",
+      "confidence": 0.98,
+      "evidence_span": "4万吨/年三元材料和2万吨/年磷酸锰铁锂",
+      "evidence_verified": true,
+      "salvaged": false,
+      "decided_by": "tiebreak:beam-free",
+      "judges": {
+        "A": "ok",
+        "B": null
+      }
+    },
+    "rag-0062": {
+      "verdict": "ok",
+      "gold_chunk_ids": [],
+      "note": "gold片段直接给出2024年G11掩膜版全球市占率25.52%",
+      "confidence": 0.99,
+      "evidence_span": "2024年公司G11掩膜版销售收入全球市占率达25.52%",
+      "evidence_verified": true,
+      "salvaged": false,
+      "decided_by": "agree:longcat-2.5-preview-free+beam-free",
+      "judges": {
+        "A": "ok",
+        "B": "ok"
+      }
+    },
+    "rag-0256": {
+      "verdict": "ok",
+      "gold_chunk_ids": [],
+      "note": "gold片段明确含上半年归母净利润",
+      "confidence": 0.99,
+      "evidence_span": "归母净利润14.04亿元，同比+10.28%",
+      "evidence_verified": true,
+      "salvaged": false,
+      "decided_by": "agree:longcat-2.5-preview-free+beam-free",
+      "judges": {
+        "A": "ok",
+        "B": "ok"
+      }
+    },
+    "rag-0180": {
+      "verdict": "ok",
+      "gold_chunk_ids": [],
+      "note": "gold片段明确给出2024Q1营收同比增长26.27%",
+      "confidence": 0.99,
+      "evidence_span": "2024年Q1方面，营业收入36.46亿元，同比增长26.27%",
+      "evidence_verified": true,
+      "salvaged": false,
+      "decided_by": "agree:longcat-2.5-preview-free+beam-free",
+      "judges": {
+        "A": "ok",
+        "B": "ok"
+      }
+    },
+    "rag-0059": {
+      "verdict": "ok",
+      "gold_chunk_ids": [],
+      "note": "gold片段明确写出2024上半年收入同比增长1.5%",
+      "confidence": 0.99,
+      "evidence_span": "公司收入同比增长1.5%至113.7亿元",
+      "evidence_verified": true,
+      "salvaged": false,
+      "decided_by": "agree:longcat-2.5-preview-free+beam-free",
+      "judges": {
+        "A": "ok",
+        "B": "ok"
+      }
+    },
+    "rag-0054": {
+      "verdict": "ok",
+      "gold_chunk_ids": [],
+      "note": "gold直接给出习酒知交一周成交额1000余万元",
+      "confidence": 0.99,
+      "evidence_span": "习酒知交上线一周内成交额1000余万元",
+      "evidence_verified": true,
+      "salvaged": false,
+      "decided_by": "agree:longcat-2.5-preview-free+beam-free",
+      "judges": {
+        "A": "ok",
+        "B": "ok"
+      }
+    },
+    "rag-0047": {
+      "verdict": "ok",
+      "gold_chunk_ids": [],
+      "note": "gold片段明确包含海外营业收入数据",
+      "confidence": 0.98,
+      "evidence_span": "海外营业收入1.26亿元",
+      "evidence_verified": true,
+      "salvaged": false,
+      "decided_by": "agree:longcat-2.5-preview-free+beam-free",
+      "judges": {
+        "A": "ok",
+        "B": "ok"
+      }
+    },
+    "rag-0067": {
+      "verdict": "ok",
+      "gold_chunk_ids": [],
+      "note": "gold片段直接给出2023Q3归母净利润同比增速39.27%",
+      "confidence": 0.99,
+      "evidence_span": "实现归母净利润2.21亿元，同比增长39.27%",
+      "evidence_verified": true,
+      "salvaged": false,
+      "decided_by": "agree:longcat-2.5-preview-free+beam-free",
+      "judges": {
+        "A": "ok",
+        "B": "ok"
+      }
+    },
+    "rag-0109": {
+      "verdict": "ok",
+      "gold_chunk_ids": [],
+      "note": "gold片段明确给出增持金额区间3000万至5000万元",
+      "confidence": 0.99,
+      "evidence_span": "本次增持金额合计不低于人民币3,000万元且不超过人民币5,000万元",
+      "evidence_verified": true,
+      "salvaged": false,
+      "decided_by": "agree:longcat-2.5-preview-free+beam-free",
+      "judges": {
+        "A": "ok",
+        "B": "ok"
+      }
+    },
+    "rag-a022": {
+      "verdict": "ok",
+      "gold_chunk_ids": [],
+      "note": "候选均为其他股票，无002375.SZ数据",
+      "confidence": 0.98,
+      "evidence_span": "",
+      "evidence_verified": null,
+      "salvaged": false,
+      "decided_by": "tiebreak:beam-free",
+      "judges": {
+        "A": null,
+        "B": "ok"
+      }
+    },
+    "rag-0186": {
+      "verdict": "ok",
+      "gold_chunk_ids": [],
+      "note": "gold片段直接给出三年EPS预测值",
+      "confidence": 0.99,
+      "evidence_span": "预测公司2025年-2027年EPS分别为1.24元，1.43元和1.52元",
+      "evidence_verified": true,
+      "salvaged": false,
+      "decided_by": "agree:longcat-2.5-preview-free+beam-free",
+      "judges": {
+        "A": "ok",
+        "B": "ok"
+      }
+    },
+    "rag-0213": {
+      "verdict": "ok",
+      "gold_chunk_ids": [],
+      "note": "gold直接载明52度内参定位为内参品牌全国唯一核心单品",
+      "confidence": 0.97,
+      "evidence_span": "坚定打造52度内参为全国唯一核心单品",
+      "evidence_verified": true,
+      "salvaged": false,
+      "decided_by": "agree:longcat-2.5-preview-free+beam-free",
+      "judges": {
+        "A": "ok",
+        "B": "ok"
+      }
+    },
+    "rag-0028": {
+      "verdict": "ok",
+      "gold_chunk_ids": [],
+      "note": "gold片段直接给出营收同比增速14.91%",
+      "confidence": 0.99,
+      "evidence_span": "上半年公司实现营收21.65亿元，同比+14.91%",
+      "evidence_verified": true,
+      "salvaged": false,
+      "decided_by": "agree:longcat-2.5-preview-free+beam-free",
+      "judges": {
+        "A": "ok",
+        "B": "ok"
+      }
+    },
+    "rag-0132": {
+      "verdict": "ok",
+      "gold_chunk_ids": [],
+      "note": "gold直接给出2026年预测归母净利润1.38亿元",
+      "confidence": 0.99,
+      "evidence_span": "归母净利润1.38亿/1.63亿/1.93亿元",
+      "evidence_verified": true,
+      "salvaged": false,
+      "decided_by": "tiebreak:beam-free",
+      "judges": {
+        "A": null,
+        "B": "ok"
+      }
+    },
+    "rag-0205": {
+      "verdict": "ok",
+      "gold_chunk_ids": [],
+      "note": "gold片段直接给出2024年归母净利润9.70亿元",
+      "confidence": 0.99,
+      "evidence_span": "2024年实现营收（52.19亿元，-32.99%），归母净利润（9.70亿元，-63.83%）",
+      "evidence_verified": true,
+      "salvaged": false,
+      "decided_by": "agree:longcat-2.5-preview-free+beam-free",
+      "judges": {
+        "A": "ok",
+        "B": "ok"
+      }
+    },
+    "rag-0171": {
+      "verdict": "ok",
+      "gold_chunk_ids": [],
+      "note": "gold片段直接列出配套企业，事实可直接读出",
+      "confidence": 0.98,
+      "evidence_span": "其中电池热管理业务已进入宁德时代、比亚迪、远景能源、阳光电源等储能系统集成商配套体系",
+      "evidence_verified": true,
+      "salvaged": false,
+      "decided_by": "agree:longcat-2.5-preview-free+beam-free",
+      "judges": {
+        "A": "ok",
+        "B": "ok"
+      }
+    },
+    "rag-0163": {
+      "verdict": "ok",
+      "gold_chunk_ids": [],
+      "note": "gold片段直接给出3Q23营收环比增长23%",
+      "confidence": 0.99,
+      "evidence_span": "3Q23营收同比增加10%，环比增加23%",
+      "evidence_verified": true,
+      "salvaged": false,
+      "decided_by": "agree:longcat-2.5-preview-free+beam-free",
+      "judges": {
+        "A": "ok",
+        "B": "ok"
+      }
+    },
+    "rag-a003": {
+      "verdict": "ok",
+      "gold_chunk_ids": [],
+      "note": "候选均为其他股票，无000059.SZ任何信息",
+      "confidence": 0.95,
+      "evidence_span": "无（本题被标为「应拒答」）",
+      "evidence_verified": null,
+      "salvaged": false,
+      "decided_by": "agree:longcat-2.5-preview-free+beam-free",
+      "judges": {
+        "A": "ok",
+        "B": "ok"
+      }
+    },
+    "rag-0098": {
+      "verdict": "ok",
+      "gold_chunk_ids": [],
+      "note": "gold片段直接给出2023年归母净利润82亿元",
+      "confidence": 0.99,
+      "evidence_span": "实现归母净利润82亿元",
+      "evidence_verified": true,
+      "salvaged": false,
+      "decided_by": "tiebreak:beam-free",
+      "judges": {
+        "A": "ok",
+        "B": null
+      }
+    },
+    "rag-a029": {
+      "verdict": "ok",
+      "gold_chunk_ids": [],
+      "note": "候选均为其他股票，无002607数据",
+      "confidence": 0.95,
+      "evidence_span": "",
+      "evidence_verified": null,
+      "salvaged": false,
+      "decided_by": "tiebreak:beam-free",
+      "judges": {
+        "A": null,
+        "B": "ok"
+      }
+    },
+    "rag-0160": {
+      "verdict": "ok",
+      "gold_chunk_ids": [],
+      "note": "gold片段明确给出央企中国宝武集团控股",
+      "confidence": 0.99,
+      "evidence_span": "马钢股份由央企中国宝武集团控股",
+      "evidence_verified": true,
+      "salvaged": false,
+      "decided_by": "agree:longcat-2.5-preview-free+beam-free",
+      "judges": {
+        "A": "ok",
+        "B": "ok"
+      }
+    },
+    "rag-0150": {
+      "verdict": "ok",
+      "gold_chunk_ids": [],
+      "note": "gold片段盈利预测部分直接给出2025年归母净利润113.09亿元",
+      "confidence": 0.98,
+      "evidence_span": "预计2025/2026/2027年归母净利润113.09/122.22/131.52亿元",
+      "evidence_verified": true,
+      "salvaged": false,
+      "decided_by": "agree:longcat-2.5-preview-free+beam-free",
+      "judges": {
+        "A": "ok",
+        "B": "ok"
+      }
+    },
+    "rag-0103": {
+      "verdict": "ok",
+      "gold_chunk_ids": [],
+      "note": "gold直接给出2024Q1归母净利润2.2亿元",
+      "confidence": 0.95,
+      "evidence_span": "2024Q1实现营收43亿元，同比+8.5%，实现归母净利润2.2亿元，同比+163.4%",
+      "evidence_verified": true,
+      "salvaged": false,
+      "decided_by": "agree:longcat-2.5-preview-free+beam-free",
+      "judges": {
+        "A": "ok",
+        "B": "ok"
+      }
+    },
+    "rag-0194": {
+      "verdict": "ok",
+      "gold_chunk_ids": [],
+      "note": "gold片段直接给出前三季度营收同比降幅12.83%",
+      "confidence": 0.99,
+      "evidence_span": "2023年前三季度实现营收6.15亿元，同比降幅12.83%",
+      "evidence_verified": true,
+      "salvaged": false,
+      "decided_by": "agree:longcat-2.5-preview-free+beam-free",
+      "judges": {
+        "A": "ok",
+        "B": "ok"
+      }
+    },
+    "rag-0223": {
+      "verdict": "ok",
+      "gold_chunk_ids": [],
+      "note": "gold片段明确给出2026年归母净利润7.8亿元",
+      "confidence": 0.99,
+      "evidence_span": "预计公司2026-2028年归母净利润分别为7.8/8.6/9.4亿元",
+      "evidence_verified": true,
+      "salvaged": false,
+      "decided_by": "agree:longcat-2.5-preview-free+beam-free",
+      "judges": {
+        "A": "ok",
+        "B": "ok"
+      }
+    },
+    "rag-a023": {
+      "verdict": "ok",
+      "gold_chunk_ids": [],
+      "note": "候选均非002394.SZ，语料无该股数据，应拒答正确",
+      "confidence": 0.95,
+      "evidence_span": "无（本题被标为「应拒答」）",
+      "evidence_verified": null,
+      "salvaged": false,
+      "decided_by": "agree:longcat-2.5-preview-free+beam-free",
+      "judges": {
+        "A": "ok",
+        "B": "ok"
+      }
+    },
+    "rag-0164": {
+      "verdict": "ok",
+      "gold_chunk_ids": [],
+      "note": "gold 片段直接给出2023年归母净利润1.58亿元",
+      "confidence": 0.99,
+      "evidence_span": "归母净利润1.58亿元，同比-32.63%",
+      "evidence_verified": true,
+      "salvaged": false,
+      "decided_by": "agree:longcat-2.5-preview-free+beam-free",
+      "judges": {
+        "A": "ok",
+        "B": "ok"
+      }
+    },
+    "rag-0198": {
+      "verdict": "ok",
+      "gold_chunk_ids": [],
+      "note": "gold 片段直接给出智能手机收入12.49亿元",
+      "confidence": 0.99,
+      "evidence_span": "智能手机收入12.49亿元，同比增长295.46%",
+      "evidence_verified": true,
+      "salvaged": false,
+      "decided_by": "agree:longcat-2.5-preview-free+beam-free",
+      "judges": {
+        "A": "ok",
+        "B": "ok"
+      }
+    },
+    "rag-0201": {
+      "verdict": "ok",
+      "gold_chunk_ids": [],
+      "note": "gold片段直接给出24Q2归母净利润同比+10.23%",
+      "confidence": 0.99,
+      "evidence_span": "归母净利润21.47亿元，同比+10.23%",
+      "evidence_verified": true,
+      "salvaged": false,
+      "decided_by": "agree:longcat-2.5-preview-free+beam-free",
+      "judges": {
+        "A": "ok",
+        "B": "ok"
+      }
+    },
+    "rag-0005": {
+      "verdict": "ok",
+      "gold_chunk_ids": [],
+      "note": "gold片段直接给出持股比例",
+      "confidence": 0.99,
+      "evidence_span": "彤程电子持有北京科华96.3295%的股份",
+      "evidence_verified": true,
+      "salvaged": false,
+      "decided_by": "tiebreak:beam-free",
+      "judges": {
+        "A": "ok",
+        "B": null
+      }
+    },
+    "rag-0238": {
+      "verdict": "ok",
+      "gold_chunk_ids": [],
+      "note": "gold片段明确写出2026年归母净利润下调至4.9亿元",
+      "confidence": 1.0,
+      "evidence_span": "下调至4.9/6.5亿元",
+      "evidence_verified": true,
+      "salvaged": false,
+      "decided_by": "tiebreak:beam-free",
+      "judges": {
+        "A": "ok",
+        "B": null
+      }
+    },
+    "rag-0264": {
+      "verdict": "ok",
+      "gold_chunk_ids": [],
+      "note": "gold片段明确给出23Q3毛利率为53.56%。",
+      "confidence": 0.99,
+      "evidence_span": "23Q3公司的毛利率为53.56%，环比+3.31pct。",
+      "evidence_verified": true,
+      "salvaged": true,
+      "decided_by": "agree:longcat-2.5-preview-free+beam-free",
+      "judges": {
+        "A": "ok",
+        "B": "ok"
+      }
+    },
+    "rag-0052": {
+      "verdict": "ok",
+      "gold_chunk_ids": [],
+      "note": "gold片段直接给出24H1单车营收27.38万元",
+      "confidence": 0.99,
+      "evidence_span": "单车营收27.38万元，同比+1.65万元，创近十年新高",
+      "evidence_verified": true,
+      "salvaged": false,
+      "decided_by": "agree:longcat-2.5-preview-free+beam-free",
+      "judges": {
+        "A": "ok",
+        "B": "ok"
+      }
+    },
+    "rag-0143": {
+      "verdict": "ok",
+      "gold_chunk_ids": [],
+      "note": "gold明确写出1H25营收17.6亿元，直接回答问题",
+      "confidence": 0.99,
+      "evidence_span": "1H25公司实现营收17.6亿元，同比+0.3%",
+      "evidence_verified": true,
+      "salvaged": false,
+      "decided_by": "agree:longcat-2.5-preview-free+beam-free",
+      "judges": {
+        "A": "ok",
+        "B": "ok"
+      }
+    },
+    "rag-0149": {
+      "verdict": "ok",
+      "gold_chunk_ids": [],
+      "note": "gold片段直接给出2024-2026年净利润预测数据",
+      "confidence": 0.98,
+      "evidence_span": "我们预计公司2024-2026年实现净利润11.3亿元、14.6亿元和18.1亿",
+      "evidence_verified": true,
+      "salvaged": false,
+      "decided_by": "agree:longcat-2.5-preview-free+beam-free",
+      "judges": {
+        "A": "ok",
+        "B": "ok"
+      }
+    },
+    "rag-0037": {
+      "verdict": "ok",
+      "gold_chunk_ids": [],
+      "note": "gold片段直接给出2024H1归母净利润亏损区间",
+      "confidence": 0.99,
+      "evidence_span": "实现归母净利润亏损1.20亿元-1.50亿元",
+      "evidence_verified": true,
+      "salvaged": false,
+      "decided_by": "agree:longcat-2.5-preview-free+beam-free",
+      "judges": {
+        "A": "ok",
+        "B": "ok"
+      }
+    },
+    "rag-0038": {
+      "verdict": "ok",
+      "gold_chunk_ids": [],
+      "note": "gold片段明确给出目前产能870亿只",
+      "confidence": 0.98,
+      "evidence_span": "一次性手套产能从疫情前的190亿只（其中丁腈手套50亿只）扩张到目前的870亿只",
+      "evidence_verified": true,
+      "salvaged": false,
+      "decided_by": "agree:longcat-2.5-preview-free+beam-free",
+      "judges": {
+        "A": "ok",
+        "B": "ok"
+      }
+    },
+    "rag-0189": {
+      "verdict": "ok",
+      "gold_chunk_ids": [],
+      "note": "gold 片段直接写明实际控制人为党彦宝",
+      "confidence": 0.99,
+      "evidence_span": "党彦宝为公司实际控制人，直接及间接持股比例为55.58%",
+      "evidence_verified": true,
+      "salvaged": false,
+      "decided_by": "agree:longcat-2.5-preview-free+beam-free",
+      "judges": {
+        "A": "ok",
+        "B": "ok"
+      }
+    },
+    "rag-0127": {
+      "verdict": "ok",
+      "gold_chunk_ids": [],
+      "note": "gold片段明确写明数字人民币与外币结算",
+      "confidence": 1.0,
+      "evidence_span": "在海外可以直接通过恒银智能终端实现数字人民币与外币结算",
+      "evidence_verified": true,
+      "salvaged": false,
+      "decided_by": "agree:longcat-2.5-preview-free+beam-free",
+      "judges": {
+        "A": "ok",
+        "B": "ok"
+      }
+    },
+    "rag-0139": {
+      "verdict": "ok",
+      "gold_chunk_ids": [],
+      "note": "gold片段明确指出营收增长系算力业务大幅增长",
+      "confidence": 0.95,
+      "evidence_span": "主要系算力业务大幅增长",
+      "evidence_verified": true,
+      "salvaged": false,
+      "decided_by": "agree:longcat-2.5-preview-free+beam-free",
+      "judges": {
+        "A": "ok",
+        "B": "ok"
+      }
+    },
+    "rag-0004": {
+      "verdict": "ok",
+      "gold_chunk_ids": [],
+      "note": "gold片段直接包含答案",
+      "confidence": 0.99,
+      "evidence_span": "2023年上半年，公司推出了国内首款基于Arm®Cortex®-M7内核的GD32H系列超高性能微控制器",
+      "evidence_verified": true,
+      "salvaged": false,
+      "decided_by": "tiebreak:beam-free",
+      "judges": {
+        "A": "ok",
+        "B": null
+      }
+    },
+    "rag-0030": {
+      "verdict": "ok",
+      "gold_chunk_ids": [],
+      "note": "gold片段明确给出Q3归母净利润同比+138.95%",
+      "confidence": 0.99,
+      "evidence_span": "归母净利润（1.65亿元，同比+138.95%）",
+      "evidence_verified": false,
+      "salvaged": false,
+      "decided_by": "agree:longcat-2.5-preview-free+beam-free",
+      "judges": {
+        "A": "ok",
+        "B": "ok"
+      }
+    },
+    "rag-0077": {
+      "verdict": "ok",
+      "gold_chunk_ids": [],
+      "note": "gold片段直接写出原材料为PA/PPS/PEEK工程塑料，答案明确。",
+      "confidence": 1.0,
+      "evidence_span": "公司产品以PA/PPS/PEEK等工程塑料为原材料生产的注塑功能件及模具为主",
+      "evidence_verified": true,
+      "salvaged": false,
+      "decided_by": "agree:longcat-2.5-preview-free+beam-free",
+      "judges": {
+        "A": "ok",
+        "B": "ok"
+      }
+    },
+    "rag-0152": {
+      "verdict": "ok",
+      "gold_chunk_ids": [],
+      "note": "gold片段明确给出2024前三季度毛利率7.4%",
+      "confidence": 0.98,
+      "evidence_span": "毛利率为7.4%",
+      "evidence_verified": true,
+      "salvaged": false,
+      "decided_by": "agree:longcat-2.5-preview-free+beam-free",
+      "judges": {
+        "A": "ok",
+        "B": "ok"
+      }
+    },
+    "rag-0106": {
+      "verdict": "ok",
+      "gold_chunk_ids": [],
+      "note": "gold片段直接给出2023年自有品牌收入占营收比例63.44%",
+      "confidence": 1.0,
+      "evidence_span": "占公司总营收比例达到 63.44%",
+      "evidence_verified": false,
+      "salvaged": false,
+      "decided_by": "agree:longcat-2.5-preview-free+beam-free",
+      "judges": {
+        "A": "ok",
+        "B": "ok"
+      }
+    },
+    "rag-a011": {
+      "verdict": "ok",
+      "gold_chunk_ids": [],
+      "note": "问题涉及002057.SZ，候选均为其他标的，应拒答",
+      "confidence": 0.9,
+      "evidence_span": "",
+      "evidence_verified": null,
+      "salvaged": false,
+      "decided_by": "agree:longcat-2.5-preview-free+beam-free",
+      "judges": {
+        "A": "ok",
+        "B": "ok"
+      }
+    },
+    "rag-0122": {
+      "verdict": "ok",
+      "gold_chunk_ids": [],
+      "note": "gold 片段直接给出 2024Q2 营收同比增长 9.65%",
+      "confidence": 0.99,
+      "evidence_span": "2024Q2公司实现营收6.56亿元、同比增长9.65%",
+      "evidence_verified": true,
+      "salvaged": false,
+      "decided_by": "agree:longcat-2.5-preview-free+beam-free",
+      "judges": {
+        "A": "ok",
+        "B": "ok"
+      }
+    },
+    "rag-0113": {
+      "verdict": "ok",
+      "gold_chunk_ids": [],
+      "note": "gold 片段直接给出预告区间，事实清晰",
+      "confidence": 0.99,
+      "evidence_span": "预计实现归属于上市公司股东的净利润为55.0亿元至60.0亿元",
+      "evidence_verified": true,
+      "salvaged": false,
+      "decided_by": "agree:longcat-2.5-preview-free+beam-free",
+      "judges": {
+        "A": "ok",
+        "B": "ok"
+      }
+    },
+    "rag-0006": {
+      "verdict": "ok",
+      "gold_chunk_ids": [],
+      "note": "gold明确给出前三季度归母净利润11.0亿元，直接可答。",
+      "confidence": 1.0,
+      "evidence_span": "实现归母净利润11.0亿元（同比+38.8%）",
+      "evidence_verified": true,
+      "salvaged": false,
+      "decided_by": "agree:longcat-2.5-preview-free+beam-free",
+      "judges": {
+        "A": "ok",
+        "B": "ok"
+      }
+    },
+    "rag-0193": {
+      "verdict": "ok",
+      "gold_chunk_ids": [],
+      "note": "gold片段直接给出2025年归母净利润区间",
+      "confidence": 0.99,
+      "evidence_span": "归母净利润为-3300.00万至-2400.00万",
+      "evidence_verified": true,
+      "salvaged": false,
+      "decided_by": "tiebreak:beam-free",
+      "judges": {
+        "A": "ok",
+        "B": null
+      }
+    },
+    "rag-0265": {
+      "verdict": "ok",
+      "gold_chunk_ids": [],
+      "note": "gold片段直接给出归母净利润同比增速25.39%",
+      "confidence": 0.99,
+      "evidence_span": "归母净利润8.98亿元，同比增长25.39%",
+      "evidence_verified": true,
+      "salvaged": false,
+      "decided_by": "agree:longcat-2.5-preview-free+beam-free",
+      "judges": {
+        "A": "ok",
+        "B": "ok"
+      }
+    },
+    "rag-0250": {
+      "verdict": "ok",
+      "gold_chunk_ids": [],
+      "note": "gold片段直接给出2023年桶油主要成本28.83美元",
+      "confidence": 0.99,
+      "evidence_span": "桶油主要成本为28.83美元，相较于2022年下降了1.56美元",
+      "evidence_verified": true,
+      "salvaged": false,
+      "decided_by": "agree:longcat-2.5-preview-free+beam-free",
+      "judges": {
+        "A": "ok",
+        "B": "ok"
+      }
+    },
+    "rag-0090": {
+      "verdict": "ok",
+      "gold_chunk_ids": [],
+      "note": "gold片段直接给出2023年研发投入3.02亿元",
+      "confidence": 0.99,
+      "evidence_span": "研发投入3.02亿元（+58.80%）",
+      "evidence_verified": true,
+      "salvaged": false,
+      "decided_by": "agree:longcat-2.5-preview-free+beam-free",
+      "judges": {
+        "A": "ok",
+        "B": "ok"
+      }
+    },
+    "rag-0192": {
+      "verdict": "ok",
+      "gold_chunk_ids": [],
+      "note": "gold片段直接给出火电70万千瓦",
+      "confidence": 0.99,
+      "evidence_span": "在运装机157.76万千瓦，其中水电85.76万千瓦，火电70万千瓦",
+      "evidence_verified": true,
+      "salvaged": false,
+      "decided_by": "agree:longcat-2.5-preview-free+beam-free",
+      "judges": {
+        "A": "ok",
+        "B": "ok"
+      }
+    },
+    "rag-0060": {
+      "verdict": "ok",
+      "gold_chunk_ids": [],
+      "note": "gold片段直接给出75亿美元答案",
+      "confidence": 0.99,
+      "evidence_span": "公司上调23年全年资本开支至75亿美元",
+      "evidence_verified": true,
+      "salvaged": false,
+      "decided_by": "agree:longcat-2.5-preview-free+beam-free",
+      "judges": {
+        "A": "ok",
+        "B": "ok"
+      }
+    },
+    "rag-0080": {
+      "verdict": "ok",
+      "gold_chunk_ids": [],
+      "note": "gold片段直接列出三大核心产业链，事实可直读。",
+      "confidence": 1.0,
+      "evidence_span": "全系列光伏逆变器、储能电池包、以除湿机和暖通产品为代表的环境电器三大核心产业链",
+      "evidence_verified": true,
+      "salvaged": false,
+      "decided_by": "agree:longcat-2.5-preview-free+beam-free",
+      "judges": {
+        "A": "ok",
+        "B": "ok"
+      }
+    },
+    "rag-0118": {
+      "verdict": "ok",
+      "gold_chunk_ids": [],
+      "note": "gold 片段明确给出42.55%",
+      "confidence": 0.99,
+      "evidence_span": "2023年零售终端的份额提升至42.55%",
+      "evidence_verified": true,
+      "salvaged": false,
+      "decided_by": "agree:longcat-2.5-preview-free+beam-free",
+      "judges": {
+        "A": "ok",
+        "B": "ok"
+      }
+    },
+    "rag-0114": {
+      "verdict": "ok",
+      "gold_chunk_ids": [],
+      "note": "gold片段直接给出2024Q1营收1.42亿元",
+      "confidence": 0.99,
+      "evidence_span": "Q1实现营业收入1.42亿元，同比+1.40%",
+      "evidence_verified": true,
+      "salvaged": false,
+      "decided_by": "agree:longcat-2.5-preview-free+beam-free",
+      "judges": {
+        "A": "ok",
+        "B": "ok"
+      }
+    },
+    "rag-a009": {
+      "verdict": "ok",
+      "gold_chunk_ids": [],
+      "note": "候选均非001201，无相关事实",
+      "confidence": 0.95,
+      "evidence_span": "",
+      "evidence_verified": null,
+      "salvaged": false,
+      "decided_by": "tiebreak:beam-free",
+      "judges": {
+        "A": null,
+        "B": null
+      }
+    },
+    "rag-0214": {
+      "verdict": "ok",
+      "gold_chunk_ids": [],
+      "note": "gold片段直接给出2025Q3归母净利润同比+63.60%",
+      "confidence": 0.99,
+      "evidence_span": "2025Q3实现营收55.26亿元，同比+50.20%，实现归母净利润2.45亿元，同比+63.60%",
+      "evidence_verified": true,
+      "salvaged": false,
+      "decided_by": "agree:longcat-2.5-preview-free+beam-free",
+      "judges": {
+        "A": "ok",
+        "B": "ok"
+      }
+    },
+    "rag-0148": {
+      "verdict": "ok",
+      "gold_chunk_ids": [],
+      "note": "gold片段直接给出嘉士伯在华唯一运营平台",
+      "confidence": 0.99,
+      "evidence_span": "重庆啤酒是嘉士伯在华唯一运营平台",
+      "evidence_verified": true,
+      "salvaged": false,
+      "decided_by": "agree:longcat-2.5-preview-free+beam-free",
+      "judges": {
+        "A": "ok",
+        "B": "ok"
+      }
+    },
+    "rag-a005": {
+      "verdict": "ok",
+      "gold_chunk_ids": [],
+      "note": "候选均为其他股票，无000551.SZ数据，应拒答成立",
+      "confidence": 0.95,
+      "evidence_span": "预测 2023~2025 年公司将分别实现营收 5.87/7.27/8.59 亿元",
+      "evidence_verified": null,
+      "salvaged": false,
+      "decided_by": "agree:longcat-2.5-preview-free+beam-free",
+      "judges": {
+        "A": "ok",
+        "B": "ok"
+      }
+    },
+    "rag-0026": {
+      "verdict": "ok",
+      "gold_chunk_ids": [],
+      "note": "gold 明确给出3D堆叠创新架构",
+      "confidence": 0.99,
+      "evidence_span": "该芯片基于3D堆叠创新架构",
+      "evidence_verified": true,
+      "salvaged": false,
+      "decided_by": "agree:longcat-2.5-preview-free+beam-free",
+      "judges": {
+        "A": "ok",
+        "B": "ok"
+      }
+    },
+    "rag-0055": {
+      "verdict": "ok",
+      "gold_chunk_ids": [],
+      "note": "gold片段直接给出风电叶片涂料市占率约30%",
+      "confidence": 0.98,
+      "evidence_span": "公司在该领域市占率约30%左右",
+      "evidence_verified": true,
+      "salvaged": false,
+      "decided_by": "tiebreak:beam-free",
+      "judges": {
+        "A": "ok",
+        "B": null
+      }
+    },
+    "rag-0027": {
+      "verdict": "ok",
+      "gold_chunk_ids": [],
+      "note": "gold片段直接给出港股目标价8港币",
+      "confidence": 0.99,
+      "evidence_span": "港股目标价为8港币",
+      "evidence_verified": true,
+      "salvaged": false,
+      "decided_by": "tiebreak:beam-free",
+      "judges": {
+        "A": "ok",
+        "B": null
+      }
+    },
+    "rag-0237": {
+      "verdict": "ok",
+      "gold_chunk_ids": [],
+      "note": "gold 片段明确写出国六为2个传感器",
+      "confidence": 0.98,
+      "evidence_span": "进入国六阶段后，氮氧传感器增加为 2 个",
+      "evidence_verified": true,
+      "salvaged": false,
+      "decided_by": "agree:longcat-2.5-preview-free+beam-free",
+      "judges": {
+        "A": "ok",
+        "B": "ok"
+      }
+    },
+    "rag-0224": {
+      "verdict": "ok",
+      "gold_chunk_ids": [],
+      "note": "gold片段直接给出2024年检漏仪器营收占比61.4%",
+      "confidence": 0.99,
+      "evidence_span": "2024年在营收中占比达到61.4%",
+      "evidence_verified": true,
+      "salvaged": false,
+      "decided_by": "tiebreak:beam-free",
+      "judges": {
+        "A": "ok",
+        "B": null
+      }
+    },
+    "rag-0008": {
+      "verdict": "ok",
+      "gold_chunk_ids": [],
+      "note": "gold明确给出投产时间2027H1，标注成立",
+      "confidence": 1,
+      "evidence_span": "泉州投建新的固体蛋氨酸工厂年产能为15万吨，预计于2027H1投产",
+      "evidence_verified": true,
+      "salvaged": false,
+      "decided_by": "agree:longcat-2.5-preview-free+beam-free",
+      "judges": {
+        "A": "ok",
+        "B": "ok"
+      }
+    },
+    "rag-0137": {
+      "verdict": "ok",
+      "gold_chunk_ids": [],
+      "note": "gold片段明确给出2026年21倍PE",
+      "confidence": 0.98,
+      "evidence_span": "我们给予公司2026年21倍PE，对应目标价为13.02元",
+      "evidence_verified": true,
+      "salvaged": false,
+      "decided_by": "agree:longcat-2.5-preview-free+beam-free",
+      "judges": {
+        "A": "ok",
+        "B": "ok"
+      }
+    },
+    "rag-0129": {
+      "verdict": "ok",
+      "gold_chunk_ids": [],
+      "note": "gold片段明确写明26年较24年增长不低于26.5%",
+      "confidence": 0.99,
+      "evidence_span": "26年营业收入较24年增长不低于26.5%",
+      "evidence_verified": true,
+      "salvaged": false,
+      "decided_by": "agree:longcat-2.5-preview-free+beam-free",
+      "judges": {
+        "A": "ok",
+        "B": "ok"
+      }
+    },
+    "rag-0236": {
+      "verdict": "ok",
+      "gold_chunk_ids": [],
+      "note": "gold 片段明确给出2026年收入21.19亿元，可直接读出。",
+      "confidence": 0.99,
+      "evidence_span": "预测公司2026-2028年收入分别为21.19、27.66、35.37亿元",
+      "evidence_verified": true,
+      "salvaged": false,
+      "decided_by": "agree:longcat-2.5-preview-free+beam-free",
+      "judges": {
+        "A": "ok",
+        "B": "ok"
+      }
+    },
+    "rag-0157": {
+      "verdict": "ok",
+      "gold_chunk_ids": [],
+      "note": "gold片段直接给出2024年归母净利润6.3亿元",
+      "confidence": 0.99,
+      "evidence_span": "预计公司2024-2026年归母净利润分别为6.3、7.74、9.14亿元",
+      "evidence_verified": true,
+      "salvaged": false,
+      "decided_by": "agree:longcat-2.5-preview-free+beam-free",
+      "judges": {
+        "A": "ok",
+        "B": "ok"
+      }
+    },
+    "rag-0058": {
+      "verdict": "ok",
+      "gold_chunk_ids": [],
+      "note": "gold明示对标日本信越化学",
+      "confidence": 0.99,
+      "evidence_span": "直接对标日本信越化学等国际巨头。",
+      "evidence_verified": true,
+      "salvaged": false,
+      "decided_by": "agree:longcat-2.5-preview-free+beam-free",
+      "judges": {
+        "A": "ok",
+        "B": "ok"
+      }
+    },
+    "rag-0029": {
+      "verdict": "ok",
+      "gold_chunk_ids": [],
+      "note": "gold明确给出24Q2归母净利润同比+16.16%",
+      "confidence": 0.99,
+      "evidence_span": "归母净利润2.54亿元，同比+16.16%",
+      "evidence_verified": true,
+      "salvaged": false,
+      "decided_by": "agree:longcat-2.5-preview-free+beam-free",
+      "judges": {
+        "A": "ok",
+        "B": "ok"
+      }
+    },
+    "rag-0215": {
+      "verdict": "ok",
+      "gold_chunk_ids": [],
+      "note": "gold片段直接给出高信噪比设计、空间编码两项技术需求",
+      "confidence": 0.95,
+      "evidence_span": "声学领域中高信噪比设计、空间编码等技术需求将快速增长",
+      "evidence_verified": true,
+      "salvaged": false,
+      "decided_by": "agree:longcat-2.5-preview-free+beam-free",
+      "judges": {
+        "A": "ok",
+        "B": "ok"
+      }
+    },
+    "rag-0131": {
+      "verdict": "ok",
+      "gold_chunk_ids": [],
+      "note": "gold片段直接给出三个IVD方向，答案可直读",
+      "confidence": 0.99,
+      "evidence_span": "并购布局",
+      "evidence_verified": true,
+      "salvaged": true,
+      "decided_by": "agree:longcat-2.5-preview-free+beam-free",
+      "judges": {
+        "A": "ok",
+        "B": "ok"
+      }
+    },
+    "rag-0102": {
+      "verdict": "ok",
+      "gold_chunk_ids": [],
+      "note": "gold明确给出44.5%，答案可直接读出",
+      "confidence": 1.0,
+      "evidence_span": "2024年遮阳板产品全球市占率提升至44.5%",
+      "evidence_verified": true,
+      "salvaged": false,
+      "decided_by": "agree:longcat-2.5-preview-free+beam-free",
+      "judges": {
+        "A": "ok",
+        "B": "ok"
+      }
+    },
+    "rag-0116": {
+      "verdict": "ok",
+      "gold_chunk_ids": [],
+      "note": "gold明确写明拟收购21%股权，数字可直接读出",
+      "confidence": 0.98,
+      "evidence_span": "持有雪峰科技21.00%的股权",
+      "evidence_verified": true,
+      "salvaged": false,
+      "decided_by": "agree:longcat-2.5-preview-free+beam-free",
+      "judges": {
+        "A": "ok",
+        "B": "ok"
+      }
+    },
+    "rag-0212": {
+      "verdict": "ok",
+      "gold_chunk_ids": [],
+      "note": "gold片段直接列出四大产品矩阵芯片名称",
+      "confidence": 0.99,
+      "evidence_span": "构建起通用MCU、高等级安全芯片、BMS电源管理芯片、蓝牙无线射频芯片四大完整产品矩阵",
+      "evidence_verified": true,
+      "salvaged": false,
+      "decided_by": "agree:longcat-2.5-preview-free+beam-free",
+      "judges": {
+        "A": "ok",
+        "B": "ok"
+      }
+    },
+    "rag-0020": {
+      "verdict": "ok",
+      "gold_chunk_ids": [],
+      "note": "gold片段直接给出答案：接近人眼级别动态范围",
+      "confidence": 1.0,
+      "evidence_span": "单次曝光可实现接近人眼级别动态范围",
+      "evidence_verified": true,
+      "salvaged": false,
+      "decided_by": "agree:longcat-2.5-preview-free+beam-free",
+      "judges": {
+        "A": "ok",
+        "B": "ok"
+      }
+    },
+    "rag-0141": {
+      "verdict": "ok",
+      "gold_chunk_ids": [],
+      "note": "gold片段明确给出产能2000台套/年",
+      "confidence": 0.99,
+      "evidence_span": "星敏感器的批量化生产，产能达2000台套/年",
+      "evidence_verified": true,
+      "salvaged": false,
+      "decided_by": "agree:longcat-2.5-preview-free+beam-free",
+      "judges": {
+        "A": "ok",
+        "B": "ok"
+      }
+    },
+    "rag-0253": {
+      "verdict": "ok",
+      "gold_chunk_ids": [],
+      "note": "gold 片段直接给出归母净利润增速数据",
+      "confidence": 0.99,
+      "evidence_span": "实现归母净利润1.67亿元，同比增长626.15%",
+      "evidence_verified": true,
+      "salvaged": false,
+      "decided_by": "agree:longcat-2.5-preview-free+beam-free",
+      "judges": {
+        "A": "ok",
+        "B": "ok"
+      }
+    },
+    "rag-0240": {
+      "verdict": "ok",
+      "gold_chunk_ids": [],
+      "note": "gold 直接给出环比+9.09%，与问题完全对应",
+      "confidence": 0.99,
+      "evidence_span": "销量同比+24.32%，环比+9.09%",
+      "evidence_verified": true,
+      "salvaged": false,
+      "decided_by": "agree:longcat-2.5-preview-free+beam-free",
+      "judges": {
+        "A": "ok",
+        "B": "ok"
+      }
+    },
+    "rag-0013": {
+      "verdict": "ok",
+      "gold_chunk_ids": [],
+      "note": "gold明确给出2025年预计营收73.47亿元",
+      "confidence": 0.99,
+      "evidence_span": "预计公司2025-2027年营收分别为73.47、82.97、92.89亿元",
+      "evidence_verified": true,
+      "salvaged": false,
+      "decided_by": "agree:longcat-2.5-preview-free+beam-free",
+      "judges": {
+        "A": "ok",
+        "B": "ok"
+      }
+    },
+    "rag-0227": {
+      "verdict": "ok",
+      "gold_chunk_ids": [],
+      "note": "gold片段直接给出产能约3100吨/年",
+      "confidence": 0.99,
+      "evidence_span": "亨通光电光棒产能约3100吨/年",
+      "evidence_verified": true,
+      "salvaged": false,
+      "decided_by": "tiebreak:beam-free",
+      "judges": {
+        "A": null,
+        "B": "ok"
+      }
+    },
+    "rag-0128": {
+      "verdict": "ok",
+      "gold_chunk_ids": [],
+      "note": "gold片段直接给出医药业务同比-43%",
+      "confidence": 0.99,
+      "evidence_span": "医药类营收3.15亿元，YoY-43%",
+      "evidence_verified": true,
+      "salvaged": false,
+      "decided_by": "agree:longcat-2.5-preview-free+beam-free",
+      "judges": {
+        "A": "ok",
+        "B": "ok"
+      }
+    },
+    "rag-0159": {
+      "verdict": "ok",
+      "gold_chunk_ids": [],
+      "note": "gold片段直接给出尼龙66工业丝销量同比+15.38%",
+      "confidence": 0.99,
+      "evidence_span": "尼龙66工业丝产量为6.07万吨，同比+8.34%，销量为6.06万吨，同比+15.38%",
+      "evidence_verified": true,
+      "salvaged": false,
+      "decided_by": "agree:longcat-2.5-preview-free+beam-free",
+      "judges": {
+        "A": "ok",
+        "B": "ok"
+      }
+    },
+    "rag-0051": {
+      "verdict": "ok",
+      "gold_chunk_ids": [],
+      "note": "gold片段直接给出2023年轮胎产量5,863.54万条",
+      "confidence": 0.99,
+      "evidence_span": "2023年，公司轮胎产量为5,863.54万条，同比增长35.71%",
+      "evidence_verified": true,
+      "salvaged": false,
+      "decided_by": "agree:longcat-2.5-preview-free+beam-free",
+      "judges": {
+        "A": "ok",
+        "B": "ok"
+      }
+    },
+    "rag-0015": {
+      "verdict": "ok",
+      "gold_chunk_ids": [],
+      "note": "gold 片段直接给出归母净利润同比+69.9%",
+      "confidence": 0.99,
+      "evidence_span": "实现归母净利润8.4亿元，同比+69.9%",
+      "evidence_verified": true,
+      "salvaged": false,
+      "decided_by": "agree:longcat-2.5-preview-free+beam-free",
+      "judges": {
+        "A": "ok",
+        "B": "ok"
+      }
+    },
+    "rag-0039": {
+      "verdict": "ok",
+      "gold_chunk_ids": [],
+      "note": "gold片段直接写明顶立科技转板至北交所",
+      "confidence": 0.99,
+      "evidence_span": "于2024年申请转板至北交所上市",
+      "evidence_verified": true,
+      "salvaged": false,
+      "decided_by": "agree:longcat-2.5-preview-free+beam-free",
+      "judges": {
+        "A": "ok",
+        "B": "ok"
+      }
+    },
+    "rag-0125": {
+      "verdict": "ok",
+      "gold_chunk_ids": [],
+      "note": "gold片段直接给出2025年归母净利润6.59亿元",
+      "confidence": 0.99,
+      "evidence_span": "我们预计2025-2027年公司归母净利润为6.59/8.46/10.63亿元",
+      "evidence_verified": true,
+      "salvaged": false,
+      "decided_by": "agree:longcat-2.5-preview-free+beam-free",
+      "judges": {
+        "A": "ok",
+        "B": "ok"
+      }
+    },
+    "rag-0167": {
+      "verdict": "ok",
+      "gold_chunk_ids": [],
+      "note": "gold片段直接给出2024Q1预计营收13.78亿元",
+      "confidence": 0.99,
+      "evidence_span": "预计2024年一季度营收13.78亿元左右，同比增长33.12%左右",
+      "evidence_verified": true,
+      "salvaged": false,
+      "decided_by": "agree:longcat-2.5-preview-free+beam-free",
+      "judges": {
+        "A": "ok",
+        "B": "ok"
+      }
+    },
+    "rag-0024": {
+      "verdict": "ok",
+      "gold_chunk_ids": [],
+      "note": "gold 明确给出归母净利润增速",
+      "confidence": 1.0,
+      "evidence_span": "归母净利润4.33亿元，同比增长428.74%",
+      "evidence_verified": false,
+      "salvaged": false,
+      "decided_by": "agree:longcat-2.5-preview-free+beam-free",
+      "judges": {
+        "A": "ok",
+        "B": "ok"
+      }
+    },
+    "rag-0088": {
+      "verdict": "ok",
+      "gold_chunk_ids": [],
+      "note": "gold 直接给出云办公终端2024年收入5.27亿元",
+      "confidence": 0.99,
+      "evidence_span": "2024年实现收入5.27亿元，同比+62.98%",
+      "evidence_verified": true,
+      "salvaged": false,
+      "decided_by": "agree:longcat-2.5-preview-free+beam-free",
+      "judges": {
+        "A": "ok",
+        "B": "ok"
+      }
+    },
+    "rag-0046": {
+      "verdict": "ok",
+      "gold_chunk_ids": [],
+      "note": "gold片段直接载明2025年预计营收138亿，答案可直接读出。",
+      "confidence": 0.95,
+      "evidence_span": "预计公司2025至2027年，公司分别实现营业收入138亿、161亿、174亿",
+      "evidence_verified": true,
+      "salvaged": false,
+      "decided_by": "agree:longcat-2.5-preview-free+beam-free",
+      "judges": {
+        "A": "ok",
+        "B": "ok"
+      }
+    },
+    "rag-0099": {
+      "verdict": "ok",
+      "gold_chunk_ids": [],
+      "note": "gold直接给出加工费高于国内的原因",
+      "confidence": 0.98,
+      "evidence_span": "由于欧洲人工、能源和材料成本较高，欧洲市场海风单桩加工费持续上涨且远高于国内水平",
+      "evidence_verified": true,
+      "salvaged": false,
+      "decided_by": "agree:longcat-2.5-preview-free+beam-free",
+      "judges": {
+        "A": "ok",
+        "B": "ok"
+      }
+    },
+    "rag-0032": {
+      "verdict": "ok",
+      "gold_chunk_ids": [],
+      "note": "gold片段明确给出核心单品为白膜+黑膜",
+      "confidence": 0.99,
+      "evidence_span": "敷尔佳以",
+      "evidence_verified": true,
+      "salvaged": true,
+      "decided_by": "agree:longcat-2.5-preview-free+beam-free",
+      "judges": {
+        "A": "ok",
+        "B": "ok"
+      }
+    },
+    "rag-0221": {
+      "verdict": "ok",
+      "gold_chunk_ids": [],
+      "note": "Gold直接给出2023年归母净利润预计值",
+      "confidence": 0.99,
+      "evidence_span": "预计归母净利润为-1.24亿元左右",
+      "evidence_verified": true,
+      "salvaged": false,
+      "decided_by": "agree:longcat-2.5-preview-free+beam-free",
+      "judges": {
+        "A": "ok",
+        "B": "ok"
+      }
+    },
+    "rag-0023": {
+      "verdict": "ok",
+      "gold_chunk_ids": [],
+      "note": "gold片段直接给出2027年归母净利润11.53亿元，与问题完全对应。",
+      "confidence": 0.98,
+      "evidence_span": "归母净利润分别7.61/9.45/11.53亿元",
+      "evidence_verified": true,
+      "salvaged": false,
+      "decided_by": "agree:longcat-2.5-preview-free+beam-free",
+      "judges": {
+        "A": "ok",
+        "B": "ok"
+      }
+    },
+    "rag-0033": {
+      "verdict": "ok",
+      "gold_chunk_ids": [],
+      "note": "gold 片段直接给出2025年营收34.43亿元",
+      "confidence": 1.0,
+      "evidence_span": "2025年公司实现营业收入34.43亿元，同比增长0.37%",
+      "evidence_verified": true,
+      "salvaged": false,
+      "decided_by": "agree:longcat-2.5-preview-free+beam-free",
+      "judges": {
+        "A": "ok",
+        "B": "ok"
+      }
+    },
+    "rag-0242": {
+      "verdict": "ok",
+      "gold_chunk_ids": [],
+      "note": "gold直接给出2026年归母净利润20.26亿元",
+      "confidence": 0.99,
+      "evidence_span": "预计2026-2028年公司将实现归母净利润分别为20.26/21.24/35.25亿元",
+      "evidence_verified": true,
+      "salvaged": false,
+      "decided_by": "agree:longcat-2.5-preview-free+beam-free",
+      "judges": {
+        "A": "ok",
+        "B": "ok"
+      }
+    },
+    "rag-a021": {
+      "verdict": "ok",
+      "gold_chunk_ids": [],
+      "note": "候选片段均无002367.SZ信息，应拒答成立",
+      "confidence": 0.95,
+      "evidence_span": "",
+      "evidence_verified": null,
+      "salvaged": false,
+      "decided_by": "agree:longcat-2.5-preview-free+beam-free",
+      "judges": {
+        "A": "ok",
+        "B": "ok"
+      }
+    },
+    "rag-0222": {
+      "verdict": "ok",
+      "gold_chunk_ids": [],
+      "note": "gold 直接给出灵巧手使用微型滚珠丝杠",
+      "confidence": 1.0,
+      "evidence_span": "而灵巧手使用的是微型滚珠丝杠",
+      "evidence_verified": true,
+      "salvaged": false,
+      "decided_by": "agree:longcat-2.5-preview-free+beam-free",
+      "judges": {
+        "A": "ok",
+        "B": "ok"
+      }
+    },
+    "rag-a007": {
+      "verdict": "ok",
+      "gold_chunk_ids": [],
+      "note": "候选均为其他股票，无000822.SZ依据",
+      "confidence": 0.98,
+      "evidence_span": "",
+      "evidence_verified": null,
+      "salvaged": false,
+      "decided_by": "tiebreak:beam-free",
+      "judges": {
+        "A": null,
+        "B": "ok"
+      }
+    },
+    "rag-0126": {
+      "verdict": "ok",
+      "gold_chunk_ids": [],
+      "note": "gold片段直接给出Q3毛利率同比提升4.5个百分点",
+      "confidence": 0.98,
+      "evidence_span": "Q3公司毛利率为49.4%(+4.5pct)",
+      "evidence_verified": true,
+      "salvaged": false,
+      "decided_by": "agree:longcat-2.5-preview-free+beam-free",
+      "judges": {
+        "A": "ok",
+        "B": "ok"
+      }
+    },
+    "rag-0075": {
+      "verdict": "ok",
+      "gold_chunk_ids": [],
+      "note": "gold明确给出前三季度营收同比增速",
+      "confidence": 0.99,
+      "evidence_span": "2024年前三季度实现营业收入16.07亿元，同比+27.51%",
+      "evidence_verified": true,
+      "salvaged": false,
+      "decided_by": "agree:longcat-2.5-preview-free+beam-free",
+      "judges": {
+        "A": "ok",
+        "B": "ok"
+      }
+    },
+    "rag-0002": {
+      "verdict": "ok",
+      "gold_chunk_ids": [],
+      "note": "gold明确写出持有Avolon70%股权",
+      "confidence": 1.0,
+      "evidence_span": "公司持有全球领先的飞机租赁商Avolon70%的股权",
+      "evidence_verified": true,
+      "salvaged": false,
+      "decided_by": "agree:longcat-2.5-preview-free+beam-free",
+      "judges": {
+        "A": "ok",
+        "B": "ok"
+      }
+    },
+    "rag-0108": {
+      "verdict": "ok",
+      "gold_chunk_ids": [],
+      "note": "gold片段直接给出2023年生物学业务收入25.5亿元",
+      "confidence": 0.99,
+      "evidence_span": "生物学业务2023年实现收入25.5亿元",
+      "evidence_verified": true,
+      "salvaged": false,
+      "decided_by": "tiebreak:beam-free",
+      "judges": {
+        "A": "ok",
+        "B": null
+      }
+    },
+    "rag-0177": {
+      "verdict": "ok",
+      "gold_chunk_ids": [],
+      "note": "gold 片段直接给出目标价 27.20 元",
+      "confidence": 1.0,
+      "evidence_span": "目标价27.20元，首次覆盖，给予“买入”评级",
+      "evidence_verified": true,
+      "salvaged": false,
+      "decided_by": "agree:longcat-2.5-preview-free+beam-free",
+      "judges": {
+        "A": "ok",
+        "B": "ok"
+      }
+    },
+    "rag-0040": {
+      "verdict": "ok",
+      "gold_chunk_ids": [],
+      "note": "gold 片段直接给出近三年平均分红率52%，答案明确",
+      "confidence": 0.98,
+      "evidence_span": "近3年平均分红率52%（剔除21年）",
+      "evidence_verified": true,
+      "salvaged": false,
+      "decided_by": "agree:longcat-2.5-preview-free+beam-free",
+      "judges": {
+        "A": "ok",
+        "B": "ok"
+      }
+    },
+    "rag-0021": {
+      "verdict": "ok",
+      "gold_chunk_ids": [],
+      "note": "gold中直接写明首次覆盖给予买入评级",
+      "confidence": 0.99,
+      "evidence_span": "首次覆盖给予“买入”评级",
+      "evidence_verified": true,
+      "salvaged": false,
+      "decided_by": "agree:longcat-2.5-preview-free+beam-free",
+      "judges": {
+        "A": "ok",
+        "B": "ok"
+      }
+    },
+    "rag-0119": {
+      "verdict": "ok",
+      "gold_chunk_ids": [],
+      "note": "gold片段直接给出2025年归母净利润同比增长60.4%",
+      "confidence": 0.99,
+      "evidence_span": "归母净利润1.13亿元，同比增长60.4%",
+      "evidence_verified": true,
+      "salvaged": false,
+      "decided_by": "tiebreak:beam-free",
+      "judges": {
+        "A": "ok",
+        "B": null
+      }
+    },
+    "rag-0174": {
+      "verdict": "ok",
+      "gold_chunk_ids": [],
+      "note": "gold片段明确给出前三季度研发费用同比涨幅",
+      "confidence": 1.0,
+      "evidence_span": "研发费用达1.09亿元，同比上涨24.6%",
+      "evidence_verified": true,
+      "salvaged": false,
+      "decided_by": "agree:longcat-2.5-preview-free+beam-free",
+      "judges": {
+        "A": "ok",
+        "B": "ok"
+      }
+    },
+    "rag-0197": {
+      "verdict": "ok",
+      "gold_chunk_ids": [],
+      "note": "gold 明确载出2024年边框出货量34.85万吨",
+      "confidence": 0.98,
+      "evidence_span": "2024年光伏边框出货34.85万吨",
+      "evidence_verified": true,
+      "salvaged": false,
+      "decided_by": "agree:longcat-2.5-preview-free+beam-free",
+      "judges": {
+        "A": "ok",
+        "B": "ok"
+      }
+    },
+    "rag-0110": {
+      "verdict": "ok",
+      "gold_chunk_ids": [],
+      "note": "gold片段明确载明成立年份1999年",
+      "confidence": 0.98,
+      "evidence_span": "公司成立于 1999年",
+      "evidence_verified": true,
+      "salvaged": false,
+      "decided_by": "agree:longcat-2.5-preview-free+beam-free",
+      "judges": {
+        "A": "ok",
+        "B": "ok"
+      }
+    },
+    "rag-0235": {
+      "verdict": "ok",
+      "gold_chunk_ids": [],
+      "note": "gold逐字含营收同比增速12.63%",
+      "confidence": 0.99,
+      "evidence_span": "2023年前三季度公司实现营业收入16.48亿元，同比增长12.63%",
+      "evidence_verified": true,
+      "salvaged": false,
+      "decided_by": "agree:longcat-2.5-preview-free+beam-free",
+      "judges": {
+        "A": "ok",
+        "B": "ok"
+      }
+    },
+    "rag-0041": {
+      "verdict": "ok",
+      "gold_chunk_ids": [],
+      "note": "gold片段直接给出中国台湾AI业务营收增速135.07%",
+      "confidence": 0.99,
+      "evidence_span": "2024年，公司在中国台湾地区AI业务营收同比增长135.07%",
+      "evidence_verified": true,
+      "salvaged": false,
+      "decided_by": "agree:longcat-2.5-preview-free+beam-free",
+      "judges": {
+        "A": "ok",
+        "B": "ok"
+      }
+    },
+    "rag-0079": {
+      "verdict": "ok",
+      "gold_chunk_ids": [],
+      "note": "正文明确给出2023年销量2.20亿支。",
+      "confidence": 0.99,
+      "evidence_span": "销量2.20亿支，同比-29.69%",
+      "evidence_verified": true,
+      "salvaged": false,
+      "decided_by": "agree:longcat-2.5-preview-free+beam-free",
+      "judges": {
+        "A": "ok",
+        "B": "ok"
+      }
+    },
+    "rag-0076": {
+      "verdict": "ok",
+      "gold_chunk_ids": [],
+      "note": "gold片段直接给出在建VD3总产能4140吨",
+      "confidence": 0.99,
+      "evidence_span": "公司在建VD3总产能达到4140吨",
+      "evidence_verified": true,
+      "salvaged": false,
+      "decided_by": "agree:longcat-2.5-preview-free+beam-free",
+      "judges": {
+        "A": "ok",
+        "B": "ok"
+      }
+    },
+    "rag-0161": {
+      "verdict": "ok",
+      "gold_chunk_ids": [],
+      "note": "gold片段直接给出CCS累计出货量突破一亿片",
+      "confidence": 0.99,
+      "evidence_span": "核心产品CCS处于行业领先地位，累计出货量突破一亿片",
+      "evidence_verified": true,
+      "salvaged": false,
+      "decided_by": "agree:longcat-2.5-preview-free+beam-free",
+      "judges": {
+        "A": "ok",
+        "B": "ok"
+      }
+    },
+    "rag-0074": {
+      "verdict": "ok",
+      "gold_chunk_ids": [],
+      "note": "gold 片段直接给出净利润区间",
+      "confidence": 0.99,
+      "evidence_span": "2023年预计实现归母净利润7.0-8.0亿元",
+      "evidence_verified": true,
+      "salvaged": false,
+      "decided_by": "agree:longcat-2.5-preview-free+beam-free",
+      "judges": {
+        "A": "ok",
+        "B": "ok"
+      }
+    },
+    "rag-0097": {
+      "verdict": "ok",
+      "gold_chunk_ids": [],
+      "note": "gold直接写明极核电动上半年销售收入8.72亿元",
+      "confidence": 0.99,
+      "evidence_span": "公司上半年极核电动实现销量25.05万辆，销售收入8.72亿元",
+      "evidence_verified": true,
+      "salvaged": false,
+      "decided_by": "agree:longcat-2.5-preview-free+beam-free",
+      "judges": {
+        "A": "ok",
+        "B": "ok"
+      }
+    },
+    "rag-0107": {
+      "verdict": "ok",
+      "gold_chunk_ids": [],
+      "note": "gold片段明确写出现金增资130,000万元，事实直接可读",
+      "confidence": 1.0,
+      "evidence_span": "中裕科技投资以支付现金的方式对盛泰创发增资130,000万元",
+      "evidence_verified": true,
+      "salvaged": false,
+      "decided_by": "agree:longcat-2.5-preview-free+beam-free",
+      "judges": {
+        "A": "ok",
+        "B": "ok"
+      }
+    },
+    "rag-a018": {
+      "verdict": "ok",
+      "gold_chunk_ids": [],
+      "note": "候选均非002234.SZ，无该股数据",
+      "confidence": 0.95,
+      "evidence_span": "",
+      "evidence_verified": null,
+      "salvaged": false,
+      "decided_by": "agree:longcat-2.5-preview-free+beam-free",
+      "judges": {
+        "A": "ok",
+        "B": "ok"
+      }
+    },
+    "rag-0239": {
+      "verdict": "ok",
+      "gold_chunk_ids": [],
+      "note": "gold明确写出海尔卡奥斯合计持股26.83%，答案可直接读出。",
+      "confidence": 0.99,
+      "evidence_span": "获得公司26.83%股份",
+      "evidence_verified": true,
+      "salvaged": false,
+      "decided_by": "agree:longcat-2.5-preview-free+beam-free",
+      "judges": {
+        "A": "ok",
+        "B": "ok"
+      }
+    },
+    "rag-0232": {
+      "verdict": "ok",
+      "gold_chunk_ids": [],
+      "note": "gold 片段直接给出营收与归母净利润数据",
+      "confidence": 0.99,
+      "evidence_span": "2023年公司实现营收47.1亿元，同比增长14.4%；实现归母净利润4.5亿元",
+      "evidence_verified": true,
+      "salvaged": false,
+      "decided_by": "agree:longcat-2.5-preview-free+beam-free",
+      "judges": {
+        "A": "ok",
+        "B": "ok"
+      }
+    },
+    "rag-0270": {
+      "verdict": "ok",
+      "gold_chunk_ids": [],
+      "note": "gold片段直接给出2024H1归母净利润2.18亿元",
+      "confidence": 1.0,
+      "evidence_span": "实现归母净利润2.18亿元，同比增长5.29%",
+      "evidence_verified": true,
+      "salvaged": false,
+      "decided_by": "agree:longcat-2.5-preview-free+beam-free",
+      "judges": {
+        "A": "ok",
+        "B": "ok"
+      }
+    },
+    "rag-0146": {
+      "verdict": "ok",
+      "gold_chunk_ids": [],
+      "note": "gold片段明确写明董事长提议回购价格上限为297.77元/股",
+      "confidence": 0.97,
+      "evidence_span": "回购价格不超过人民币297.77元/股",
+      "evidence_verified": true,
+      "salvaged": false,
+      "decided_by": "agree:longcat-2.5-preview-free+beam-free",
+      "judges": {
+        "A": "ok",
+        "B": "ok"
+      }
+    },
+    "rag-0216": {
+      "verdict": "ok",
+      "gold_chunk_ids": [],
+      "note": "gold片段直接给出首个示范项目名称，答案明确。",
+      "confidence": 0.99,
+      "evidence_span": "首个标杆示范项目——“北京壹号词元工厂”在京点亮",
+      "evidence_verified": true,
+      "salvaged": false,
+      "decided_by": "agree:longcat-2.5-preview-free+beam-free",
+      "judges": {
+        "A": "ok",
+        "B": "ok"
+      }
+    },
+    "rag-a013": {
+      "verdict": "ok",
+      "gold_chunk_ids": [],
+      "note": "候选均为其他公司，无002123营收增速及目标价",
+      "confidence": 0.95,
+      "evidence_span": "",
+      "evidence_verified": null,
+      "salvaged": false,
+      "decided_by": "agree:longcat-2.5-preview-free+beam-free",
+      "judges": {
+        "A": "ok",
+        "B": "ok"
+      }
+    },
+    "rag-0147": {
+      "verdict": "ok",
+      "gold_chunk_ids": [],
+      "note": "gold直接给出2023年景区交通收入占比94%",
+      "confidence": 0.99,
+      "evidence_span": "2023年收入为3.05亿元，其中景区交通相关业务收入合计占比94%",
+      "evidence_verified": true,
+      "salvaged": false,
+      "decided_by": "agree:longcat-2.5-preview-free+beam-free",
+      "judges": {
+        "A": "ok",
+        "B": "ok"
+      }
+    },
+    "rag-0203": {
+      "verdict": "ok",
+      "gold_chunk_ids": [],
+      "note": "gold片段含答案37.82%，可直接读出",
+      "confidence": 1.0,
+      "evidence_span": "2024年公司预计营业收入较上年同期增长37.82%",
+      "evidence_verified": true,
+      "salvaged": false,
+      "decided_by": "agree:longcat-2.5-preview-free+beam-free",
+      "judges": {
+        "A": "ok",
+        "B": "ok"
+      }
+    },
+    "rag-0199": {
+      "verdict": "ok",
+      "gold_chunk_ids": [],
+      "note": "gold片段明确给出2025年收入占比98.81%，直接回答问题",
+      "confidence": 0.99,
+      "evidence_span": "2025年公司集装箱装卸设备业务实现收入7.95亿元",
+      "evidence_verified": true,
+      "salvaged": false,
+      "decided_by": "agree:longcat-2.5-preview-free+beam-free",
+      "judges": {
+        "A": "ok",
+        "B": "ok"
+      }
+    },
+    "rag-0036": {
+      "verdict": "ok",
+      "gold_chunk_ids": [],
+      "note": "gold含平均分红率及累计分红额，可直接读出",
+      "confidence": 0.92,
+      "evidence_span": "平均分红率达到54.45%，累计分红21.33亿元",
+      "evidence_verified": true,
+      "salvaged": false,
+      "decided_by": "agree:longcat-2.5-preview-free+beam-free",
+      "judges": {
+        "A": "ok",
+        "B": "ok"
+      }
+    },
+    "rag-0019": {
+      "verdict": "ok",
+      "gold_chunk_ids": [],
+      "note": "gold片段直接给出2023年前三季度归母净利润136亿元",
+      "confidence": 0.99,
+      "evidence_span": "归母净利润136亿元，同比-20%",
+      "evidence_verified": true,
+      "salvaged": false,
+      "decided_by": "agree:longcat-2.5-preview-free+beam-free",
+      "judges": {
+        "A": "ok",
+        "B": "ok"
+      }
+    },
+    "rag-0078": {
+      "verdict": "ok",
+      "gold_chunk_ids": [],
+      "note": "gold片段直接给出2023年底产能100亿平",
+      "confidence": 0.99,
+      "evidence_span": "我们预计到2023年底公司隔膜产能将达到100亿平",
+      "evidence_verified": true,
+      "salvaged": false,
+      "decided_by": "agree:longcat-2.5-preview-free+beam-free",
+      "judges": {
+        "A": "ok",
+        "B": "ok"
+      }
+    },
+    "rag-0220": {
+      "verdict": "ok",
+      "gold_chunk_ids": [],
+      "note": "gold片段直接给出2026Q1研发费用率",
+      "confidence": 0.99,
+      "evidence_span": "研发费用率同减7.31pct至24.23%",
+      "evidence_verified": true,
+      "salvaged": false,
+      "decided_by": "tiebreak:beam-free",
+      "judges": {
+        "A": "ok",
+        "B": null
+      }
+    },
+    "rag-0165": {
+      "verdict": "ok",
+      "gold_chunk_ids": [],
+      "note": "gold明确写营收增长21.65%",
+      "confidence": 0.99,
+      "evidence_span": "较上年同期增长21.65%",
+      "evidence_verified": true,
+      "salvaged": false,
+      "decided_by": "agree:longcat-2.5-preview-free+beam-free",
+      "judges": {
+        "A": "ok",
+        "B": "ok"
+      }
+    },
+    "rag-0206": {
+      "verdict": "ok",
+      "gold_chunk_ids": [],
+      "note": "gold片段直接给出前三季度扣非净利润同比增速20.23%",
+      "confidence": 0.99,
+      "evidence_span": "扣非净利润8.64亿元，同比+20.23%",
+      "evidence_verified": true,
+      "salvaged": false,
+      "decided_by": "agree:longcat-2.5-preview-free+beam-free",
+      "judges": {
+        "A": "ok",
+        "B": "ok"
+      }
+    },
+    "rag-0181": {
+      "verdict": "ok",
+      "gold_chunk_ids": [],
+      "note": "gold片段直接载明投产年份",
+      "confidence": 0.99,
+      "evidence_span": "公司泰国基地一期于2023年全面投产",
+      "evidence_verified": true,
+      "salvaged": false,
+      "decided_by": "agree:longcat-2.5-preview-free+beam-free",
+      "judges": {
+        "A": "ok",
+        "B": "ok"
+      }
+    },
+    "rag-a024": {
+      "verdict": "ok",
+      "gold_chunk_ids": [],
+      "note": "候选均为其他股票，无002413.SZ任何数据",
+      "confidence": 0.95,
+      "evidence_span": "无（本题被标为「应拒答」）",
+      "evidence_verified": null,
+      "salvaged": false,
+      "decided_by": "agree:longcat-2.5-preview-free+beam-free",
+      "judges": {
+        "A": "ok",
+        "B": "ok"
+      }
+    },
+    "rag-0158": {
+      "verdict": "ok",
+      "gold_chunk_ids": [],
+      "note": "gold片段直接给出2023年度分红派息率35.4%",
+      "confidence": 0.98,
+      "evidence_span": "对应分红派息率为35.4%，较去年的23.5%进一步大幅提升",
+      "evidence_verified": true,
+      "salvaged": false,
+      "decided_by": "agree:longcat-2.5-preview-free+beam-free",
+      "judges": {
+        "A": "ok",
+        "B": "ok"
+      }
+    },
+    "rag-0124": {
+      "verdict": "ok",
+      "gold_chunk_ids": [],
+      "note": "gold 片段明确给出净利润区间",
+      "confidence": 0.99,
+      "evidence_span": "预计实现净利润5.2亿~5.4亿元，YOY+55.93%~61.93%",
+      "evidence_verified": true,
+      "salvaged": false,
+      "decided_by": "agree:longcat-2.5-preview-free+beam-free",
+      "judges": {
+        "A": "ok",
+        "B": "ok"
+      }
+    },
+    "rag-0085": {
+      "verdict": "ok",
+      "gold_chunk_ids": [],
+      "note": "gold片段明确给出分销业务2025年营收同比增速33.79%",
+      "confidence": 0.95,
+      "evidence_span": "营业收入同比2024年增长33.79%",
+      "evidence_verified": true,
+      "salvaged": false,
+      "decided_by": "agree:longcat-2.5-preview-free+beam-free",
+      "judges": {
+        "A": "ok",
+        "B": "ok"
+      }
+    },
+    "rag-0195": {
+      "verdict": "ok",
+      "gold_chunk_ids": [],
+      "note": "gold片段直接给出液冷收入及占比6.93%",
+      "confidence": 0.99,
+      "evidence_span": "2026H1液冷行业收入2707.05万元，占总营收6.93%",
+      "evidence_verified": true,
+      "salvaged": false,
+      "decided_by": "agree:longcat-2.5-preview-free+beam-free",
+      "judges": {
+        "A": "ok",
+        "B": "ok"
+      }
+    },
+    "rag-0254": {
+      "verdict": "ok",
+      "gold_chunk_ids": [],
+      "note": "gold片段直接给出24Q1归母净利润同比增速35.15%",
+      "confidence": 0.99,
+      "evidence_span": "24Q1公司实现营业收入18.22亿元，同比增长36.39%，实现归母净利润2.40亿元，同比增长35.15%",
+      "evidence_verified": true,
+      "salvaged": false,
+      "decided_by": "agree:longcat-2.5-preview-free+beam-free",
+      "judges": {
+        "A": "ok",
+        "B": "ok"
+      }
+    },
+    "rag-0176": {
+      "verdict": "ok",
+      "gold_chunk_ids": [],
+      "note": "gold直接给出归母净利润同比+6.15%",
+      "confidence": 0.99,
+      "evidence_span": "归母净利润65.04/31.34亿元，同比+1.81%/+6.15%",
+      "evidence_verified": true,
+      "salvaged": false,
+      "decided_by": "agree:longcat-2.5-preview-free+beam-free",
+      "judges": {
+        "A": "ok",
+        "B": "ok"
+      }
+    },
+    "rag-0261": {
+      "verdict": "ok",
+      "gold_chunk_ids": [],
+      "note": "gold片段直接给出归母净利润增速69.51%",
+      "confidence": 0.99,
+      "evidence_span": "归母净利润0.24亿元，同比增长69.51%",
+      "evidence_verified": true,
+      "salvaged": false,
+      "decided_by": "agree:longcat-2.5-preview-free+beam-free",
+      "judges": {
+        "A": "ok",
+        "B": "ok"
+      }
+    },
+    "rag-0196": {
+      "verdict": "ok",
+      "gold_chunk_ids": [],
+      "note": "gold 片段明确给出 FY25E 毛利润 RMB42.5bn",
+      "confidence": 0.97,
+      "evidence_span": "FY25E gross profit to rise RMB3.0bn YoY to RMB42.5bn",
+      "evidence_verified": true,
+      "salvaged": false,
+      "decided_by": "agree:longcat-2.5-preview-free+beam-free",
+      "judges": {
+        "A": "ok",
+        "B": "ok"
+      }
+    },
+    "rag-0166": {
+      "verdict": "ok",
+      "gold_chunk_ids": [],
+      "note": "gold直接给出611的II期临床与国内第一梯队进度",
+      "confidence": 0.98,
+      "evidence_span": "II期临床研究效果显著，研发进度处于国内第一梯队。",
+      "evidence_verified": true,
+      "salvaged": false,
+      "decided_by": "tiebreak:beam-free",
+      "judges": {
+        "A": "ok",
+        "B": null
+      }
+    },
+    "rag-0185": {
+      "verdict": "ok",
+      "gold_chunk_ids": [],
+      "note": "gold片段直接给出2024年预计归母净利润64.2亿元",
+      "confidence": 0.99,
+      "evidence_span": "预计公司2024-2026年归母净利润为64.2、81.7、100.4亿元",
+      "evidence_verified": true,
+      "salvaged": false,
+      "decided_by": "tiebreak:beam-free",
+      "judges": {
+        "A": "ok",
+        "B": null
+      }
+    },
+    "rag-0044": {
+      "verdict": "ok",
+      "gold_chunk_ids": [],
+      "note": "gold明确载明530万吨钾肥产能，可直接回答",
+      "confidence": 0.99,
+      "evidence_span": "目前，公司拥有530万吨钾肥产能，居国内首位",
+      "evidence_verified": true,
+      "salvaged": false,
+      "decided_by": "agree:longcat-2.5-preview-free+beam-free",
+      "judges": {
+        "A": "ok",
+        "B": "ok"
+      }
+    },
+    "rag-0007": {
+      "verdict": "ok",
+      "gold_chunk_ids": [],
+      "note": "gold片段直接给出同比提升4.88pct",
+      "confidence": 0.99,
+      "evidence_span": "公司Q3营业利润率实现12.21%，同比+4.88pct",
+      "evidence_verified": true,
+      "salvaged": false,
+      "decided_by": "agree:longcat-2.5-preview-free+beam-free",
+      "judges": {
+        "A": "ok",
+        "B": "ok"
+      }
+    },
+    "rag-a020": {
+      "verdict": "ok",
+      "gold_chunk_ids": [],
+      "note": "候选均非002354.SZ，语料外股票拒答标注正确",
+      "confidence": 0.95,
+      "evidence_span": "无（本题被标为「应拒答」）",
+      "evidence_verified": null,
+      "salvaged": false,
+      "decided_by": "agree:longcat-2.5-preview-free+beam-free",
+      "judges": {
+        "A": "ok",
+        "B": "ok"
+      }
+    },
+    "rag-0168": {
+      "verdict": "ok",
+      "gold_chunk_ids": [],
+      "note": "gold片段明确给出Q3归母净利润环比增速68.6%，事实直接可读。",
+      "confidence": 0.99,
+      "evidence_span": "实现归母净利润0.63亿元，同比增长14.3%，环比增长68.6%。",
+      "evidence_verified": true,
+      "salvaged": false,
+      "decided_by": "agree:longcat-2.5-preview-free+beam-free",
+      "judges": {
+        "A": "ok",
+        "B": "ok"
+      }
+    },
+    "rag-0003": {
+      "verdict": "ok",
+      "gold_chunk_ids": [],
+      "note": "gold片段明确给出2026年归母净利润31.78亿元",
+      "confidence": 0.99,
+      "evidence_span": "归母净利润分别31.78/40.27/48.76亿元",
+      "evidence_verified": true,
+      "salvaged": false,
+      "decided_by": "agree:longcat-2.5-preview-free+beam-free",
+      "judges": {
+        "A": "ok",
+        "B": "ok"
+      }
+    },
+    "rag-0070": {
+      "verdict": "ok",
+      "gold_chunk_ids": [],
+      "note": "gold明确写明新任总裁长期负责投行业务",
+      "confidence": 0.98,
+      "evidence_span": "王晟曾在中金公司负责投行业务20余年",
+      "evidence_verified": true,
+      "salvaged": false,
+      "decided_by": "tiebreak:beam-free",
+      "judges": {
+        "A": "ok",
+        "B": null
+      }
+    },
+    "rag-0231": {
+      "verdict": "ok",
+      "gold_chunk_ids": [],
+      "note": "gold片段明确给出2025年投产，答案可直接读出",
+      "confidence": 0.98,
+      "evidence_span": "与SK合资的年产4万吨EAA项目预计将在2024年底建成，预计2025年投产",
+      "evidence_verified": true,
+      "salvaged": false,
+      "decided_by": "agree:longcat-2.5-preview-free+beam-free",
+      "judges": {
+        "A": "ok",
+        "B": "ok"
+      }
+    },
+    "rag-0162": {
+      "verdict": "ok",
+      "gold_chunk_ids": [],
+      "note": "gold片段直接给出归母净利润同比+43.35%",
+      "confidence": 0.99,
+      "evidence_span": "实现归母净利润5.06亿元，同比+43.35%",
+      "evidence_verified": true,
+      "salvaged": false,
+      "decided_by": "agree:longcat-2.5-preview-free+beam-free",
+      "judges": {
+        "A": "ok",
+        "B": "ok"
+      }
+    },
+    "rag-0130": {
+      "verdict": "ok",
+      "gold_chunk_ids": [],
+      "note": "gold片段直接给出清洗业务2022年营收占比52.98%",
+      "confidence": 0.99,
+      "evidence_span": "2022年营收占比分别为52.98%和36.34%",
+      "evidence_verified": true,
+      "salvaged": false,
+      "decided_by": "agree:longcat-2.5-preview-free+beam-free",
+      "judges": {
+        "A": "ok",
+        "B": "ok"
+      }
+    },
+    "rag-0084": {
+      "verdict": "ok",
+      "gold_chunk_ids": [],
+      "note": "gold片段直接给出2024H1归母净利润4.73亿元",
+      "confidence": 0.99,
+      "evidence_span": "实现归母净利润4.73亿元，同比-68.52%",
+      "evidence_verified": true,
+      "salvaged": false,
+      "decided_by": "agree:longcat-2.5-preview-free+beam-free",
+      "judges": {
+        "A": "ok",
+        "B": "ok"
+      }
+    },
+    "rag-0095": {
+      "verdict": "ok",
+      "gold_chunk_ids": [],
+      "note": "gold片段直接给出成立年份",
+      "confidence": 0.98,
+      "evidence_span": "微导纳米成立于2015年",
+      "evidence_verified": true,
+      "salvaged": false,
+      "decided_by": "agree:longcat-2.5-preview-free+beam-free",
+      "judges": {
+        "A": "ok",
+        "B": "ok"
+      }
+    },
+    "rag-0092": {
+      "verdict": "ok",
+      "gold_chunk_ids": [],
+      "note": "gold片段明确写出一期项目预计带来1.25亿元利润增量，直接回答问题。",
+      "confidence": 0.99,
+      "evidence_span": "预计带来1.25亿元的利润增量",
+      "evidence_verified": true,
+      "salvaged": false,
+      "decided_by": "agree:longcat-2.5-preview-free+beam-free",
+      "judges": {
+        "A": "ok",
+        "B": "ok"
+      }
+    },
+    "rag-0045": {
+      "verdict": "ok",
+      "gold_chunk_ids": [],
+      "note": "gold片段直接说明掌握半导体金属散热片材料技术",
+      "confidence": 0.95,
+      "evidence_span": "目前已成功掌握半导体金属散热片材料产品研发和技术创新机制",
+      "evidence_verified": true,
+      "salvaged": false,
+      "decided_by": "agree:longcat-2.5-preview-free+beam-free",
+      "judges": {
+        "A": "ok",
+        "B": "ok"
+      }
+    },
+    "rag-a012": {
+      "verdict": "ok",
+      "gold_chunk_ids": [],
+      "note": "候选均非002075，无相关数据",
+      "confidence": 0.95,
+      "evidence_span": "",
+      "evidence_verified": null,
+      "salvaged": false,
+      "decided_by": "tiebreak:beam-free",
+      "judges": {
+        "A": null,
+        "B": "ok"
+      }
+    },
+    "rag-0204": {
+      "verdict": "ok",
+      "gold_chunk_ids": [],
+      "note": "gold直接给出归母净利润同比增速140.82%",
+      "confidence": 1.0,
+      "evidence_span": "归母净利润2.71亿元，同比增长140.82%",
+      "evidence_verified": true,
+      "salvaged": false,
+      "decided_by": "agree:longcat-2.5-preview-free+beam-free",
+      "judges": {
+        "A": "ok",
+        "B": "ok"
+      }
+    },
+    "rag-0263": {
+      "verdict": "ok",
+      "gold_chunk_ids": [],
+      "note": "gold 明确给出前三季度归母净利润同比增速",
+      "confidence": 0.99,
+      "evidence_span": "归母净利润0.25亿元，同比+62.97%",
+      "evidence_verified": true,
+      "salvaged": false,
+      "decided_by": "agree:longcat-2.5-preview-free+beam-free",
+      "judges": {
+        "A": "ok",
+        "B": "ok"
+      }
+    },
+    "rag-0245": {
+      "verdict": "ok",
+      "gold_chunk_ids": [],
+      "note": "gold片段直接给出物理AI产品收入375.47万元",
+      "confidence": 0.99,
+      "evidence_span": "物理AI产品已实现375.47万元收入",
+      "evidence_verified": true,
+      "salvaged": false,
+      "decided_by": "agree:longcat-2.5-preview-free+beam-free",
+      "judges": {
+        "A": "ok",
+        "B": "ok"
+      }
+    },
+    "rag-0091": {
+      "verdict": "ok",
+      "gold_chunk_ids": [],
+      "note": "gold片段直接给出低压变频器市占率19.6%",
+      "confidence": 0.99,
+      "evidence_span": "低压变频器/通用伺服/小型PLC/工业机器人市占率分别为19.6%",
+      "evidence_verified": true,
+      "salvaged": false,
+      "decided_by": "tiebreak:beam-free",
+      "judges": {
+        "A": "ok",
+        "B": null
+      }
+    },
+    "rag-0169": {
+      "verdict": "ok",
+      "gold_chunk_ids": [],
+      "note": "gold片段明确写出第三家核电运营上市公司",
+      "confidence": 0.99,
+      "evidence_span": "公司同时成为A股第三家核电运营上市公司",
+      "evidence_verified": true,
+      "salvaged": false,
+      "decided_by": "agree:longcat-2.5-preview-free+beam-free",
+      "judges": {
+        "A": "ok",
+        "B": "ok"
+      }
+    },
+    "rag-a014": {
+      "verdict": "ok",
+      "gold_chunk_ids": [],
+      "note": "候选均非002135.SZ，无依据",
+      "confidence": 0.95,
+      "evidence_span": "",
+      "evidence_verified": null,
+      "salvaged": false,
+      "decided_by": "tiebreak:beam-free",
+      "judges": {
+        "A": null,
+        "B": "ok"
+      }
+    },
+    "rag-a015": {
+      "verdict": "ok",
+      "gold_chunk_ids": [],
+      "note": "语料中无002153.SZ相关研报，拒答标注成立",
+      "confidence": 0.95,
+      "evidence_span": "",
+      "evidence_verified": null,
+      "salvaged": false,
+      "decided_by": "agree:longcat-2.5-preview-free+beam-free",
+      "judges": {
+        "A": "ok",
+        "B": "ok"
+      }
+    },
+    "rag-0268": {
+      "verdict": "ok",
+      "gold_chunk_ids": [],
+      "note": "gold直接给出2023年归母净利12.01亿元",
+      "confidence": 0.99,
+      "evidence_span": "实现归母净利12.01亿元，同比+33.47%",
+      "evidence_verified": true,
+      "salvaged": false,
+      "decided_by": "agree:longcat-2.5-preview-free+beam-free",
+      "judges": {
+        "A": "ok",
+        "B": "ok"
+      }
+    },
+    "rag-a002": {
+      "verdict": "ok",
+      "gold_chunk_ids": [],
+      "note": "候选均非00012.SZ，语料外股票，应拒答标注成立",
+      "confidence": 0.95,
+      "evidence_span": "无（本题被标为「应拒答」）",
+      "evidence_verified": null,
+      "salvaged": false,
+      "decided_by": "agree:longcat-2.5-preview-free+beam-free",
+      "judges": {
+        "A": "ok",
+        "B": "ok"
+      }
+    },
+    "rag-0269": {
+      "verdict": "ok",
+      "gold_chunk_ids": [],
+      "note": "gold 片段直接给出市占率约60%，答案明确",
+      "confidence": 0.98,
+      "evidence_span": "成为全球甾体药物起始物料最大供应商之一，市占率约60%",
+      "evidence_verified": true,
+      "salvaged": false,
+      "decided_by": "agree:longcat-2.5-preview-free+beam-free",
+      "judges": {
+        "A": "ok",
+        "B": "ok"
+      }
+    },
+    "rag-0249": {
+      "verdict": "ok",
+      "gold_chunk_ids": [],
+      "note": "gold片段明确给出工控营收增速0.38%",
+      "confidence": 0.99,
+      "evidence_span": "1H24工控营收为6.063亿元，同比增长0.38%",
+      "evidence_verified": true,
+      "salvaged": false,
+      "decided_by": "agree:longcat-2.5-preview-free+beam-free",
+      "judges": {
+        "A": "ok",
+        "B": "ok"
+      }
+    },
+    "rag-0063": {
+      "verdict": "ok",
+      "gold_chunk_ids": [],
+      "note": "gold片段含明确数字，一步直读",
+      "confidence": 0.99,
+      "evidence_span": "外购天然铀64.6亿元（同比+25.0%）",
+      "evidence_verified": true,
+      "salvaged": false,
+      "decided_by": "agree:longcat-2.5-preview-free+beam-free",
+      "judges": {
+        "A": "ok",
+        "B": "ok"
+      }
+    },
+    "rag-0094": {
+      "verdict": "ok",
+      "gold_chunk_ids": [],
+      "note": "gold片段直接给出2023年归母净利润15.24亿元",
+      "confidence": 0.99,
+      "evidence_span": "预计公司2023-2025年归母净利润为15.24、18.12、21.25亿元人民币",
+      "evidence_verified": true,
+      "salvaged": false,
+      "decided_by": "agree:longcat-2.5-preview-free+beam-free",
+      "judges": {
+        "A": "ok",
+        "B": "ok"
+      }
+    },
+    "rag-0225": {
+      "verdict": "ok",
+      "gold_chunk_ids": [],
+      "note": "gold片段直接给出Q3收入同比+7.0%",
+      "confidence": 0.99,
+      "evidence_span": "其中Q3收入5.2亿/+7.0%",
+      "evidence_verified": true,
+      "salvaged": false,
+      "decided_by": "agree:longcat-2.5-preview-free+beam-free",
+      "judges": {
+        "A": "ok",
+        "B": "ok"
+      }
+    },
+    "rag-0016": {
+      "verdict": "ok",
+      "gold_chunk_ids": [],
+      "note": "gold片段直接包含该结论",
+      "confidence": 0.99,
+      "evidence_span": "2026年公司抖音渠道收入可展望至翻倍正增",
+      "evidence_verified": true,
+      "salvaged": false,
+      "decided_by": "tiebreak:beam-free",
+      "judges": {
+        "A": "ok",
+        "B": null
+      }
+    },
+    "rag-0144": {
+      "verdict": "ok",
+      "gold_chunk_ids": [],
+      "note": "候选均非002559.SZ且无相关数据",
+      "confidence": 0.98,
+      "evidence_span": "",
+      "evidence_verified": null,
+      "salvaged": false,
+      "decided_by": "recheck:beam-free",
+      "judges": {
+        "A": "(复问)",
+        "B": "(复问)"
+      }
+    },
+    "rag-0246": {
+      "verdict": "ok",
+      "gold_chunk_ids": [],
+      "note": "判官未给出有效判定，按原样保留（未改动）",
+      "confidence": null,
+      "evidence_span": "",
+      "evidence_verified": null,
+      "salvaged": false,
+      "unjudged": true,
+      "decided_by": "(未判定)",
+      "judges": {
+        "A": "ok",
+        "B": null
+      }
+    },
+    "rag-0123": {
+      "verdict": "ok",
+      "gold_chunk_ids": [],
+      "note": "判官未给出有效判定，按原样保留（未改动）",
+      "confidence": null,
+      "evidence_span": "",
+      "evidence_verified": null,
+      "salvaged": false,
+      "unjudged": true,
+      "decided_by": "(未判定)",
+      "judges": {
+        "A": "ok",
+        "B": null
+      }
+    },
+    "rag-a026": {
+      "verdict": "ok",
+      "gold_chunk_ids": [],
+      "note": "判官未给出有效判定，按原样保留（未改动）",
+      "confidence": null,
+      "evidence_span": "",
+      "evidence_verified": null,
+      "salvaged": false,
+      "unjudged": true,
+      "decided_by": "(未判定)",
+      "judges": {
+        "A": null,
+        "B": "ok"
+      }
+    },
+    "rag-a025": {
+      "verdict": "ok",
+      "gold_chunk_ids": [],
+      "note": "判官未给出有效判定，按原样保留（未改动）",
+      "confidence": null,
+      "evidence_span": "",
+      "evidence_verified": null,
+      "salvaged": false,
+      "unjudged": true,
+      "decided_by": "(未判定)",
+      "judges": {
+        "A": null,
+        "B": "ok"
+      }
+    },
+    "rag-0011": {
+      "verdict": "ok",
+      "gold_chunk_ids": [],
+      "note": "判官未给出有效判定，按原样保留（未改动）",
+      "confidence": null,
+      "evidence_span": "",
+      "evidence_verified": null,
+      "salvaged": false,
+      "unjudged": true,
+      "decided_by": "(未判定)",
+      "judges": {
+        "A": "ok",
+        "B": null
+      }
+    },
+    "rag-0226": {
+      "verdict": "ok",
+      "gold_chunk_ids": [],
+      "note": "判官未给出有效判定，按原样保留（未改动）",
+      "confidence": null,
+      "evidence_span": "",
+      "evidence_verified": null,
+      "salvaged": false,
+      "unjudged": true,
+      "decided_by": "(未判定)",
+      "judges": {
+        "A": "ok",
+        "B": null
+      }
+    },
+    "rag-0010": {
+      "verdict": "ok",
+      "gold_chunk_ids": [],
+      "note": "判官未给出有效判定，按原样保留（未改动）",
+      "confidence": null,
+      "evidence_span": "",
+      "evidence_verified": null,
+      "salvaged": false,
+      "unjudged": true,
+      "decided_by": "(未判定)",
+      "judges": {
+        "A": "ok",
+        "B": null
+      }
+    },
+    "rag-a027": {
+      "verdict": "ok",
+      "gold_chunk_ids": [],
+      "note": "判官未给出有效判定，按原样保留（未改动）",
+      "confidence": null,
+      "evidence_span": "",
+      "evidence_verified": null,
+      "salvaged": false,
+      "unjudged": true,
+      "decided_by": "(未判定)",
+      "judges": {
+        "A": null,
+        "B": "ok"
+      }
+    }
+  }
+}

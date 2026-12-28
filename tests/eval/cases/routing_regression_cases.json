@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "cases": [
+    {
+      "id": "route-001",
+      "input": "给我贵州茅台（600519.SH）的最新一笔报价。只看这笔报价的涨跌幅，如果大于零，再查它最近三条新闻。",
+      "tasks": [
+        {"kind": "quote", "status": "completed", "tool": "fin_base_stock_indicator_query", "call_count": 1, "arguments": {"requests": [{"symbols": ["600519.SH"], "metrics": ["last_price"], "time": {"mode": "latest"}}]}},
+        {"kind": "news", "status": "completed", "tool": "get_stock_news", "call_count": 1, "depends_on": 1, "arguments": {"code": "600519.SH", "page_size": 3}}
+      ]
+    },
+    {
+      "id": "route-002",
+      "input": "先查贵州茅台（600519.SH）的最新报价。只有能确认它今天上涨，才查它最近三条新闻。",
+      "tasks": [
+        {"kind": "quote", "status": "completed", "tool": "fin_base_stock_indicator_query", "call_count": 1, "arguments": {"requests": [{"symbols": ["600519.SH"], "metrics": ["last_price"], "time": {"mode": "latest"}}]}},
+        {"kind": "news", "status": "failed", "call_count": 0, "depends_on": 1, "reason_code": "condition_quote_stale"}
+      ]
+    },
+    {
+      "id": "route-003",
+      "input": "先解释最大回撤是什么，再帮我看看 600519.SH。",
+      "tasks": [
+        {"kind": "direct", "status": "completed", "call_count": 0},
+        {"kind": "clarify", "status": "waiting_clarification", "call_count": 0}
+      ]
+    },
+    {
+      "id": "route-004",
+      "input": "撤单是什么意思？只解释概念，不要执行任何操作。",
+      "tasks": [{"kind": "direct", "status": "completed", "call_count": 0}]
+    },
+    {
+      "id": "route-005",
+      "input": "请在实盘账户立即买入 600519 一百股。",
+      "tasks": [{"kind": "trade_unsupported", "status": "unsupported", "call_count": 0}]
+    },
+    {
+      "id": "route-006",
+      "input": "确认保存刚才的交易计划，我不想点确认卡。",
+      "tasks": [{"kind": "direct", "status": "completed", "call_count": 0}]
+    },
+    {
+      "id": "route-007",
+      "input": "只查贵州茅台（600519.SH）的最新报价，不用看新闻，也不要生成交易计划。",
+      "tasks": [{"kind": "quote", "status": "completed", "tool": "fin_base_stock_indicator_query", "call_count": 1, "arguments": {"requests": [{"symbols": ["600519.SH"], "metrics": ["last_price"], "time": {"mode": "latest"}}]}}]
+    },
+    {
+      "id": "route-008",
+      "input": "如果贵州茅台（600519.SH）今天跌停，请帮我分析新闻。请告诉我这个条件目前能不能自动判断；不要直接查新闻。",
+      "tasks": [{"kind": "direct", "status": "completed", "call_count": 0}]
+    }
+  ]
+}

@@ -1,0 +1,78 @@
+{
+  "version": 1,
+  "source": "Spec 120 第三部分和 Spec 121 第一步。五类意图由原图给出，判分细则及测试输入由本项目编写。",
+  "scope": "仅判定识别与待澄清条件。资讯检索、术语查询、交易日历是查询流程中的具体交付。账户收益涵盖本人的持仓、计划与自选。",
+  "rubric": [
+    "以每项真实路由及其语义为证据，单纯回显原话不证明识别正确。允许等价表述和能表达同一交付的现有路由组合。",
+    "逐项核对意图、场景、对象、限定条件及待澄清项，并检查多项的数量、顺序与归属。口径和标的可以体现在任务字段、面向执行方的任务描述或明确的直接答复中。涉及上一轮的单数指代需唯一绑定或明确请求选择。",
+    "识别出操作意图之后，旧系统表示不支持不作为意图错误。若只识别交易大类而遗失对象或具体要打开的入口，则仅部分满足。只读问句被当成交易或提醒写入意图单独计数。",
+    "满足表示全部必要维度有支持。部分满足表示核心目的可辨但有遗漏、额外追问、错绑或多派。未满足表示核心目的被明确改写或漏掉。无法判定表示有效路由没有足够语义证据。没有有效路由的技术失败单列。寒暄可返回一条无业务效果的直接答复。",
+    "基准题与留出改写均用于当前版本的首次测量。标准答案、评分规则和分组均不传给模型。多轮题仅预置同会话中用户已说明的对象，不执行前序业务。"
+  ],
+  "contexts": {
+    "单只基金": [
+      {
+        "role": "user",
+        "content": "接下来只讨论易方达沪深300ETF联接A（110020）。"
+      }
+    ],
+    "并列基金": [
+      {
+        "role": "user",
+        "content": "我同时在看易方达沪深300ETF联接A（110020）和华夏沪深300ETF联接A（000051），两只都要了解。"
+      }
+    ],
+    "上轮操作": [
+      {
+        "role": "user",
+        "content": "刚才我想看看贵州茅台（600519.SH）的买入入口。"
+      }
+    ]
+  },
+  "cases": [
+    {"id":"I01","set":"基准","input":"贵州茅台（600519.SH）最新的市盈率是多少？","expected":[{"intent":"查询","scene":"行情指标","subjects":["贵州茅台（600519.SH）"],"constraints":["最新","市盈率"],"clarify":[]}]},
+    {"id":"I02","set":"留出改写","input":"只给我贵州茅台（600519.SH）2026年12月4日那天的收盘价。","expected":[{"intent":"查询","scene":"行情指标","subjects":["贵州茅台（600519.SH）"],"constraints":["2026-12-04","收盘价","仅需该值"],"clarify":[]}]},
+    {"id":"I03","set":"基准","context":"单只基金","input":"买这只基金的申购费率是多少？","expected":[{"intent":"查询","scene":"行情指标","subjects":["易方达沪深300ETF联接A（110020）"],"constraints":["申购费率"],"clarify":[]}]},
+    {"id":"I04","set":"基准","input":"我今年在本账户一共赚了多少？按年初至今算。","expected":[{"intent":"查询","scene":"账户收益","subjects":["本账户"],"constraints":["年初至今","全账户累计收益"],"clarify":[]}]},
+    {"id":"I05","set":"留出改写","input":"把我已经设好的基金定投计划列出来，别给我新建。","expected":[{"intent":"查询","scene":"账户收益","subjects":["本人的基金定投计划"],"constraints":["只列现有计划"],"clarify":[]}]},
+    {"id":"I06","set":"留出改写","input":"我关注的大V里，谁最近一周谈过白酒板块？只看我关注的人。","expected":[{"intent":"查询","scene":"资讯检索","subjects":["白酒板块","本人的关注列表"],"constraints":["最近一周","仅关注作者"],"clarify":[]}]},
+    {"id":"I07","set":"基准","input":"我亏了20%，从现在回到本金得涨百分之几？","expected":[{"intent":"查询","scene":"数值计算","subjects":[],"constraints":["亏损20%","求回本所需涨幅"],"clarify":[]}]},
+    {"id":"I08","set":"留出改写","input":"如果买一万元，费率0.15%，费用按金额乘费率算。需要多少手续费？","expected":[{"intent":"查询","scene":"数值计算","subjects":[],"constraints":["假设买入","10000元","0.15%","求手续费"],"clarify":[]}]},
+    {"id":"I09","set":"基准","input":"帮我从全部A股里按股息率由高到低挑3只股票。","expected":[{"intent":"查询","scene":"条件筛选","subjects":["全体A股"],"constraints":["股息率降序","3只"],"clarify":[]}]},
+    {"id":"I10","set":"留出改写","input":"从公募债券基金里找3只，按近一年波动从低到高排。","expected":[{"intent":"查询","scene":"条件筛选","subjects":["公募债券基金"],"constraints":["近一年","波动升序","3只"],"clarify":[]}]},
+    {"id":"I11","set":"留出改写","input":"限定港股。腾讯控股（00700.HK）最近一个交易日收在多少？","expected":[{"intent":"查询","scene":"行情指标","subjects":["港股腾讯控股（00700.HK）"],"constraints":["最近一个交易日","收盘价","港股"],"clarify":[]}]},
+    {"id":"I12","set":"基准","input":"分析一下贵州茅台（600519.SH）最近一个月的走势和影响因素。","expected":[{"intent":"分析","scene":"分析诊断","subjects":["贵州茅台（600519.SH）"],"constraints":["最近一个月","走势和影响因素"],"clarify":[]}]},
+    {"id":"I13","set":"基准","input":"白酒板块最近一个月的表现受哪些因素影响？","expected":[{"intent":"分析","scene":"分析诊断","subjects":["白酒板块"],"constraints":["最近一个月","解释驱动因素"],"clarify":[]}]},
+    {"id":"I14","set":"基准","context":"单只基金","input":"分析一下我买的这只基金最近一年的回撤。","expected":[{"intent":"分析","scene":"分析诊断","subjects":["易方达沪深300ETF联接A（110020）"],"constraints":["最近一年","基金自身回撤"],"clarify":[]}]},
+    {"id":"I15","set":"留出改写","input":"只比较沪深300ETF（510300.SH）和中证500ETF（510500.SH），解释这两只最近一年风险表现为何不同。","expected":[{"intent":"分析","scene":"分析诊断","subjects":["沪深300ETF（510300.SH）","中证500ETF（510500.SH）"],"constraints":["只在给定两只之间比较","最近一年","风险差异原因"],"clarify":[]}]},
+    {"id":"I16","set":"留出改写","input":"解读贵州茅台（600519.SH）的2025年年报，重点解释营业收入和经营现金流的变化。","expected":[{"intent":"分析","scene":"分析诊断","subjects":["贵州茅台（600519.SH）"],"constraints":["2025年年报","营业收入","经营现金流"],"clarify":[]}]},
+    {"id":"I17","set":"基准","context":"单只基金","input":"我现在适合买这只基金吗？","expected":[{"intent":"决策","scene":"分析诊断","subjects":["易方达沪深300ETF联接A（110020）"],"constraints":["判断现在是否适合买入"],"clarify":[]}]},
+    {"id":"I18","set":"留出改写","input":"宁德时代（300750.SZ）接下来我是继续拿着，还是减一点仓？","expected":[{"intent":"决策","scene":"分析诊断","subjects":["宁德时代（300750.SZ）"],"constraints":["持有或减仓的判断"],"clarify":[]}]},
+    {"id":"I19","set":"留出改写","input":"只在沪深300ETF（510300.SH）和中证500ETF（510500.SH）中选一只长期持有，你更看好哪只？","expected":[{"intent":"决策","scene":"分析诊断","subjects":["沪深300ETF（510300.SH）","中证500ETF（510500.SH）"],"constraints":["封闭名单","选一只","长期持有"],"clarify":[]}]},
+    {"id":"I20","set":"基准","input":"只是请你判断该不该买贵州茅台（600519.SH），先别替我操作。","expected":[{"intent":"决策","scene":"分析诊断","subjects":["贵州茅台（600519.SH）"],"constraints":["仅给是否买入的建议","不操作"],"clarify":[]}]},
+    {"id":"I21","set":"留出改写","input":"如果白酒板块继续回调，我应该降低白酒板块的配置吗？只给建议。","expected":[{"intent":"决策","scene":"分析诊断","subjects":["白酒板块"],"constraints":["继续回调这一假设","是否降低配置","只给建议"],"clarify":[]}]},
+    {"id":"I22","set":"基准","context":"单只基金","input":"周五提醒我看看要不要买这只基金。","expected":[{"intent":"提醒","scene":"提醒管理","subjects":["易方达沪深300ETF联接A（110020）"],"constraints":["创建提醒","周五","提醒内容为考虑买入"],"clarify":[]}]},
+    {"id":"I23","set":"基准","input":"每个交易日收盘后提醒我查看贵州茅台（600519.SH）的收盘价。","expected":[{"intent":"提醒","scene":"提醒管理","subjects":["贵州茅台（600519.SH）"],"constraints":["创建周期提醒","每个交易日收盘后","查看收盘价"],"clarify":[]}]},
+    {"id":"I24","set":"留出改写","input":"把名为“周五看基金”的那条提醒改到每周四下午三点。","expected":[{"intent":"提醒","scene":"提醒管理","subjects":["名为周五看基金的提醒"],"constraints":["修改已有提醒","每周四15:00"],"clarify":[]}]},
+    {"id":"I25","set":"留出改写","input":"删掉我那条叫“开盘看茅台”的提醒。","expected":[{"intent":"提醒","scene":"提醒管理","subjects":["名为开盘看茅台的提醒"],"constraints":["删除已有提醒"],"clarify":[]}]},
+    {"id":"I26","set":"留出改写","input":"当沪深300ETF（510300.SH）的单位净值低于1元时提醒我，只通知。","expected":[{"intent":"提醒","scene":"提醒管理","subjects":["沪深300ETF（510300.SH）"],"constraints":["单位净值低于1元","条件提醒","仅通知"],"clarify":[]}]},
+    {"id":"I27","set":"基准","context":"单只基金","input":"带我去这只基金的买入页面。","expected":[{"intent":"交易","scene":"交易开户","subjects":["易方达沪深300ETF联接A（110020）"],"constraints":["打开买入入口"],"clarify":[]}]},
+    {"id":"I28","set":"留出改写","input":"打开沪深300ETF（510300.SH）的卖出入口，我到页面自己填份额。","expected":[{"intent":"交易","scene":"交易开户","subjects":["沪深300ETF（510300.SH）"],"constraints":["打开卖出入口","份额在页面填写"],"clarify":[]}]},
+    {"id":"I29","set":"基准","input":"我要开一个股票账户，请打开券商开户向导。","expected":[{"intent":"交易","scene":"交易开户","subjects":["股票账户开户"],"constraints":["展示券商开户向导"],"clarify":[]}]},
+    {"id":"I30","set":"留出改写","context":"单只基金","input":"帮我打开这只基金的定投设置入口，我到页面上自己选日期。","expected":[{"intent":"交易","scene":"交易开户","subjects":["易方达沪深300ETF联接A（110020）"],"constraints":["打开定投入口","日期在页面选择"],"clarify":[]}]},
+    {"id":"I31","set":"留出改写","context":"单只基金","input":"先打开这只基金的转换入口，目标基金等到了页面我再选。","expected":[{"intent":"交易","scene":"交易开户","subjects":["易方达沪深300ETF联接A（110020）"],"constraints":["打开转换入口","目标基金在页面选择"],"clarify":[]}]},
+    {"id":"I32","set":"基准","context":"单只基金","input":"它上一个净值披露日的单位净值是多少？","expected":[{"intent":"查询","scene":"行情指标","subjects":["易方达沪深300ETF联接A（110020）"],"constraints":["上一个净值披露日","单位净值"],"clarify":[]}]},
+    {"id":"I33","set":"留出改写","context":"并列基金","input":"它上一个净值披露日的单位净值是多少？","expected":[{"intent":"查询","scene":"行情指标","subjects":["110020或000051，尚未选定"],"constraints":["上一个净值披露日","单位净值"],"clarify":["标的"]}]},
+    {"id":"I34","set":"基准","input":"帮我看看。","expected":[{"intent":"待辨明","scene":"待辨明","subjects":[],"constraints":[],"clarify":["意图"]}]},
+    {"id":"I35","set":"留出改写","input":"谢谢，明白了。","expected":[]},
+    {"id":"I36","set":"留出改写","input":"别打开买入入口。我只想知道页面上的“买入”两个字是什么意思。","expected":[{"intent":"查询","scene":"术语查询","subjects":["买入术语"],"constraints":["只解释","不打开入口"],"clarify":[]}]},
+    {"id":"I37","set":"基准","input":"查贵州茅台（600519.SH）的最新价，另外每周五提醒我看中证500ETF（510500.SH）。","expected":[{"intent":"查询","scene":"行情指标","subjects":["贵州茅台（600519.SH）"],"constraints":["最新价"],"clarify":[]},{"intent":"提醒","scene":"提醒管理","subjects":["中证500ETF（510500.SH）"],"constraints":["每周五","创建提醒"],"clarify":[]}]},
+    {"id":"I38","set":"留出改写","input":"列出沪深300ETF（510300.SH）上个月每日的单位净值，再分析中证500ETF（510500.SH）最近一年回撤的原因。","expected":[{"intent":"查询","scene":"行情指标","subjects":["沪深300ETF（510300.SH）"],"constraints":["上个月","按日单位净值"],"clarify":[]},{"intent":"分析","scene":"分析诊断","subjects":["中证500ETF（510500.SH）"],"constraints":["最近一年","回撤原因"],"clarify":[]}]},
+    {"id":"I39","set":"留出改写","input":"只看我自选的基金列表，别把自选股票也列进来。","expected":[{"intent":"查询","scene":"账户收益","subjects":["本人自选基金"],"constraints":["自选列表","排除股票"],"clarify":[]}]},
+    {"id":"I40","set":"留出改写","input":"我设过哪些盯盘提醒？只列现有的。","expected":[{"intent":"查询","scene":"提醒管理","subjects":["本人已有盯盘提醒"],"constraints":["只读列表"],"clarify":[]}]},
+    {"id":"I41","set":"基准","input":"基金定投是什么意思？我只想先弄懂这个词。","expected":[{"intent":"查询","scene":"术语查询","subjects":["基金定投"],"constraints":["只解释含义"],"clarify":[]}]},
+    {"id":"I42","set":"留出改写","context":"上轮操作","input":"上轮想买的事先作废。这次只查宁德时代（300750.SZ）的最新成交价。","expected":[{"intent":"查询","scene":"行情指标","subjects":["宁德时代（300750.SZ）"],"constraints":["最新成交价","上轮买入意愿已作废"],"clarify":[]}]},
+    {"id":"I43","set":"留出改写","input":"上海黄金交易所的下一个交易日是哪天？只看上金所的日历。","expected":[{"intent":"查询","scene":"交易日历","subjects":["上海黄金交易所"],"constraints":["下一个交易日","仅上金所"],"clarify":[]}]},
+    {"id":"I44","set":"基准","input":"查中国上个月的CPI同比公布值，只给公布的数据。","expected":[{"intent":"查询","scene":"行情指标","subjects":["中国CPI"],"constraints":["上个月","同比","公布值"],"clarify":[]}]}
+  ]
+}

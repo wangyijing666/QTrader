@@ -1,0 +1,8 @@
+* text=auto
+
+# 保留正式评测资产写入时的原始字节，避免改变 SHA-256。
+tests/eval/rag/cases.json -text whitespace=cr-at-eol
+tests/eval/cases/outcome_cases.json -text
+tests/eval/snapshots/outcomes_20261112.json -text whitespace=cr-at-eol
+tests/eval/reports/eval_outcomes_baseline.json -text
+tests/eval/reports/outcomes_202611*.json* -text

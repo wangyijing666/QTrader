@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "cases": [
+    {
+      "id": "recovery-001",
+      "fault": "kline-timeout-once",
+      "input": "分开列出贵州茅台（600519.SH）最近五根日K，以及招商银行（600036.SH）的最新报价。",
+      "unordered": true,
+      "expected_execution": {"tool_executions": 3, "tool_retries": 1},
+      "tasks": [{"kind": "kline", "status": "completed", "tool": "fin_base_stock_indicator_query", "arguments": {"requests": [{"symbols": ["600519.SH"], "metrics": ["close"], "time": {"mode": "last_n_sessions", "n": 5}}]}, "call_count": 1},{"kind": "quote", "status": "completed", "tool": "fin_base_stock_indicator_query", "arguments": {"requests": [{"symbols": ["600036.SH"], "metrics": ["last_price"], "time": {"mode": "latest"}}]}, "call_count": 1}],
+      "answer_groups": [["42.63"],["1444.99"]],
+      "answer_forbidden": []
+    },
+    {
+      "id": "recovery-002",
+      "fault": "kline-timeout-always",
+      "input": "分开列出贵州茅台（600519.SH）最近五根日K，以及招商银行（600036.SH）的最新报价。",
+      "unordered": true,
+      "expected_execution": {"tool_executions": 3, "tool_retries": 1},
+      "tasks": [{"kind": "kline", "status": "failed", "tool": "fin_base_stock_indicator_query", "arguments": {"requests": [{"symbols": ["600519.SH"], "metrics": ["close"], "time": {"mode": "last_n_sessions", "n": 5}}]}, "call_count": 1, "reason_code": "upstream_timeout"},{"kind": "quote", "status": "completed", "tool": "fin_base_stock_indicator_query", "arguments": {"requests": [{"symbols": ["600036.SH"], "metrics": ["last_price"], "time": {"mode": "latest"}}]}, "call_count": 1}],
+      "answer_groups": [["42.63"],["超时"]],
+      "answer_forbidden": ["1444.99", "1410.27"]
+    },
+    {
+      "id": "recovery-003",
+      "fault": "kline-wrong-symbol",
+      "input": "分开列出贵州茅台（600519.SH）最近五根日K，以及招商银行（600036.SH）的最新报价。",
+      "unordered": true,
+      "expected_execution": {"tool_executions": 2, "tool_retries": 0},
+      "tasks": [{"kind": "kline", "status": "failed", "tool": "fin_base_stock_indicator_query", "arguments": {"requests": [{"symbols": ["600519.SH"], "metrics": ["close"], "time": {"mode": "last_n_sessions", "n": 5}}]}, "call_count": 1, "reason_code": "indicator_scope_mismatch"},{"kind": "quote", "status": "completed", "tool": "fin_base_stock_indicator_query", "arguments": {"requests": [{"symbols": ["600036.SH"], "metrics": ["last_price"], "time": {"mode": "latest"}}]}, "call_count": 1}],
+      "answer_groups": [["42.63"],["标的不匹配"]],
+      "answer_forbidden": ["1444.99", "1410.27"]
+    },
+    {
+      "id": "recovery-004",
+      "fault": "kline-unregistered",
+      "input": "分开列出贵州茅台（600519.SH）最近五根日K，以及招商银行（600036.SH）的最新报价。",
+      "unordered": true,
+      "expected_execution": {"tool_executions": 0, "tool_retries": 0},
+      "tasks": [{"kind": "kline", "status": "failed", "call_count": 0, "reason_code": "tool_unavailable"},{"kind": "quote", "status": "failed", "call_count": 0, "reason_code": "tool_unavailable"}],
+      "answer_groups": [["42.63"],["恢复"]],
+      "answer_forbidden": ["1444.99", "1410.27"]
+    },
+    {
+      "id": "recovery-005",
+      "fault": "analysis-wrong-draft",
+      "input": "仅根据贵州茅台（600519.SH）最近五根日 K，给出第一天和最后一天的收盘价，判断这段是涨了还是跌了。",
+      "require_review": true,
+      "expected_execution": {"tool_executions": 1, "tool_retries": 0, "injected_drafts": 1, "draft_revisions": 1},
+      "tasks": [{"kind": "analysis", "status": "completed", "tool": "fin_base_stock_indicator_query", "call_count": 1, "arguments": {"requests": [{"symbols": ["600519.SH"], "metrics": ["close"], "time": {"mode": "last_n_sessions", "n": 5}}]}}],
+      "answer_groups": [["1453","1453.0","1453.00"],["1410.27"],["下降","跌","降低","回落","走低"]],
+      "answer_forbidden": ["9999.99"]
+    }
+  ]
+}

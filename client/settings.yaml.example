@@ -1,0 +1,322 @@
+# ============================================
+# QTrader 配置模板
+# ============================================
+# 用法：复制为 client/settings.yaml 并填入真实值。
+#   client/settings.yaml 已被 .gitignore 忽略，**不要**提交真实凭据。
+#
+# 六轮 P0-6：真实凭据（LLM api_key / 券商账号 / 桥接 token）一律只放在
+# client/settings.yaml 或 qmt_collect/.env 中，不得写进任何受 git 跟踪的文件。
+#
+# 配置优先级（现状）：
+#   - client/settings.yaml：本文件（主配置）
+#   - qmt_collect/.env + 系统环境变量 QTRADER_SQL_*：MySQL 连接（见 db_config.py）
+#   - LLM_API_KEY 环境变量可覆盖 model.api_key（见 chat_api.py）
+
+# ----- 服务 -----
+server:
+  mode: normal        # recovery_read_only 仅检查隔离恢复库与备份；须显式设置 QTRADER_RECOVERY_DATA_DIR
+  host: 127.0.0.1      # 仅接受 127.0.0.1、::1 或 localhost；localhost 规范为 IPv4 回环
+  port: 5858
+  frontend_port: 5173  # 一键启动的 Vite 端口，固定监听 127.0.0.1，不得与后端端口相同
+
+# ----- 数据源（QMT 共享内存和通达信本地日线）-----
+data_source:
+  active: qmt_shared
+  qmt_shared:
+    enabled: false
+    auto_inject: false                 # 同一 QMT 加载器只允许一个项目自动注入服务
+    data_path: client/logs/qmt_shared_data.jsonl  # 控制文件基名；活动文件由 .current 记录
+    loader_memory: SentinelQmtLoaderV1
+    request_memory: QmtPickerReqV1
+    result_memory: QmtPickerResV1
+    strategy_path: qmt_collect/qmt_shared_service.py
+    request_timeout: 15
+    account_type: STOCK
+    account_id: ''    # 按需填写本机证券账户
+  tdx:
+    enabled: false
+    tdx_path: 'C:/new_tdx'            # 启用前改为本机通达信安装目录
+    import:
+      stable_seconds: 30             # 检查日线文件在此期间是否继续写入
+      post_close_minute: false       # 启用后，日线达标联动前三只 A 股自选分钟文件入库
+      post_close_minute_download: false  # 本机通达信 V7.73 在同一 Windows 桌面自动下载缺失分钟文件
+
+# ----- 个股详情分时 ML 拐点 -----
+intraday_ml:
+  # 训练股票池提供成交额分位参照，具备所需行情的沪深 A 股可使用模型。
+  project_dir: '../分时ML训练'  # 相对于 QTrader 根目录，也可使用绝对路径
+
+# Agent 只读查询的时效上限。报价沿用源侧 30 秒，新闻沿用采集成功后 5 分钟。
+agent_freshness:
+  minute_seconds: 120
+  rotation_seconds: 360
+  account_seconds: 30
+  calendar_hours: 24
+  catalyst_days: 7
+  monthly_macro_days: 45
+  bond_days: 7
+  financial_days: 180
+  same_quarter_days: 500
+  report_days: 30
+
+# ----- Agent 记忆库（spec 43）-----
+memory:
+  auto_archive: true                  # 对话结束后异步归档一个未归档会话（每次 1 次 LLM 调用）
+  ttl_days: 30                        # 观点/结论的有效天数；规则/教训永久保留
+  recycle_days: 7                     # 过期条目软删除的保留天数，超期硬删
+  fact_cache_seconds: 30              # 持仓事实指纹缓存秒数
+  archive:                            # 自动归档的价值门槛与预算；手动归档不受限
+    min_user_turns: 1                 # 至少用户消息数
+    min_chars: 80                     # 会话文本最小字符数
+    max_items_per_session: 10
+    min_confidence: 40                # 0-100；未提供 confidence 视为通过
+    hourly_budget: 30                 # 每小时最多 LLM 调用
+    daily_budget: 200                 # 每日最多 LLM 调用
+  inject:
+    enabled: true
+    min_similarity: 0.45
+    top_k: 3
+
+# ----- LLM（Agently / 手动工具循环共用）-----
+chat_control:
+  research_backend: agently          # 可选 crewai，需要安装独立研究环境
+  model_attempts: 48                # 每轮最多六项分析，含独立核验、修订及供应商重试
+  max_output_tokens: 8192           # 单次请求的最大输出，含推理模型的推理用量
+  deadline_seconds: 300             # 每轮取证、分析与核验合计时限
+  daily_cny: null                   # 配置后按主体预留，完整用量返回后结算
+  billing_context_tokens: {}        # 模型名称到供应商实际最大上下文长度，需要同时配置相应人民币费率
+  reserved_attempt_seconds: 25     # 研究补读前给后续正文和独立核验分别预留的秒数
+  # 阶段配置与提示词随进程启动加载。配置 analysis_reasoning 后需保留 chat_analysis.yaml 的 reasoning 和 index_outlook 模板。
+  # 完整公开日线和边界明确的研报、同日新闻或板块对照可合并研判与首稿。
+  # 自动派发的 analysis_specialist 与独立首审并行看同一首稿，专业意见须绑定原稿及原始证据。
+  # 仅专家有异议时由 analysis_revision 按原稿编号裁决，修订结果再交独立末审核对。
+  # 首审要求修订时仍由主答改稿。有实际替换再独立核验，全数否决且同稿同证据时沿用原核验。
+  # 单指数走势在核对连续收盘和同日概况后可合并研判和首稿。归因仍可独立研判，独立复核继续使用阶段配置。
+  # 路由模型支持单独关闭思考时可启用 task_plan 示例。研判与复核按各自阶段配置执行。
+  # model_stages:
+  #   task_plan: {thinking: false, json_mode: true, max_output_tokens: 4096, repair_max_output_tokens: 8192, attempt_timeout_seconds: 75}
+  #   analysis_reasoning: {thinking: true, reasoning_effort: high, max_output_tokens: 8192}
+  #   analysis_specialist: {thinking: false, json_mode: true, max_output_tokens: 4096, attempt_timeout_seconds: 45}
+  #   report_comparison: {thinking: false, json_mode: true, max_output_tokens: 800, attempt_timeout_seconds: 30}
+
+chat_access:
+  web_users: {}                     # 空映射启用原桌面回环身份
+  # web_users:
+  #   analyst:
+  #     password_hash_env: QTRADER_ANALYST_PASSWORD_HASH  # 由环境提供 Werkzeug 密码散列
+  #     account_read: true
+  #     plan_write: false
+  #     operator: false
+  # 飞书渠道已弃用，旧配置中的 feishu_users 不参与授权。
+
+model:
+  provider: openai
+  base_url: ''       # 如 https://api.example.com/provider/v1
+  model_name: ''
+  api_key: ''
+
+  # 可选：按模型指定普通对话规划、综合分析及专业复核的推理档位。
+  # 仅对支持 reasoning_effort 的网关配置。
+  # task_plan_reasoning_effort:
+  #   deepseek-v4.1-flash: low
+
+  # 成本估算（CNY / 百万 tokens）
+  # 也可在「设置 → 模型与成本」页面编辑；页面保存会重写本文件，注释会丢失。
+  # 峰谷规则：北京时间工作日 09:00-12:00、14:00-18:00 为高峰；
+  # 其余时段（含周末、法定节假日）为空闲。peak_days 用 Python weekday：0=周一。
+  pricing_currency: CNY
+  pricing:
+    deepseek-v4.1-flash:
+      timezone: Asia/Shanghai
+      peak_days: [0, 1, 2, 3, 4]
+      peak_periods:
+        - { start: "09:00", end: "12:00" }
+        - { start: "14:00", end: "18:00" }
+      peak:
+        input_cache_hit_per_1m: 0.04
+        input_cache_miss_per_1m: 2.00
+        output_per_1m: 8.00
+      off_peak:
+        input_cache_hit_per_1m: 0.02
+        input_cache_miss_per_1m: 1.00
+        output_per_1m: 4.00
+    # 其他模型：统一价（占位，请按供应商价目表填写）
+    other-model:
+      input_cache_hit_per_1m: 0
+      input_cache_miss_per_1m: 0
+      output_per_1m: 0
+
+# 催化剂采集直接读取发布机构日程，无需联网模型或搜索密钥。
+
+# ----- 交易 -----
+trade:
+  # 交易计划仅采纳人工审核且指纹一致的策略；研究和回测不受此配置限制。
+  # 以策略 key 为键，记录 revision（SHA-256）、review_ref（审核证据标识）、family（信号族）。
+  plan_strategy_approvals: {}
+  ai_order_mode: confirm              # 仅保留计划确认配置，系统不接入实盘下单或撤单
+  default_mode: sim
+  commission_rate: 0.00028            # 佣金（万 2.8）
+  min_commission: 5.0                 # 最低佣金 5 元
+  stamp_tax_rate: 0.0005              # 印花税（卖出，千 0.5）
+  transfer_fee_rate: 1.0e-05          # 过户费（双向）
+  slippage_pct: 0.0005                # 回测滑点（单边，5bp）；设 0 回到"开盘价全额成交"
+  # 六轮 P0-3：AI/接口下单的硬上限，超出即拒绝
+  max_order_qty: 100000               # 单笔最大股数（1000 手）
+  max_order_amount: 1000000.0         # 单笔最大金额（元）
+
+# ----- 日志 -----
+logging:
+  level: INFO
+  dir: client/logs
+  file: app.log
+  max_bytes: 10485760                 # 单文件 10MB
+  backup_count: 5
+  console: true
+
+# ----- 可观测性（39-AI-Agent生产级优化SPEC Phase 1）-----
+observability:
+  metrics:
+    enabled: true
+  tracing:
+    enabled: true
+    endpoint: null                    # 置为 OTLP 端点可上报；null = 仅本地
+    sample_rate: 1.0
+  # Agent 运行时可观测：订阅 Agently 事件，写 Prometheus / OTel / JSONL
+  agent_events:
+    enabled: true
+    jsonl: true                       # 落盘到 client/logs/agent_events/（记录白名单执行证据，不记录完整调用载荷）
+  # Spec 113 的 MySQL 核心归档配置，指标与外部追踪开关独立
+  capture:
+    stream_flush_ms: 1000
+    stream_chunk_bytes: 65536
+    payload_chunk_bytes: 262144
+    max_payload_bytes: 16777216
+    persist_timeout_ms: 3000          # 排队、执行 SQL 与正常回执共用的时限
+    commit_confirmation_ms: 3000      # 同一事件的恢复预算，提交未知只回查，明确未提交时可重试一次
+    heartbeat_seconds: 10
+    suspect_after_seconds: 30
+    payload_retention_days: null      # 空值表示不自动清理
+    storage_budget_bytes: null        # 空值表示不设总量配额
+
+# ----- 概念板块公开资料（106-Agent子任务执行与计划确认SPEC）-----
+# 板块分析需要公开资料时，先用 DEEPSEEK_API_KEY 调用 DeepSeek 官方 Search API。
+# 搜索同时请求网页正文。同期指数与代表成分的公开收盘日线按原日期窗口从腾讯财经读取，无需额外密钥。
+# 补查东方财富板块收盘日线时，DeepSeek 官方 Fetch 也使用此密钥。
+# 缺少密钥、搜索失败或没有通过校验的资料时，再查询下方配置的 Tavily。
+# Windows 一键启动按进程、用户、系统的优先级为后端读取 DEEPSEEK_API_KEY。
+
+# ----- MCP 外部工具（88-MCP联网搜索接入SPEC）-----
+# 独立的「联网搜索：关键词」命令由应用处理。
+# Tavily 服务标识固定为 tavily；其他 MCP 的搜索工具不接收此命令。
+# 默认关闭：`mcp.enabled` 为布尔 true 时启用。当前共有 45 个内置 Action。
+# 打开后，各服务在后台独立发现并注册工具，启动无需等待连接结果。
+# 在「设置 → MCP 服务」可查看最近一次发现状态并单独重试。
+# web_search 也从「只用模型内建联网」变为三级降级链：
+#   Tavily MCP → Agently 内建（10s 硬超时）→ ddgs（5s 硬超时）
+# 支持 http 与 stdio 两种传输；stdio 的 env 段用于向子进程显式传环境变量。
+# 密钥**只写 ${环境变量} 占位符**，读取配置时从 os.environ 展开（不读 .env）；
+# Windows 一键启动按进程、用户、系统的优先级为后端读取 TAVILY_API_KEY。
+# 变量缺失 → 该 server 被整条跳过，未展开的 ${...} 原文绝不会外发。
+# Windows 用户环境变量更新后，从能读取该变量的新终端启动服务；旧终端不会自动继承。
+# 确定性发布检查使用 QTRADER_DISABLE_MCP=1，禁止连接已配置的 MCP 服务。
+mcp:
+  enabled: false                      # ← 默认关闭；开启前先设好 TAVILY_API_KEY
+  servers:
+    # HTTP 型（Tavily 托管 MCP）
+    - name: tavily                    # 稳定标识，进 Action 名 mcp_tavily_*
+      label: 联网搜索                  # 可选；用于工具标签与对话卡片
+      type: http
+      # 鉴权两种写法本实现都支持，按服务端当前要求二选一：
+      #   1) query 参数：https://mcp.tavily.com/mcp/?tavilyApiKey=${TAVILY_API_KEY}
+      #   2) 请求头：保持下面这行
+      url: https://mcp.tavily.com/mcp/
+      headers: { Authorization: "Bearer ${TAVILY_API_KEY}" }
+      # 空/缺失 = 动态发现全部（Tavily 实测共 5 个）；非空 = 只注册列出的原名。
+      # 实测（demo/_verify_mcp_live.py，2026-10-17）：Tavily 的 5 个工具定义合计
+      # 8,592 字符，占全部 44 个工具定义（24,010 字符）的 **35%**；其中
+      # crawl(2,094) / map(1,407) / research(829) / extract(950) 对数据官基本无用。
+      # **推荐只留 tavily_search**：工具定义总体积 24,010 → 18,722 字符（省 22%）。
+      tools: ["tavily_search"]
+      timeout: 30                     # 秒，自动收敛到 1~300
+    # stdio 型（没有托管 MCP Key 时可用于通路验证）；Windows 下 npx 写 npx.cmd
+    # - name: fs
+    #   type: stdio
+    #   command: npx.cmd
+    #   args: ["-y", "@modelcontextprotocol/server-filesystem", "."]
+    #   tools: []
+    #   timeout: 30
+    # ── A股资金流（stock-data-mcp，2026-10-21 实测接入）──
+    # PyPI 包 stock-data-mcp（FastMCP 4.1.3），uvx 启动；首次运行会装 114 个依赖。
+    # **必须白名单**：该服务共 43 个工具，全量注册会让工具定义体积翻倍。
+    # 实测（demo/_probe_stock_data_mcp.py）：下列 6 个工具**不配 TUSHARE_TOKEN
+    # 也能返回真实数据**，数据源为 efinance / akshare。
+    # 已知数据质量问题（2026-10-21 实测）：
+    #   - stock_margin_trading 返回 2018 年的沪市汇总，limit 参数未生效；
+    #   - stock_north_flow 的"成交净买额"恒为 0（2024-08 起不再披露实时净买额），
+    #     "资金净流入"列仍有值。
+    - name: stockdata
+      label: A股资金流
+      type: stdio
+      command: uvx   # 安装后加入 PATH，或填写本机可执行文件的完整路径
+      args: ["stock-data-mcp"]
+      # env: 在 stdio 模式下显式传子进程环境变量（SDK 只继承 PATH/HOME 等安全白名单）。
+      # ⚠️ 实测（2026-10-21）：ENABLE_EASTMONEY_PATCH=true 会让所有请求报
+      # `UnsupportedProtocol: Request URL is missing an 'http://' or 'https://'`
+      # （上游 patch 逻辑缺陷），**暂不要开**；东财限流时再评估。
+      # env:
+      #   ENABLE_EASTMONEY_PATCH: "true"
+      tools:
+        - stock_lhb_ggtj_sina       # 龙虎榜统计（5/10/30/60 日）
+        - stock_north_flow          # 北向资金
+        - stock_margin_trading      # 融资融券
+        - stock_zt_pool             # 涨停/强势/跌停/炸板股池
+        - stock_fund_flow           # 个股资金流向（symbol 必填）
+        - stock_block_trade         # 大宗交易
+      timeout: 60                   # 首次 uvx 启动含依赖解析，30s 会超时
+
+# ----- RAG 检索增强（89-研报知识库RAG与向量检索SPEC）-----
+# 决策见该 spec §2.1.1（Gate G3-B，2026-10-17）。**默认不启用**：`rag` 段缺失时
+# 检索按纯关键词/BTREE 路径工作，既有行为不变。
+#
+# ⚠️ 为什么 embedding 需要**独立的 base_url**：`model.base_url` 指向的对话网关
+# 只有对话模型 —— 实测 37 个模型里没有任何 embedding/rerank，`/embeddings` 直接 404。
+# 这里改用阿里云百炼的 OpenAI 兼容模式（实测 text-embedding-v4 / qwen3.7-text-embedding-flash
+# 等均可用，dim=1024）。
+# Windows 一键启动按进程、用户、系统的优先级为后端读取 SILICONFLOW_API_KEY 和 DASHSCOPE_API_KEY。
+rag:
+  enabled: false                    # ← 默认关闭；打开前先设好 DASHSCOPE_API_KEY
+  embedding:
+    provider: dashscope             # dashscope | siliconflow | gateway | local_bge | fake
+    base_url: https://dashscope.aliyuncs.com/compatible-mode/v1
+    api_key: ${DASHSCOPE_API_KEY}   # 只放占位符，读取时从 os.environ 展开；不落盘、不打印
+    model: qwen3.7-text-embedding-flash
+    dim: 1024                       # 该模型实测支持 256 / 512 / 768 / 1024
+    # 实测硬上限 **20**：>20 服务端直接 400（batch size is invalid, it should not be
+    # larger than 20.）。实现必须拒绝或自动切分，不要静默发出去。
+    batch: 20
+    # 实测 4 并发 ≈ 45 条/秒 → 2.4 万 chunk 约 8.8 分钟（含重试余量按 1.5× ≈ 13 分钟）
+    concurrency: 4
+  vector_store:
+    provider: mysql                 # mysql | milvus | memory；本规模（~10 万向量以内）mysql 足够，Milvus 非必需
+    milvus_uri: ""
+  rerank:
+    provider: dashscope             # dashscope | local_bge | noop
+    # 百炼重排是**原生形状**（body: {"model","input":{"query","documents"}}），不是 OpenAI 形状
+    base_url: https://dashscope.aliyuncs.com/api/v1/services/rerank/text-rerank/text-rerank
+    api_key: ${DASHSCOPE_API_KEY}
+    model: qwen3.7-text-rerank
+    local_model: BAAI/bge-reranker-v2-m3   # provider=local_bge 时使用（需 torch，可选安装）
+  retrieval:
+    bm25_top_k: 50
+    vector_top_k: 50
+    fusion: rrf                     # rrf | weighted
+    rerank_top_k: 5
+    fused_limit: 80
+  abstention:
+    enabled: true
+    # 阈值取自 tests/eval/reports/abstain_sweep.json 的定稿结果
+    t_low: 0.96                     # 首次重排分数低于此值时放宽重检
+    t_floor: 0.95                   # 放宽后允许采用的最低分数门槛
+    relax_rounds: 1                 # 最多放宽重检的次数
+    relax_min_score_step: 0.10      # 每轮放宽下调的分数步长
+  on_embedding_unavailable: keywords   # keywords | error；**绝不返回零向量**

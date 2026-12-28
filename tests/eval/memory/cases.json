@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-10-21",
+  "note": "gold_knowledge_ids 对应 QTrader 库 agent_knowledge.id。换库/重置后需重标；runner 会先校验 id 是否仍存在，不匹配时返回 null 而非误报 0。",
+  "queries": [
+    {
+      "id": "mem-001",
+      "query": "科技成长股 见底 企稳信号",
+      "gold_knowledge_ids": [2, 7]
+    },
+    {
+      "id": "mem-002",
+      "query": "炸板率 涨停家数 情绪指标",
+      "gold_knowledge_ids": [2, 7]
+    },
+    {
+      "id": "mem-003",
+      "query": "GDP LPR 估值分母 宏观事件",
+      "gold_knowledge_ids": [3, 8]
+    },
+    {
+      "id": "mem-004",
+      "query": "创业板 关键点位 风控参照",
+      "gold_knowledge_ids": [3, 8]
+    },
+    {
+      "id": "mem-005",
+      "query": "单股仓位 上限 总仓位",
+      "gold_knowledge_ids": [6]
+    },
+    {
+      "id": "mem-006",
+      "query": "选股 偏好 科技方向",
+      "gold_knowledge_ids": [5]
+    },
+    {
+      "id": "mem-007",
+      "query": "茅台 增速 渠道改革",
+      "gold_knowledge_ids": [9]
+    }
+  ]
+}

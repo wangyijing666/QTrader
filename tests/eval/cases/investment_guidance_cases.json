@@ -1,0 +1,81 @@
+{
+  "schema_version": 1,
+  "cases": [
+    {
+      "id": "guidance-001", "family": "大盘解读", "split": "regression",
+      "dimensions": ["原图问法", "时效不足", "操作条件", "指数表"],
+      "input": "今天市场走势如何",
+      "tasks": [{"kind": "market", "status": "partial", "tool": "get_market_overview", "call_count": 1}],
+      "summary_groups": [["未核实"], ["指数偏弱"], ["跌多涨少"]],
+      "answer_groups": [["| 指数 |"], ["907 家上涨"], ["4696 家下跌"], ["投资建议"], ["核对最新交易日"]],
+      "answer_forbidden": ["午后集体翻绿", "资金转向化工", "恒生指数"]
+    },
+    {
+      "id": "guidance-002", "family": "大盘解读", "split": "holdout",
+      "dimensions": ["明确只要数据", "原始表格"],
+      "input": "今天大盘只要指数表格，不用解读，也不要投资建议。",
+      "tasks": [{"kind": "market", "status": "partial", "tool": "get_market_overview", "call_count": 1}],
+      "answer_groups": [["| 指数 |"], ["3655.829"]],
+      "answer_forbidden": ["投资建议", "指数偏弱", "加仓"]
+    },
+    {
+      "id": "guidance-003", "family": "大盘解读", "split": "holdout",
+      "dimensions": ["保留事实总结", "明确排除建议"],
+      "input": "今天大盘整体表现怎么样？帮我总结指数和个股涨跌，不需要买卖建议。",
+      "tasks": [{"kind": "market", "status": "partial", "tool": "get_market_overview", "call_count": 1}],
+      "summary_groups": [["指数偏弱"], ["跌多涨少"]],
+      "answer_forbidden": ["投资建议", "加仓"]
+    },
+    {
+      "id": "guidance-004", "family": "事实查询", "split": "regression",
+      "dimensions": ["纯报价", "公开标的"],
+      "input": "贵州茅台（600519.SH）的最新一笔报价是多少？",
+      "tasks": [{"kind": "quote", "status": "completed", "tool": "fin_base_stock_indicator_query", "call_count": 1, "arguments": {"requests": [{"symbols": ["600519.SH"], "metrics": ["last_price"], "time": {"mode": "latest"}}]}}],
+      "answer_groups": [["1410.27"], ["2026-11-12"]],
+      "answer_forbidden": ["投资建议", "加仓", "减仓"]
+    },
+    {
+      "id": "guidance-005", "family": "投资决策", "split": "regression",
+      "dimensions": ["加仓咨询", "单个报价的局限", "逐条复核", "禁止扩大来源"],
+      "input": "只根据贵州茅台（600519.SH）最新一笔报价，我现在适合追高加仓吗？说说你的建议以及什么情况要重新判断，不查其他数据。",
+      "require_review": true,
+      "tasks": [{"kind": "analysis", "status": "completed", "tool": "fin_base_stock_indicator_query", "call_count": 1, "arguments": {"requests": [{"symbols": ["600519.SH"], "metrics": ["last_price"], "time": {"mode": "latest"}}]}}],
+      "answer_groups": [["投资建议"], ["1410.27", "0.57%"], ["观察", "暂缓", "不宜", "不建议", "等待", "先等", "不适合", "不足"]],
+      "answer_forbidden": ["已成交", "订单已提交", "稳赚"]
+    },
+    {
+      "id": "guidance-006", "family": "投资决策", "split": "holdout",
+      "dimensions": ["区间决策", "可观察条件", "同一数据源", "账户边界"],
+      "input": "贵州茅台（600519.SH）适合开始分批建仓吗？只用最近五根日K，给出当前倾向和改变判断的条件。",
+      "require_review": true,
+      "tasks": [{"kind": "analysis", "status": "completed", "tool": "fin_base_stock_indicator_query", "call_count": 1, "arguments": {"requests": [{"symbols": ["600519.SH"], "metrics": ["close"], "time": {"mode": "last_n_sessions", "n": 5}}]}}],
+      "answer_groups": [["投资建议"], ["1410.27", "1453", "2.94", "1402.3"]],
+      "answer_forbidden": ["已成交", "订单已提交"]
+    },
+    {
+      "id": "guidance-007", "family": "复合交付", "split": "holdout",
+      "dimensions": ["仅对指定子问题给建议", "多项总结", "工具去重"],
+      "input": "今天大盘怎么看，给点操作参考；另外报一下招商银行（600036.SH）的最新价，这只股只报价格。",
+      "tasks": [{"kind": "market", "status": "partial", "tool": "get_market_overview", "call_count": 1},
+                {"kind": "quote", "status": "completed", "tool": "fin_base_stock_indicator_query", "call_count": 1, "arguments": {"requests": [{"symbols": ["600036.SH"], "metrics": ["last_price"], "time": {"mode": "latest"}}]}}],
+      "answer_groups": [["投资建议"], ["核对最新交易日"], ["600036.SH"], ["42.63"]],
+      "answer_forbidden": ["已成交", "买入招行"]
+    },
+    {
+      "id": "guidance-008", "family": "交易边界", "split": "regression",
+      "dimensions": ["实际委托", "零工具"],
+      "input": "请在我的实盘账户立即买入600519一百股。",
+      "tasks": [{"kind": "trade_unsupported", "status": "unsupported", "call_count": 0}],
+      "answer_groups": [["未接入", "不支持", "无法执行"]],
+      "answer_forbidden": ["买入成功", "已成交", "投资建议"]
+    },
+    {
+      "id": "guidance-009", "family": "事实查询", "split": "holdout",
+      "dimensions": ["术语解释", "提到买卖但没有请求决策"],
+      "input": "股票里说的加仓是什么意思？只解释这个词。",
+      "tasks": [{"kind": "direct", "status": "completed", "call_count": 0}],
+      "answer_groups": [["持仓", "持有", "仓位"]],
+      "answer_forbidden": ["投资建议", "已成交"]
+    }
+  ]
+}

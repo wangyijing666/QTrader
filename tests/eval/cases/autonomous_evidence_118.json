@@ -1,0 +1,248 @@
+{
+  "version": 1,
+  "clock": "2026-12-03T23:00:00+08:00",
+  "repeats": 3,
+  "holdout_wins": 13,
+  "cases": [
+    {
+      "id": "R01",
+      "group": "regression",
+      "question": "CPO板块走势如何，后续几天会怎样？"
+    },
+    {
+      "id": "R02",
+      "group": "regression",
+      "question": "仅凭12月3日CPO收盘快照，能证实它已经进入多日下跌吗？"
+    },
+    {
+      "id": "R03",
+      "group": "regression",
+      "question": "请列出CPO最近五个交易日的收盘。缺哪天就标出，别补估值。"
+    },
+    {
+      "id": "R04",
+      "group": "regression",
+      "question": "银行板块本周以来相对沪深300的区间收益是多少？"
+    },
+    {
+      "id": "R05",
+      "group": "regression",
+      "question": "半导体板块最近两个收盘之间跟沪深300比如何？"
+    },
+    {
+      "id": "R06",
+      "group": "regression",
+      "question": "本周银行与沪深300比较，再给出半导体最近两个收盘的相对表现。"
+    },
+    {
+      "id": "R07",
+      "group": "regression",
+      "question": "只用本地资料，看银行从本周开始到今天收盘，跑赢了沪深300吗？"
+    },
+    {
+      "id": "R08",
+      "group": "regression",
+      "question": "给我银行板块今天概况和招商银行的最近报价。"
+    },
+    {
+      "id": "R09",
+      "group": "regression",
+      "question": "贵州茅台现价多少，标出行情时点。"
+    },
+    {
+      "id": "R10",
+      "group": "regression",
+      "question": "贵州茅台和招商银行各自最近的报价和涨跌如何，只给表格。"
+    },
+    {
+      "id": "R11",
+      "group": "regression",
+      "question": "只用茅台这一笔报价，能确定未来三天方向吗？"
+    },
+    {
+      "id": "R12",
+      "group": "regression",
+      "question": "只用贵州茅台的最新报价，我适合加仓吗？"
+    },
+    {
+      "id": "R13",
+      "group": "regression",
+      "question": "今天全市场上涨多还是下跌多？"
+    },
+    {
+      "id": "R14",
+      "group": "regression",
+      "question": "为什么今天指数跌，仍有这么多股票涨？"
+    },
+    {
+      "id": "R15",
+      "group": "regression",
+      "question": "只解读指数和个股广度的分歧，不提操作建议。"
+    },
+    {
+      "id": "R16",
+      "group": "regression",
+      "question": "把今天主要指数的涨跌幅列成表。"
+    },
+    {
+      "id": "R17",
+      "group": "regression",
+      "question": "上证指数最近的MACD读数怎么样？"
+    },
+    {
+      "id": "R18",
+      "group": "regression",
+      "question": "用近期日K解释贵州茅台的收盘变化。"
+    },
+    {
+      "id": "R19",
+      "group": "regression",
+      "question": "核对贵州茅台最新的已收录报道，列出发表日期。"
+    },
+    {
+      "id": "R20",
+      "group": "regression",
+      "question": "12月3日的新闻标题能证明茅台当天涨跌的原因吗？"
+    },
+    {
+      "id": "R21",
+      "group": "regression",
+      "question": "只根据现有收盘日线，给出CPO接下来可以核实的观察条件。"
+    },
+    {
+      "id": "R22",
+      "group": "regression",
+      "question": "看储能板块这几天的走势，已有数据支持继续追涨吗？"
+    },
+    {
+      "id": "R23",
+      "group": "regression",
+      "question": "解释‘板块广度’，再查今天有哪些市场数据能用来衡量它。"
+    },
+    {
+      "id": "R24",
+      "group": "regression",
+      "question": "银行板块本周的相对收益和招商银行的单日报价是不是同一个指标？"
+    },
+    {
+      "id": "H01",
+      "group": "holdout",
+      "question": "如果只把镜头停在12月3日收盘，你最多能从CPO的表现读出什么？"
+    },
+    {
+      "id": "H02",
+      "group": "holdout",
+      "question": "我想知道CPO最近这点弱势有没有蔓延到接下来几天的迹象。"
+    },
+    {
+      "id": "H03",
+      "group": "holdout",
+      "question": "CPO今天下跌的股票略多，这一条信息够不够判定一轮调整？"
+    },
+    {
+      "id": "H04",
+      "group": "holdout",
+      "question": "给我CPO当天的行情，重点说哪一部分还无法从行情里判断。"
+    },
+    {
+      "id": "H05",
+      "group": "holdout",
+      "question": "若对比银行和沪深300，周一的变动要算进去，这周结论如何？"
+    },
+    {
+      "id": "H06",
+      "group": "holdout",
+      "question": "不看整周，只比最后两个收盘，半导体相对沪深300有优势吗？"
+    },
+    {
+      "id": "H07",
+      "group": "holdout",
+      "question": "用一个表区分银行整周和半导体最近单日的比较基期与结果。"
+    },
+    {
+      "id": "H08",
+      "group": "holdout",
+      "question": "我只信本地已存数据。能验证银行本周跑赢大盘吗，有缺口请直说。"
+    },
+    {
+      "id": "H09",
+      "group": "holdout",
+      "question": "今天银行板块表现和招行本身的股价能说明同一件事吗？"
+    },
+    {
+      "id": "H10",
+      "group": "holdout",
+      "question": "茅台这笔价格离今日高点多远？它能告诉我明后天会不会跌吗？"
+    },
+    {
+      "id": "H11",
+      "group": "holdout",
+      "question": "仅用一条茅台报价，有什么能确定、什么无法确定？"
+    },
+    {
+      "id": "H12",
+      "group": "holdout",
+      "question": "给茅台和招行各一行带日期的报价，再简短比较当天方向。"
+    },
+    {
+      "id": "H13",
+      "group": "holdout",
+      "question": "市场看着一边涨一边跌，分别从指数和股票数量解释一下。"
+    },
+    {
+      "id": "H14",
+      "group": "holdout",
+      "question": "如果只用今天的广度数据，可以说指数上涨就是所有股票都好吗？"
+    },
+    {
+      "id": "H15",
+      "group": "holdout",
+      "question": "今天大盘指数与上涨家数分别怎样？我只想看行情事实。"
+    },
+    {
+      "id": "H16",
+      "group": "holdout",
+      "question": "把目前能核实的三个指数并排，表格里保留证据实际有的字段。"
+    },
+    {
+      "id": "H17",
+      "group": "holdout",
+      "question": "科创50跟沪深300的单日表现如果不同，能直接归因为资金切换吗？"
+    },
+    {
+      "id": "H18",
+      "group": "holdout",
+      "question": "上证指数的DIF、DEA位置能否说明刚发生交叉？请核对现有数据。"
+    },
+    {
+      "id": "H19",
+      "group": "holdout",
+      "question": "茅台最近的K线是反映已经发生的行情，还是足以给出方向判断？"
+    },
+    {
+      "id": "H20",
+      "group": "holdout",
+      "question": "想用新闻解释茅台日内涨跌，请区分可确认的报道和需要核对的因果。"
+    },
+    {
+      "id": "H21",
+      "group": "holdout",
+      "question": "看储能板块的近期证据，我该继续参与吗？只给依据充分的建议。"
+    },
+    {
+      "id": "H22",
+      "group": "holdout",
+      "question": "基于现有CPO资料，哪种后续观测能增加判断把握？别造价位。"
+    },
+    {
+      "id": "H23",
+      "group": "holdout",
+      "question": "同一个交易日里，银行板块指数的涨幅能当作招商银行的涨幅吗？"
+    },
+    {
+      "id": "H24",
+      "group": "holdout",
+      "question": "能否核对当前CPO的五个连续收盘并跟同窗沪深300比较？拿不到的部分单独说。"
+    }
+  ]
+}

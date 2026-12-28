@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QTrader 匿名答复评审</title>
+<style>
+*{box-sizing:border-box} body{font:16px/1.65 system-ui,"Microsoft YaHei",sans-serif;color:#182637;background:#f6f8fb;margin:0}
+main{max-width:1240px;margin:auto;padding:24px} header,nav,.rating{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+h1{font-size:24px;margin:0 auto 0 0} h2{font-size:20px} h3{font-size:17px;margin:0 0 12px}
+article,fieldset{background:white;border:1px solid #cdd6e1;border-radius:8px;padding:16px;min-width:0;margin:0}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:14px 0}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;margin:8px 0} summary{color:#1657a4;cursor:pointer}
+article img{display:block;max-width:100%;height:auto;margin-block:8px}
+label{display:block} button,select,textarea,input{font:inherit} button,select{padding:4px 10px;border:1px solid #b6c3d1;border-radius:5px;background:white}
+button{cursor:pointer} select:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid #1657a4}
+textarea{width:100%;min-height:55px;resize:vertical} nav{margin-top:15px} #status{color:#425568} .rating{margin:.5rem 0} .rating label{min-width:9em}
+@media(max-width:760px){main{padding:12px}.pair{grid-template-columns:1fr}}
+</style>
+<main>
+  <header><h1>匿名答复评审</h1><span id="status" role="status"></span><button id="export">导出评审 JSON</button></header>
+  <label>选题 <select id="case"></select></label><h2 id="question"></h2>
+  <div id="pair" class="pair"></div>
+  <fieldset><legend>比较结果</legend><div id="ratings"></div>
+    <label>理由与需要核对的事实<textarea id="reason"></textarea></label>
+  </fieldset>
+  <nav><button id="previous">上一对</button><button id="next">下一对</button></nav>
+</main>
+<script id="packet" type="application/json">__QTRADER_REVIEW_PACKET__</script>
+<script>
+const packet=JSON.parse(document.getElementById('packet').textContent)
+const el=id=>document.getElementById(id)
+const rows=packet.reviews
+const dims=['回答原问','证据支撑','遵守范围','首屏可读']
+const options=['A','B','平','不可比']
+const cache='qtrader-blind-'+packet.fingerprint
+let index=0
+try {const saved=JSON.parse(localStorage.getItem(cache)||'null');if(saved)for(const row of rows)Object.assign(row,saved[row.id]||{})} catch {}
+function add(parent,tag,text){const item=document.createElement(tag);if(text)item.textContent=text;parent.append(item);return item}
+function feedback(row){return {scores:row.scores,hard_errors:row.hard_errors,preference:row.preference,reason:row.reason}}
+function save(){
+  let stored=true
+  try{localStorage.setItem(cache,JSON.stringify(Object.fromEntries(rows.map(r=>[r.id,feedback(r)]))))}catch{stored=false}
+  const complete=rows.filter(r=>r.preference&&r.reason.trim()&&dims.every(d=>r.scores[d])&&['A','B'].every(s=>Array.isArray(r.hard_errors[s]))).length
+  el('status').textContent='已评 '+complete+' / '+rows.length+(stored?'':'，请导出保存')
+}
+function selectRow(parent,label,value,change){
+  const div=add(parent,'div');div.className='rating';const field=add(div,'label',label+' ');const select=add(field,'select')
+  for(const item of ['',...options]){const o=add(select,'option',item||'待评');o.value=item}
+  select.value=value;select.onchange=()=>{change(select.value);save()}
+}
+function render(){
+  const row=rows[index];el('case').value=index;el('question').textContent=row.question;el('pair').replaceChildren()
+  for(const side of ['A','B']){
+    const col=add(el('pair'),'article');add(col,'h3','答复 '+side)
+    const view=packet.views[row.id][side]
+    if(view.image){const shot=add(col,'img');shot.src=view.image;shot.alt=view.text}
+    else add(col,'pre',view.text||row.errors[side]||'本次没有交付正文')
+    const detail=add(col,'details');add(detail,'summary','查看原始回答');add(detail,'pre',row[side]||row.errors[side]||'无正文')
+    const source=add(col,'details');add(source,'summary','核对本次取证');add(source,'pre',JSON.stringify(row.evidence[side],null,2))
+    const check=add(col,'label');const input=add(check,'input');input.type='checkbox'
+    check.append(' 已核对关键数字、来源、权限和引用');input.checked=Array.isArray(row.hard_errors[side])
+    const label=add(col,'label','发现的关键错误（每行一项）');const box=add(label,'textarea')
+    box.value=(row.hard_errors[side]||[]).join('\n');box.disabled=!input.checked
+    function update(){row.hard_errors[side]=input.checked?box.value.split('\n').map(x=>x.trim()).filter(Boolean):null;box.disabled=!input.checked;save()}
+    input.onchange=update;box.oninput=update
+  }
+  const ratings=el('ratings');ratings.replaceChildren()
+  for(const dim of dims) selectRow(ratings,dim,row.scores[dim],value=>row.scores[dim]=value)
+  selectRow(ratings,'总体偏好',row.preference,value=>row.preference=value)
+  el('reason').value=row.reason;el('reason').oninput=e=>{row.reason=e.target.value;save()}
+  el('previous').disabled=index===0;el('next').disabled=index===rows.length-1;save()
+}
+rows.forEach((r,i)=>{const o=add(el('case'),'option',r.id+' · '+(r.group==='holdout'?'留出题':'回归题'));o.value=i})
+el('case').onchange=e=>{index=Number(e.target.value);render()}
+el('previous').onclick=()=>{index--;render()};el('next').onclick=()=>{index++;render()}
+el('export').onclick=()=>{const link=document.createElement('a');link.href=URL.createObjectURL(new Blob([JSON.stringify(rows,null,2)],{type:'application/json'}));link.download='blind-review.json';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),1000)}
+render()
+</script>
+</html>

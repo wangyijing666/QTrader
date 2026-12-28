@@ -1,0 +1,26 @@
+{
+  "max_tokens": 8192,
+  "responses": {
+    "market_answer": {
+      "model": "deepseek-v4.1-flash",
+      "finish_reason": "length",
+      "content": "",
+      "completion_tokens": 8192,
+      "reasoning_tokens": 8192
+    },
+    "stock_answer": {
+      "model": "deepseek-v4.1-flash",
+      "finish_reason": "length",
+      "content": "",
+      "completion_tokens": 8192,
+      "reasoning_tokens": 8192
+    },
+    "stock_final_audit": {
+      "model": "deepseek-v4.1-flash",
+      "finish_reason": "length",
+      "content": "",
+      "completion_tokens": 8192,
+      "reasoning_tokens": 8192
+    }
+  }
+}

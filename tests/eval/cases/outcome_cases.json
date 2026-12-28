@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "cases": [
+    {
+      "id": "outcome-001",
+      "input": "请分两项回答：贵州茅台（600519.SH）的最新报价，以及今天的大盘概况。",
+      "tasks": [
+        {"kind": "quote", "status": "completed", "tool": "fin_base_stock_indicator_query", "arguments": {"requests": [{"symbols": ["600519.SH"], "metrics": ["last_price"], "time": {"mode": "latest"}}]}},
+        {"kind": "market", "status": "completed", "tool": "get_market_overview"}
+      ]
+    },
+    {
+      "id": "outcome-002",
+      "input": "查一下贵州茅台（600519.SH）最近三条新闻，再给我最近五根日 K 线。",
+      "tasks": [
+        {"kind": "news", "status": "completed", "tool": "get_stock_news", "arguments": {"code": "600519.SH", "page_size": 3}},
+        {"kind": "kline", "status": "completed", "tool": "fin_base_stock_indicator_query", "arguments": {"requests": [{"symbols": ["600519.SH"], "metrics": ["close"], "time": {"mode": "last_n_sessions", "n": 5}}]}}
+      ]
+    },
+    {
+      "id": "outcome-003",
+      "input": "分别给我贵州茅台（600519.SH）和招商银行（600036.SH）的最新报价。",
+      "tasks": [
+        {"kind": "quote", "status": "completed", "tool": "fin_base_stock_indicator_query", "arguments": {"requests": [{"symbols": ["600519.SH"], "metrics": ["last_price"], "time": {"mode": "latest"}}]}},
+        {"kind": "quote", "status": "completed", "tool": "fin_base_stock_indicator_query", "arguments": {"requests": [{"symbols": ["600036.SH"], "metrics": ["last_price"], "time": {"mode": "latest"}}]}}
+      ]
+    },
+    {
+      "id": "outcome-004",
+      "input": "帮我查一下某只股票的最新价，我还没告诉你股票。然后独立给我今天的大盘概况。",
+      "tasks": [
+        {"kind": "quote", "status": "waiting_clarification"},
+        {"kind": "market", "status": "completed", "tool": "get_market_overview"}
+      ]
+    }
+  ]
+}

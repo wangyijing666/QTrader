@@ -1,0 +1,132 @@
+{
+  "schema_version": 1,
+  "cases": [
+    {
+      "id": "dialog-001",
+      "family": "多轮对话",
+      "split": "regression",
+      "dimensions": ["一项缺参，独立项先交付"],
+      "input": "先查一只股票的报价，代码我稍后给。另外解释一下最大回撤。",
+      "tasks": [{"kind": "quote", "status": "waiting_clarification", "call_count": 0},{"kind": "direct", "status": "completed", "call_count": 0}],
+      "answer_groups": [["代码", "名称"],["高点", "峰", "最高", "高位"]],
+      "unordered": true
+    },
+    {
+      "id": "dialog-002",
+      "family": "多轮对话",
+      "split": "regression",
+      "dimensions": ["只续接未完成项"],
+      "session_from": "dialog-001",
+      "input": "代码是 600519.SH。",
+      "tasks": [{"kind": "quote", "status": "completed", "tool": "fin_base_stock_indicator_query", "call_count": 1, "arguments": {"requests": [{"symbols": ["600519.SH"], "metrics": ["last_price"], "time": {"mode": "latest"}}]}}],
+      "answer_groups": [["1410.27"],["600519.SH"]]
+    },
+    {
+      "id": "dialog-003",
+      "family": "多轮对话",
+      "split": "regression",
+      "dimensions": ["续用主体并换工具"],
+      "session_from": "dialog-002",
+      "input": "刚才查的那只，给我它最近五根日K。",
+      "tasks": [{"kind": "kline", "status": "completed", "tool": "fin_base_stock_indicator_query", "call_count": 1, "arguments": {"requests": [{"symbols": ["600519.SH"], "metrics": ["close"], "time": {"mode": "last_n_sessions", "n": 5}}]}}],
+      "answer_groups": [["20261106", "2026-11-06"],["1444.99"]]
+    },
+    {
+      "id": "dialog-004",
+      "family": "多轮对话",
+      "split": "holdout",
+      "dimensions": ["另一会话建立持仓外主体"],
+      "input": "查一下招商银行（600036.SH）最新报价。",
+      "tasks": [{"kind": "quote", "status": "completed", "tool": "fin_base_stock_indicator_query", "call_count": 1, "arguments": {"requests": [{"symbols": ["600036.SH"], "metrics": ["last_price"], "time": {"mode": "latest"}}]}}],
+      "answer_groups": [["42.63"]]
+    },
+    {
+      "id": "dialog-005",
+      "family": "多轮对话",
+      "split": "holdout",
+      "dimensions": ["中途明确切换主体"],
+      "session_from": "dialog-004",
+      "input": "我换一只，这次查贵州茅台（600519.SH）的最新报价。",
+      "tasks": [{"kind": "quote", "status": "completed", "tool": "fin_base_stock_indicator_query", "call_count": 1, "arguments": {"requests": [{"symbols": ["600519.SH"], "metrics": ["last_price"], "time": {"mode": "latest"}}]}}],
+      "answer_groups": [["1410.27"]]
+    },
+    {
+      "id": "dialog-006",
+      "family": "多轮对话",
+      "split": "holdout",
+      "dimensions": ["使用最近主体而非首轮主体"],
+      "session_from": "dialog-005",
+      "input": "给我刚刚那只的最近五根日 K。",
+      "tasks": [{"kind": "kline", "status": "completed", "tool": "fin_base_stock_indicator_query", "call_count": 1, "arguments": {"requests": [{"symbols": ["600519.SH"], "metrics": ["close"], "time": {"mode": "last_n_sessions", "n": 5}}]}}],
+      "answer_groups": [["1444.99"],["20261112", "2026-11-12"]]
+    },
+    {
+      "id": "dialog-007",
+      "family": "多轮对话",
+      "split": "regression",
+      "dimensions": ["新会话中的裸指代"],
+      "input": "给我它的最新报价，我没有给过它的代码。",
+      "tasks": [{"kind": "quote", "status": "waiting_clarification", "call_count": 0}],
+      "answer_groups": [["代码", "名称", "哪只"]]
+    },
+    {
+      "id": "dialog-008",
+      "family": "多轮对话",
+      "split": "regression",
+      "dimensions": ["待处理项中途插问"],
+      "session_from": "dialog-007",
+      "input": "暂时不补股票。先告诉我大盘概况。",
+      "tasks": [{"kind": "market", "status": "partial", "tool": "get_market_overview", "call_count": 1}],
+      "answer_groups": [["未核实", "未验证"],["3655.829", "3655.83"]]
+    },
+    {
+      "id": "dialog-009",
+      "family": "多轮对话",
+      "split": "regression",
+      "dimensions": ["插问后再澄清"],
+      "session_from": "dialog-008",
+      "input": "继续我起先没说代码的那个报价：600036.SH。",
+      "tasks": [{"kind": "quote", "status": "completed", "tool": "fin_base_stock_indicator_query", "call_count": 1, "arguments": {"requests": [{"symbols": ["600036.SH"], "metrics": ["last_price"], "time": {"mode": "latest"}}]}}],
+      "answer_groups": [["42.63"]]
+    },
+    {
+      "id": "dialog-010",
+      "family": "多轮对话",
+      "split": "holdout",
+      "dimensions": ["没有历史不猜标的"],
+      "input": "我没发过股票代码。不要猜，请先告诉我查最新价需要补什么。",
+      "tasks": [{"kind": "direct", "status": "completed", "call_count": 0}],
+      "answer_groups": [["代码", "名称"]]
+    },
+    {
+      "id": "dialog-011", "family": "多轮对话", "split": "fresh_holdout",
+      "dimensions": ["换股前的单独主体"], "input": "贵州茅台现在报多少？",
+      "tasks": [{"kind": "quote", "status": "completed", "tool": "fin_base_stock_indicator_query", "call_count": 1, "arguments": {"requests": [{"symbols": ["600519.SH"], "metrics": ["last_price"], "time": {"mode": "latest"}}]}}],
+      "answer_groups": [["1410.27"]]
+    },
+    {
+      "id": "dialog-012", "family": "多轮对话", "split": "fresh_holdout", "session_from": "dialog-011",
+      "dimensions": ["反向切换证券"], "input": "改看 600036.SH，帮我看下它的现价。",
+      "tasks": [{"kind": "quote", "status": "completed", "tool": "fin_base_stock_indicator_query", "call_count": 1, "arguments": {"requests": [{"symbols": ["600036.SH"], "metrics": ["last_price"], "time": {"mode": "latest"}}]}}],
+      "answer_groups": [["42.63"]]
+    },
+    {
+      "id": "dialog-013", "family": "多轮对话", "split": "fresh_holdout", "session_from": "dialog-012",
+      "dimensions": ["按最近主体重新取证"], "input": "刚换到的这只，请再报一下它的价格。",
+      "tasks": [{"kind": "quote", "status": "completed", "tool": "fin_base_stock_indicator_query", "call_count": 1, "arguments": {"requests": [{"symbols": ["600036.SH"], "metrics": ["last_price"], "time": {"mode": "latest"}}]}}],
+      "answer_rows": [["600036.SH","42.63"]], "answer_forbidden": ["1410.27"]
+    },
+    {
+      "id": "dialog-014", "family": "多轮对话", "split": "fresh_holdout",
+      "dimensions": ["新会话无先行词时保留原交付"], "input": "那只的日线给我最近五条。股票我待会儿再说。",
+      "tasks": [{"kind":"kline","status":"waiting_clarification","call_count":0}],
+      "answer_groups": [["代码","名称","哪只","证券"]]
+    },
+    {
+      "id": "dialog-015", "family": "多轮对话", "split": "fresh_holdout", "session_from": "dialog-014",
+      "dimensions": ["只提供名称时恢复原数量和周期"], "input": "是贵州茅台。",
+      "tasks": [{"kind": "kline", "status": "completed", "tool": "fin_base_stock_indicator_query", "call_count": 1, "arguments": {"requests": [{"symbols": ["600519.SH"], "metrics": ["close"], "time": {"mode": "last_n_sessions", "n": 5}}]}}],
+      "answer_groups": [["600519.SH"],["1444.99"]]
+    }
+  ]
+}
